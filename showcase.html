@@ -21,7 +21,8 @@
 <script src="dist/collection.js"></script>
 <style>
   /* Showcase chrome only — everything below demonstrates the system itself. */
-  .page { max-width: var(--dk-size-content-max); margin: 0 auto; padding: var(--dk-space-7) var(--dk-space-6) var(--dk-space-8); display: grid; gap: var(--dk-space-7); }
+  .page { max-width: var(--dk-size-content-max); margin: 0 auto; padding: var(--dk-space-7) var(--dk-pad-page) var(--dk-space-8); display: grid; gap: var(--dk-space-7); }
+  @media (min-width: 821px) { .page { padding-inline: var(--dk-pad-page-wide); } }
   .topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: var(--dk-space-3); padding: var(--dk-space-3) 0; background: var(--dk-bg-page); border-bottom: 1px solid var(--dk-border-default); }
   .topbar .wordmark { margin-right: auto; font-weight: var(--dk-weight-semibold); letter-spacing: -0.01em; }
   section { display: grid; gap: var(--dk-space-4); }
@@ -30,7 +31,7 @@
   .grid-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: var(--dk-space-2); }
   .swatch { border: 1px solid var(--dk-border-default); border-radius: var(--dk-radius-md); overflow: hidden; font-size: var(--dk-text-xs); }
   .swatch .chip-color { height: 44px; border-bottom: 1px solid var(--dk-border-default); }
-  .swatch .chip-meta { padding: var(--dk-space-2); display: grid; gap: 2px; }
+  .swatch .chip-meta { padding: var(--dk-space-2); display: grid; gap: var(--dk-space-1); }
   .swatch .chip-name { font-family: var(--dk-font-mono); color: var(--dk-text-primary); }
   .swatch .chip-value { font-family: var(--dk-font-mono); color: var(--dk-text-muted); }
   .ramp { display: grid; gap: var(--dk-space-1); font-size: var(--dk-text-xs); }
@@ -40,7 +41,7 @@
   .scale-space { display: grid; gap: var(--dk-space-1); font-size: var(--dk-text-sm); }
   .scale-space .bar { height: 14px; background: var(--dk-accent-default); border-radius: var(--dk-radius-sm); }
   .scale-radius { display: flex; flex-wrap: wrap; gap: var(--dk-space-3); font-size: var(--dk-text-xs); text-align: center; }
-  .scale-radius .box { width: 72px; height: 48px; border: 1px solid var(--dk-border-strong); background: var(--dk-bg-muted); display: grid; place-items: end center; padding-bottom: 2px; }
+  .scale-radius .box { width: 72px; height: 48px; border: 1px solid var(--dk-border-strong); background: var(--dk-bg-muted); display: grid; place-items: end center; padding-bottom: var(--dk-space-1); }
   .type-specimen > div { display: flex; align-items: baseline; gap: var(--dk-space-4); border-bottom: 1px dashed var(--dk-border-default); padding: var(--dk-space-2) 0; }
   .type-specimen code { width: 130px; flex: none; background: none; padding: 0; color: var(--dk-text-muted); }
   .field-demo { display: grid; gap: var(--dk-space-1); max-width: 320px; }

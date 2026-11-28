@@ -15,3 +15,6 @@ jobs:
           node-version: 22
       - run: npm run build
       - run: npm test
+      - run: npm run check-borders
+      - run: npm run check-colors
+      - run: npm run check-scale

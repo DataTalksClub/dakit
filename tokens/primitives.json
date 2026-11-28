@@ -88,6 +88,7 @@
 
   "space": {
     "$type": "dimension",
+    "$description": "The 4px grid. Every margin, padding and gap is one of these steps (or a semantic role that aliases one); there is no 0.5 step and no step past 40px.",
     "1": { "$value": "4px" },
     "2": { "$value": "8px" },
     "3": { "$value": "12px" },

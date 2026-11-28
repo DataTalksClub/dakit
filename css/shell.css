@@ -513,7 +513,7 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
   .dk-sidebar__foot:not(:has(.dk-account-trigger)) { display: none; }
   .dk-scrim { position: fixed; inset: 0; z-index: 45; background: var(--dk-bg-backdrop); }
 
-  .dk-main { padding: var(--dk-space-4); }
+  .dk-main { padding: var(--dk-pad-page); }
 
   .dk-shell [data-dk-popover],
   .dk-shell .dk-account-menu,
