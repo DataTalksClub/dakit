@@ -22,17 +22,19 @@
 <style>
   /* Showcase chrome only — everything below demonstrates the system itself. */
   .page { max-width: var(--dk-size-content-max); margin: 0 auto; padding: var(--dk-space-7) var(--dk-pad-page) var(--dk-space-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--dk-space-7); }
-  @media (min-width: 821px) { .page { padding-inline: var(--dk-pad-page-wide); } }
   /* Nothing widens the page at phone widths: sections and rows may shrink, and
-     a wide table or a tab track scrolls inside its own box. */
+     a wide table or a tab track scrolls inside its own box. A table card has
+     no panel padding (its cells pad with --dk-pad-cell) and a heading inside
+     it sits in a padded band, so the table fits the card down to 375px. */
   .page > section, .row > *, section > * { min-width: 0; }
-  .dk-card:has(> .dk-table) { overflow-x: auto; }
-  .topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: var(--dk-space-3); padding: var(--dk-space-3) 0; background: var(--dk-bg-page); border-bottom: 1px solid var(--dk-border-default); }
+  .dk-card:has(> .dk-table) { overflow: auto; }
+  .topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: var(--dk-space-3); padding: var(--dk-space-3) var(--dk-pad-page); background: var(--dk-bg-page); border-bottom: 1px solid var(--dk-border-default); }
   .topbar .wordmark { margin-right: auto; font-weight: var(--dk-weight-semibold); letter-spacing: -0.01em; }
+  @media (min-width: 821px) { .page, .topbar { padding-inline: var(--dk-pad-page-wide); } }
   section { display: grid; gap: var(--dk-space-4); }
   section > h2 { border-bottom: 1px solid var(--dk-border-default); padding-bottom: var(--dk-space-2); }
   .row { display: flex; flex-wrap: wrap; gap: var(--dk-space-3); align-items: center; }
-  .grid-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: var(--dk-space-2); }
+  .grid-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--dk-space-2); }
   .swatch { border: 1px solid var(--dk-border-default); border-radius: var(--dk-radius-md); overflow: hidden; font-size: var(--dk-text-xs); }
   .swatch .chip-color { height: 44px; border-bottom: 1px solid var(--dk-border-default); }
   .swatch .chip-meta { padding: var(--dk-space-2); display: grid; gap: var(--dk-space-1); }
@@ -154,8 +156,8 @@
 
   <section>
     <h2>Cards &amp; tables</h2>
-    <div class="dk-card">
-      <h3 style="margin-bottom: var(--dk-space-2)">Recent runs</h3>
+    <div class="dk-card" style="padding: 0">
+      <h3 style="margin: 0; padding: var(--dk-space-3) var(--dk-space-4); border-bottom: 1px solid var(--dk-border-default)">Recent runs</h3>
       <table class="dk-table">
         <thead><tr><th>Workflow</th><th>Status</th><th>Duration</th><th style="text-align: right">Rows</th></tr></thead>
         <tbody>
@@ -195,7 +197,7 @@
         <button class="dk-button dk-button--primary" id="demo-dialog-open">Open dialog</button>
       </div>
     </div>
-    <div class="dk-card" style="padding: 0; overflow: hidden">
+    <div class="dk-card" style="padding: 0">
       <table class="dk-table">
         <thead><tr><th>Run</th><th>Status</th><th>Started</th></tr></thead>
         <tbody>
@@ -221,7 +223,7 @@
   <section id="collection">
     <h2>Action placement: collection header</h2>
     <p class="caption">The create action sits right after the title of the collection it creates into, never in the page header's corner; the count and secondary actions trail. On a board or table it follows the filter that scopes it. The page's one create button answers <kbd class="dk-kbd">c</kbd>; an empty collection repeats it as a secondary button. Built by dist/collection.js (dakitCollection.header / createButton and the markup twins). See docs/guidelines.md "Action placement".</p>
-    <div class="dk-card" style="padding: 0; overflow: hidden" id="demo-collection">
+    <div class="dk-card" style="padding: 0" id="demo-collection">
       <div style="padding: var(--dk-space-3) var(--dk-space-4); border-bottom: 1px solid var(--dk-border-default); background: var(--dk-bg-muted)" data-demo-collection-head></div>
       <table class="dk-table">
         <thead><tr><th>Schedule</th><th>Repeats</th><th>Next run</th></tr></thead>
@@ -424,7 +426,7 @@
       <span class="dk-spinner" role="status" aria-label="Loading"></span>
       <span class="dk-spinner dk-spinner--lg" role="status" aria-label="Loading"></span>
     </div>
-    <div class="dk-card" style="padding: 0; overflow: hidden">
+    <div class="dk-card" style="padding: 0">
       <table class="dk-table">
         <thead><tr><th>Run</th><th>Status</th><th>Started</th></tr></thead>
         <tbody>

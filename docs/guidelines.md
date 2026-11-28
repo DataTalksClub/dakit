@@ -73,8 +73,12 @@ The scale alone does not keep a rhythm. Four rules do:
 - **Card and panel padding.** A bordered panel or card pads with
   `--dk-pad-panel` (16px) on all sides. When its content is a table or
   divided rows, the cells pad with `--dk-pad-cell` and the panel itself
-  with none; a header or footer band inside it uses `--dk-pad-cell` too.
-  Nothing inside a panel sets an outer margin.
+  with none; a heading or a header or footer band inside it sits in a band
+  padded `var(--dk-space-3) var(--dk-space-4)` (`.dk-form-actions`,
+  `.dk-callout`) or `var(--dk-gap-block) var(--dk-space-4)`
+  (`.dk-table-footer`): 16px at the sides, like `--dk-pad-panel`, so it
+  lines up with every other panel. Nothing inside a panel sets an outer
+  margin.
 - **Page gutters.** `--dk-pad-page` (16px) between the viewport edge and the
   content up to 820px, `--dk-pad-page-wide` (24px) above it, written as
   `padding-inline`:
@@ -85,7 +89,9 @@ The scale alone does not keep a rhythm. Four rules do:
   ```
 
   Inside the app shell a page adds no gutter of its own: `.dk-main` already
-  has one (`--dk-pad-page` up to 820px, its own 24px × 32px frame above).
+  has one (`--dk-pad-page` up to 820px, its own 24px × 32px frame above). A
+  bar above the page uses the same two roles for its inline padding, so its
+  wordmark and the page content share an edge.
 
 `scripts/check-scale.mjs` enforces the scale: a raw px off the grid fails,
 and with `--strict` any raw px beyond `0` and `1px` fails, with the token
