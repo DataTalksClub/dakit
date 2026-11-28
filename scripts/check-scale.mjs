@@ -19,8 +19,10 @@
 // shrink: a failure not in the baseline fails, and so does a baseline entry
 // that no longer occurs, so the list ratchets down as files are migrated.
 // `--write-baseline <file>` creates the file, or rewrites it with entries
-// removed; it refuses to add or raise an entry. An app that adopts --strict
-// with debt on the grid deletes its baseline and writes it again.
+// removed; it refuses to add or raise an entry. An entry the rule has learned
+// to allow is skipped rather than failed, and --write-baseline drops it. An
+// app that adopts --strict with debt on the grid deletes its baseline and
+// writes it again.
 //
 // Same file discovery as check-borders.mjs (vendored dakit assets are
 // skipped): node check-scale.mjs [--strict] [--baseline <file>] <paths...>
@@ -144,12 +146,13 @@ export function checkScale(paths = [], { baseline, strict = false } = {}) {
   const violations = scaleViolations(paths, { strict });
   const errors = violations.filter((v) => v.severity === "error");
   const warnings = violations.filter((v) => v.severity !== "error");
-  if (!baseline) return { failures: failuresOf(errors), violations, warnings, counts: {} };
+  if (!baseline) return { failures: failuresOf(errors), violations, warnings, obsolete: [], counts: {} };
 
   const base = dirname(resolve(baseline));
   const allowed = readBaseline(baseline);
   const counts = tally(errors, base);
   const failures = [];
+  const obsolete = [];
   const seen = new Map();
   for (const v of errors) {
     const file = relative(base, v.file).split(sep).join("/");
@@ -160,11 +163,18 @@ export function checkScale(paths = [], { baseline, strict = false } = {}) {
   }
   for (const [file, entries] of Object.entries(allowed)) {
     for (const [key, n] of Object.entries(entries)) {
-      const now = counts[file]?.[key] || 0;
-      if (now < n) failures.push(`${baseline}: ${file} lists "${key}" x${n} but only ${now} remain: lower or delete the entry`);
+      if ((counts[file]?.[key] || 0) >= n) continue;
+      // An entry the rule has learned to allow (a 1px hairline) is obsolete,
+      // not stale: there is nothing left to trim by hand.
+      const colon = key.indexOf(":");
+      if (!scaleFindings(key.slice(0, colon), key.slice(colon + 1), { strict }).some((f) => f.severity === "error")) {
+        obsolete.push(`${file} "${key}"`);
+        continue;
+      }
+      failures.push(`${baseline}: ${file} lists "${key}" x${n} but only ${counts[file]?.[key] || 0} remain: lower or delete the entry`);
     }
   }
-  return { failures, violations, warnings, counts };
+  return { failures, violations, warnings, obsolete, counts };
 }
 
 export function writeBaseline(paths, file, { strict = false } = {}) {
@@ -216,8 +226,9 @@ function runCli() {
     return;
   }
 
-  const { failures, violations, warnings } = checkScale(paths, { baseline, strict });
+  const { failures, violations, warnings, obsolete } = checkScale(paths, { baseline, strict });
   for (const w of warnings) console.warn(`warn ${w.file}:${w.line}: ${w.reason}`);
+  for (const o of obsolete) console.warn(`note ${baseline}: ${o} is no longer a violation; --write-baseline drops it`);
   if (failures.length > 0) {
     for (const f of failures) console.error(f);
     console.error(`\nFAIL: ${failures.length} scale problem(s).`);

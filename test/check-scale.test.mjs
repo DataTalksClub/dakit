@@ -105,6 +105,21 @@ assert.deepEqual(migrated.warnings.map((v) => v.reason), ["gap: 8px: raw 8px: wr
 assert.equal(checkScale([css], { baseline, strict }).failures.length, 1, "--strict with a baseline: the on-grid px fails until it is a token");
 assert.ok(!readFileSync(baseline, "utf8").includes("gap: 6px"));
 
+// A baseline written before the rule allowed 1px lists hairlines as debt.
+// Those entries are obsolete, not stale: they are skipped, so upgrading the
+// script never fails a baseline, and the next --write-baseline drops them.
+const carried = JSON.parse(readFileSync(baseline, "utf8"));
+carried["app.css"]["gap: 1px"] = 1;
+carried["app.css"]["padding: 1px 8px"] = 1;
+writeFileSync(baseline, JSON.stringify(carried));
+const upgraded = checkScale([css], { baseline });
+assert.deepEqual(upgraded.failures, [], "entries the rule now allows do not fail");
+assert.deepEqual(upgraded.obsolete, ['app.css "gap: 1px"', 'app.css "padding: 1px 8px"']);
+writeBaseline([css], baseline);
+const dropped = readFileSync(baseline, "utf8");
+assert.ok(!dropped.includes('"gap: 1px"') && !dropped.includes('"padding: 1px 8px"'), "--write-baseline drops them");
+assert.ok(dropped.includes('"padding: 1px 5px"'), "and keeps the hairline that hides an off-grid px");
+
 // The CLI, the way an app's CI runs it.
 const cli = join(root, "../scripts/check-scale.mjs");
 const run = (...args) => spawnSync(process.execPath, [cli, ...args], { encoding: "utf8" });
