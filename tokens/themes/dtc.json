@@ -1,0 +1,61 @@
+{
+  "$description": "Optional DataTalks.Club brand theme override. Load dist/theme-dtc.css after dist/dakit.css and set data-brand=\"dtc\" on <html>. Every key must exist in semantic.json, and all contrast pairs are checked in both light and dark modes.",
+  "light": {
+    "accent": {
+      "$type": "color",
+      "default": { "$value": "{blue.500}" },
+      "hover": { "$value": "{blue.600}" },
+      "soft": { "$value": "{blue.50}" },
+      "deep": { "$value": "{blue.600}" },
+      "deep-hover": { "$value": "{blue.600}" },
+      "deeper": { "$value": "{blue.700}" }
+    },
+    "text": {
+      "$type": "color",
+      "link": { "$value": "{blue.500}" },
+      "link-hover": { "$value": "{blue.600}" }
+    },
+    "focus": {
+      "$type": "color",
+      "ring": { "$value": "rgba(49, 95, 143, 0.6)" }
+    },
+    "selection": {
+      "$type": "color",
+      "$value": "#dde9f7"
+    },
+    "info": {
+      "$type": "color",
+      "text": { "$value": "{blue.500}" },
+      "bg": { "$value": "{blue.50}" }
+    }
+  },
+  "dark": {
+    "accent": {
+      "$type": "color",
+      "default": { "$value": "{blue.400}" },
+      "hover": { "$value": "{blue.300}" },
+      "soft": { "$value": "rgba(88, 166, 255, 0.14)" },
+      "deep": { "$value": "{blue.700}" },
+      "deep-hover": { "$value": "{blue.600}" },
+      "deeper": { "$value": "{blue.900}" }
+    },
+    "text": {
+      "$type": "color",
+      "link": { "$value": "{blue.400}" },
+      "link-hover": { "$value": "{blue.300}" }
+    },
+    "focus": {
+      "$type": "color",
+      "ring": { "$value": "rgba(88, 166, 255, 0.55)" }
+    },
+    "selection": {
+      "$type": "color",
+      "$value": "rgba(88, 166, 255, 0.35)"
+    },
+    "info": {
+      "$type": "color",
+      "text": { "$value": "{blue.300}" },
+      "bg": { "$value": "rgba(88, 166, 255, 0.12)" }
+    }
+  }
+}

@@ -5,8 +5,44 @@ and why. Examples use the `.dk-*` components from `css/components.css`.
 
 ## Layout & spacing
 
-- The 4px grid (`--dk-space-*`) is the only spacing. Inside cards: `space-4`.
-  Between cards/sections: `space-4` to `space-6`. Page gutter: `space-6`.
+### Mobile-first by default
+
+Design and implement every screen at **375px first**, then layer desktop
+enhancements above `820px`:
+
+- **Single-column flow first.** Stack sections, form fields, and split panes
+  vertically by default; introduce multi-column grids or side-by-side panes
+  only when the viewport has room (`> 820px`).
+- **Zero horizontal overflow.** No element may widen the document beyond `100vw`
+  at 375px. Long URLs, IDs, and code chips wrap or scroll inside their own
+  container (`overflow-x: auto` on code blocks and wide tables; never on `body`).
+- **44px touch targets.** Every interactive control (buttons, inputs, selects,
+  tabs, nav links, checkboxes via `label.dk-check`) must be at least
+  `--dk-size-touch` (44px) tall on coarse pointers and viewports `≤ 820px`.
+- **Safe action wrapping.** Toolbars and button clusters wrap cleanly; primary
+  actions stay easy to reach without floating action buttons.
+
+### The 4px spacing scale
+
+All margins, padding, and gaps must come from `--dk-space-*` (4px grid) or the
+semantic spacing roles. Never invent ad-hoc values like `6px`, `10px`, `14px`,
+or `18px`.
+
+| Token | Value | Typical use |
+|---|---|---|
+| `--dk-space-1` | 4px | Tight inline icon-to-label gap, compact track padding |
+| `--dk-space-2` | 8px | Vertical cell padding, tight stack, chip gaps |
+| `--dk-space-3` | 12px | `--dk-gap-control`: gap between adjacent controls, horizontal cell padding |
+| `--dk-space-4` | 16px | `--dk-gap-block`, `--dk-pad-panel`: card padding, space above/below blocks |
+| `--dk-space-5` | 20px | Generous card padding or form section breathing room |
+| `--dk-space-6` | 24px | `--dk-gap-section`: space between page sections, page gutter |
+| `--dk-space-7` | 32px | Major vertical separation (auth/empty-state hero breathing room) |
+| `--dk-space-8` | 40px | Outer page top/bottom breathing room on standalone pages |
+
+**Proximity rule:** inner gaps must be smaller than outer gaps. If items inside a
+card are separated by `space-4` (16px), cards themselves must be separated by at
+least `space-5` or `space-6` (20–24px) so the eye reads groups effortlessly.
+
 - Page content maxes out at `--dk-size-content-max` and centers; dense
   operational screens may use the full width when the data needs it.
 - Shell widths: `--dk-size-sidebar` (240), `--dk-size-rail` (56),
@@ -14,9 +50,9 @@ and why. Examples use the `.dk-*` components from `css/components.css`.
   `--dk-size-panel` (384); reading/queue surfaces `--dk-size-measure` (896);
   the list pane of a list–detail split `--dk-size-split-list` (320, see
   `docs/list-detail.md`).
-  Control heights: `sm` 28 (toolbars, table
-  rows), `md` 34 (default), `lg` 40 (page-level actions). Never below 44px
-  touch targets on anything usable from a phone.
+- Control heights: `sm` 28 (toolbars, table rows), `md` 34 (default), `lg` 40
+  (page-level actions). Never below 44px touch targets on anything usable from
+  a phone.
 
 ### Spacing by role
 
@@ -126,8 +162,8 @@ leads with its actionable list, not a stat strip or KPI tiles restating it.
   on a screen both shout in accent, one of them shouldn't.
 - **Status colors report status:** `success` (done, healthy), `warning`
   (due, degrading), `danger` (overdue, failed, destructive), `info` (neutral
-  attention). Outside a status, they don't appear — that rule is dapier's
-  "status hues (status only)" and it holds system-wide.
+  attention). Outside a status, they don't appear — status hues are for status
+  only, system-wide.
 - Status comes as a pair — `text` on `bg` — and the build verifies each pair.
   Badges are fill-only (no colored border). Don't mix a status text onto an
   unrelated background.
@@ -240,13 +276,33 @@ Carbon's table toolbar and Linear's column "+" do it.
 - Validate with the status triplets: `danger` for errors, `warning` for
   "proceed with care" — text alongside, color never alone.
 
-## Tables & density
+## Tables, alignment & density
 
-- Tables are the default data surface: `text-md` body, `text-xs` uppercase
-  `border-default` headers, row hover via `bg-hover`.
+- **Hierarchy & density:** Show one dominant question or register per view.
+  Use `space-4` inside panels and `space-6` between sections; avoid cramming
+  multiple competing headers, stat strips, or nested cards onto one screen.
+- **Alignment:** Left-align text, labels, and row titles on a clean vertical
+  axis. Right-align numbers and mono quantities in tables so decimals and
+  units scan vertically. Align icons and inline controls to the center axis of
+  their row (`align-items: center`).
+- **Tables:** Tables are the default data surface: `text-md` body, `text-xs`
+  uppercase `border-default` headers, row hover via `bg-hover`. On phone widths
+  (`≤ 820px`), convert dense multi-column tables into labelled rows or wrap in
+  a horizontal scroll container so the page never overflows.
 - Status in tables is a `dk-badge` or `dk-dot` + text — never color alone,
   never a bare colored cell.
-- Numbers align right and render in mono.
+
+## Empty & error states
+
+- **Empty states (`.dk-empty`):** Every collection, search, and detail pane
+  needs an explicit empty state. State clearly why nothing is shown ("No
+  schedules yet" or "No matches for 'foo'") and offer one safe next action
+  (e.g. "Create the first schedule" or "Clear filters"). Never show a blank
+  box or a false `0` summary tile.
+- **Error states:** Surface errors inline where the action or fetch failed
+  using `--dk-danger-bg` + `--dk-danger-text` (`.dk-callout--danger` or
+  inline field validation) with plain, actionable copy and a direct recovery
+  control ("Try again"). Never swallow errors silently or dump raw stack traces.
 
 ## Motion
 

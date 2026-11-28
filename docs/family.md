@@ -1,18 +1,17 @@
 # The dakit family spec
 
-One design family across dataops, relay, dapier, and dataqna. **dataops is the
-canonical reference**: its rendered UI and `frontend/DESIGN_SYSTEM.md` define
-the look; this file generalizes that look into recipes every app copies. When
-this spec and an app's current CSS disagree, the app changes.
+One design family across every application built on dakit. This spec defines
+the shared layout, component recipes, and visual rules so independent apps
+share one coherent look. When this spec and an app's current CSS disagree, the
+app changes.
 
 Tokens come from dakit (`--dk-*`); component classes from `css/components.css`
 (`.dk-*`). Recipes below show the structural CSS an app ports into its own
 stylesheet using `--dk-*` roles — copy the recipe, rename nothing inside it
 except the app-local class prefix. An app may instead vendor
 `dist/tokens.css` only and mirror the base layer's element defaults (fonts,
-select chevron, focus ring) in its own stylesheet — dataops, the canonical
-reference, does exactly that; keep such mirrors byte-equal to `css/base.css`
-and never bake raw colors into them.
+select chevron, focus ring) in its own stylesheet; keep such mirrors byte-equal
+to `css/base.css` and never bake raw colors into them.
 
 ## Shell and account chrome
 
@@ -20,13 +19,13 @@ The app shell is a kit component now: `css/shell.css` + `dist/shell.js`,
 specified in **[shell.md](shell.md)**, which supersedes the sidebar recipe and
 account-chrome rules that used to live here. In short:
 
-- **Operator apps with 4+ destinations** (dataops, relay, dapier, agent-hub):
+- **Operator apps with 4+ destinations**:
   240px sidebar (`--dk-size-sidebar`) holding only navigation — brand row with
   the notification bell, optional search, grouped nav, one account row. It
   collapses to a 56px icon rail (`--dk-size-rail`) that keeps every control.
-- **2–3 destinations** (dataqna admin, dapier designer): `.dk-shell--topbar`,
+- **2–3 destinations**: `.dk-shell--topbar`,
   a 48px bar with brand, links, and an avatar-only account trigger.
-- **Single-purpose views** (dataqna room, present, public pages, the device
+- **Single-purpose views** (live rooms, present, public pages, the device
   approval page): no shell; they keep a compact theme control of their own.
 - **Mobile (≤820px)**: 48px bar with menu, title, bell, avatar; navigation in
   a modal drawer.
@@ -44,7 +43,7 @@ account-chrome rules that used to live here. In short:
    attention" list itself, with at most one count in its heading or button.
 3. Content in **one bordered container with divided rows** — not nested
    cards. Container header/footer bands sit on `--dk-bg-muted`.
-4. Readable measure for text-heavy work: 760–820px (dataops queues use 896px
+4. Readable measure for text-heavy work: 760–820px (dense queue views use 896px
    containers centered in the canvas).
 
 Container + row recipe:
@@ -107,7 +106,7 @@ that a `--dk-*` role already covers.
 
 ## Icons
 
-One icon language family-wide, on dataops's geometry (the family reference):
+One icon language across the system:
 **inline SVG, 24×24 viewBox paths rendered at 20px, `stroke="currentColor"`,
 stroke-width 1.8, round caps/joins, no fills** — the same drawing style as the
 dakit select chevron. No icon fonts, no emoji, no mixed sets. Nav and rows
@@ -135,12 +134,12 @@ migrate to the 24-grid set — do not mix the two sets in one app.)
 - Theming: `data-theme` attribute on the document element + theme-pinned
   `color-scheme` (dakit base layer handles it). Dark values come from the
   tokens — never synthesize by inverting light values.
-- Density exceptions already sanctioned: dataqna room 16px phone body,
-  dapier designer canvas 13.5px. Nothing else.
+- Density exceptions: reading-room phone body at 16px, or a visual node/workflow
+  canvas at 13.5px. Avoid other ad-hoc overrides.
 
 ## Acceptance for "same family"
 
-A redesigned app passes when a side-by-side with dataops shows: same shell
+An app passes when a side-by-side with the showcase and reference stills shows: same shell
 geometry, same page-header scale, same row-list rhythm, same button hierarchy,
 same status language, same icon strokes, same focus treatment, and identical
 `--dk-*` palette in both themes — with no app-local hex, radii, shadows, or

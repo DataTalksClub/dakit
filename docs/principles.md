@@ -1,15 +1,13 @@
 # Principles
 
-The merged philosophy behind dakit, drawn from what already worked in the
-existing tools. These are the arguments to reach for when a style question
-isn't settled by a token.
+The philosophy behind dakit. These are the arguments to reach for when a style
+question isn't settled by a token.
 
 ## 1. Calm surfaces, one accent
 
 Neutral gray surfaces do the work; color is spent in exactly one place — the
 accent — plus semantic status. A screen should pass the squint test as
-structure, not as confetti. Inherited from dataops (Primer-style neutrals) and
-dapier ("one signal green" → here: one signal blue). Accent borders are
+structure, not as confetti: neutral surfaces paired with one signal blue. Accent borders are
 strictly forbidden: no colored outlined alert or callout boxes, no status- or
 accent-colored perimeters, and no colored left stripes, top bars, rails, or
 inset edge shadows. Borders are always neutral, 1px, and even on all sides.
@@ -76,9 +74,8 @@ leave it out.
 
 Every text/background pair that can co-occur is declared in
 `tokens/contrast.json` and measured at build time in both themes. AA (4.5:1)
-is the floor. The projects' history is the reason: dapier checks pairs
-numerically, dataops once shipped a muted gray that measured 3.03:1 and had to
-be recalled.
+is the floor — automated checks catch regressions before a muted gray measuring
+3.03:1 ever ships to production.
 
 ## 6. Dark is a remap, not a redesign
 
@@ -89,7 +86,7 @@ one only.
 ## 7. Self-hosted, dependency-free
 
 Fonts ship from the repo (SIL OFL); the system is plain CSS and JSON with no
-runtime dependencies. Internal tools must not make third-party requests, and a
+runtime dependencies. Applications can avoid third-party font/CDN requests, and a
 design system that needs a build pipeline to consume is a design system teams
 will skip.
 
