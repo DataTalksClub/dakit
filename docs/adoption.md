@@ -168,26 +168,44 @@ together). The dakit build runs it over `css/`.
 
 ## Scale enforcement (scripts/check-scale.mjs)
 
-Apps space and size things on dakit's scales. The scale checker fails on:
+Apps space and size things on dakit's scales (`docs/guidelines.md`, "The 4px
+spacing scale"). A `padding`, `margin`, `gap` or `inset` value (any longhand)
+takes `--dk-space-*`, `--dk-gap-*` or `--dk-pad-*`, or a `calc()` of them. The
+scale checker keeps two raw values, `0` and the `1px` hairline that seats a
+border inside a grid-sized box, and grades every other raw px:
 
-- a px `padding`, `margin`, `gap` or `inset` value (any longhand) that is not a multiple of 4;
-- a raw px `font-size` (use a `--dk-text-*` step);
-- any negative `margin`, which is a layout trick the grid cannot express (a
-  hit area faked with `margin: -6px`); restructure the box.
+- **off the 4px grid** (`6px`, `10px`, `14px`): fails. The scale has no such step.
+- **on the grid but written as px** (`8px`, `calc(x + 4px)`): a warning, and
+  a failure with `--strict`. The message names the token to write
+  (`raw 8px, 12px: write var(--dk-space-2) var(--dk-space-3)`).
 
-Existing debt goes in a baseline file that may only shrink. A violation that is
-not in the baseline fails, and so does a baseline entry that no longer occurs,
-so migrating a rule forces the list down. `--write-baseline` creates the file
-and later rewrites it with entries removed; it refuses to add or raise one.
+Two more rules fail outright: a raw px `font-size` (use a `--dk-text-*`
+step), and any negative `margin`, which is a layout trick the grid cannot
+express (a hit area faked with `margin: -6px`); restructure the box.
+
+The default grade exists so an app's baseline stays valid the day it updates
+the vendored script. A new app runs `--strict` from its first line; an app
+with debt runs the default grade, then adopts `--strict` by deleting its
+baseline and writing it again. dakit itself runs the strict grade: `npm run
+check-scale` covers `css/` and the showcases, and the build and CI run it.
 
 ```bash
+# New app, no debt: everything that is not a token fails.
+node path/to/vendor/dakit/check-scale.mjs --strict path/to/app/styles
+
+# Existing app: the off-grid debt is baselined and may only shrink.
 node path/to/vendor/dakit/check-scale.mjs --baseline path/to/scale-baseline.json path/to/app/styles
 node path/to/vendor/dakit/check-scale.mjs --write-baseline path/to/scale-baseline.json path/to/app/styles
 ```
 
+A baseline file may only shrink. A failure not in the baseline fails, and so
+does a baseline entry that no longer occurs, so migrating a rule forces the
+list down. `--write-baseline` creates the file and later rewrites it with
+entries removed; it refuses to add or raise one. Warnings are not
+baselined: they never fail in the default grade.
+
 Baseline keys are file paths relative to the baseline file. File discovery and
-vendoring match the other checkers. It is opt-in per site: only DataOps runs it
-today.
+vendoring match the other checkers.
 
 ## Cascade layers
 

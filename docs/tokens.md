@@ -35,6 +35,10 @@ plus the scale groups `text-` (type sizes), `space-`, `radius-`, `size-`. If a n
 dash-level to be understood (`bg-inset`, `text-on-accent`), that's fine; if it
 needs three, the model is wrong.
 
+Spacing roles are layout, not colour, so they are defined once in the light
+theme and have no dark value: `gap-control`, `gap-block`, `gap-section`,
+`pad-cell`, `pad-panel`, `pad-page` and `pad-page-wide`.
+
 Two depths of the accent: `accent-default`/`accent-hover` are the accent as a
 control — fills, links, strokes. `accent-deep`/`accent-deeper` are the accent
 as a *field*: brand bands and hero gradients that carry white ink

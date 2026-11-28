@@ -14,13 +14,15 @@ then enhanced for larger viewports (`> 820px`).
   vertically in the base styles. Add multi-column grids or side-by-side layouts
   only inside `@media (min-width: 821px)` (or let dakit's built-in `<= 820px`
   rules collapse them cleanly).
-- **Zero horizontal overflow at 375px:**
+- **Zero horizontal overflow at 375px, and again at 360px:**
   - Never give containers fixed pixel widths wider than `100%` without
     `max-width: 100%`.
   - Use `min-width: 0` on flex/grid children that hold long text, URLs, or
     `.dk-mono` IDs so they can shrink and wrap (`overflow-wrap: anywhere`).
-  - Wrap wide data tables or `<pre>` code blocks in `overflow-x: auto`
-    containers so the page itself never scrolls horizontally.
+  - Turn a dense multi-column table into labelled rows (each cell shows its
+    column name) at `<= 820px`, or wrap it, like a `<pre>` code block, in an
+    `overflow-x: auto` container so the page itself never scrolls
+    horizontally.
 - **No floating action buttons (FABs):** keep create actions in
   `.dk-collection-header` or `.dk-toolbar`, where they wrap naturally with the
   collection title.
@@ -55,7 +57,8 @@ At `<= 820px` or on coarse pointers (`(pointer: coarse)`):
 
 - Use `--dk-text-body` (`14px`) or `--dk-text-md` (`13px`) for body and form
   controls; never shrink text below `--dk-text-xs` (`11px`).
-- Keep page gutters at `--dk-space-4` (16px) on phone and `--dk-space-6` (24px)
-  on desktop.
+- The page gutter is `--dk-pad-page` (16px) up to 820px and
+  `--dk-pad-page-wide` (24px) above it, written as `padding-inline`. Inside
+  the app shell a page adds no gutter: `.dk-main` already has one.
 - Stack form actions cleanly or place primary action last/full-width when
   appropriate inside mobile dialog footers.

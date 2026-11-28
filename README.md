@@ -28,7 +28,7 @@ primitives, self-hosted fonts, and built-in agent skills — licensed under MIT.
 ### 1. Install or vendor
 
 Install from a local path or git URL, or copy `dist/` and `fonts/` into your
-project (for example with `node scripts/sync.mjs --to path/to/app/static/dakit`).
+project (for example with `node scripts/sync.mjs --dest path/to/app/static/dakit`).
 
 ### 2. Include the stylesheet
 
@@ -115,8 +115,11 @@ showcase*.html             living style guides for components, shell, split & de
 ## Build & checks
 
 ```bash
-npm run build   # builds dist/ and verifies aliases, theme coverage, WCAG contrast & CSS rules
-npm test        # runs static rule tests + unit & Playwright behaviour tests
+npm run build         # builds dist/ and verifies aliases, theme coverage, WCAG contrast & CSS rules
+npm test              # runs static rule tests + unit & Playwright behaviour tests
+npm run check-borders # no accent borders, stripes or coloured outlines in css/ and the showcase
+npm run check-colors  # no raw colour literals in css/ and the showcase
+npm run check-scale   # spacing and type come from the scales (strict): css/ and every showcase
 ```
 
 ## Rules in one breath
@@ -124,8 +127,11 @@ npm test        # runs static rule tests + unit & Playwright behaviour tests
 Applications use **semantic tokens only** (`--dk-text-muted`, `--dk-danger-bg`),
 never primitive ramps or raw hex. Color carries status, not decoration: one
 accent, neutral `1px` borders only (no accent borders), everything on the `4px`
-space grid, mobile-first at `375px` with `44px` touch targets, and WCAG AA
-contrast in both themes.
+space grid and written as tokens (`--dk-space-*`, `--dk-gap-*`, `--dk-pad-*`;
+the only raw values are `0` and `1px`), mobile-first at `375px` with `44px`
+touch targets, and WCAG AA contrast in both themes. `docs/guidelines.md` has
+the rules for spacing, density, alignment, and the empty, loading, error and
+validation states.
 
 ## License
 
