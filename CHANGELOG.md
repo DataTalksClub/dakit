@@ -118,9 +118,35 @@ in a minor version with migration notes.
   `size.panel` (384), `size.measure` (896); contrast pairs for text on
   `bg.muted`/`bg.hover`.
 - `showcase-shell.html` and `showcase-device.html`.
+- Page gutter roles `pad.page` (`--dk-pad-page`, 16px, up to 820px) and
+  `pad.page-wide` (`--dk-pad-page-wide`, 24px, above it). Spacing roles are
+  layout, so they have no dark value. The phone shell (`.dk-main`) and the
+  showcase use them.
+- `npm run check-scale`: the scale checker in its strict grade over `css/`
+  and every showcase. The build and CI run it too, and `npm test` fails if
+  dakit's own sources stop passing it.
+- Design guidelines (`docs/guidelines.md`): the spacing scale as rules (one
+  gap between two blocks, vertical rhythm, card and panel padding, page
+  gutters), "Density & visual hierarchy" (one primary action per view,
+  aligned edges, toolbar order search and filters then create then
+  secondary, tables), and "States" for empty, loading, error and validation.
+  The mobile-first rules add a 360px check and tables that become rows.
+- `docs/reports/dataops-ui-audit.md`: spacing, hierarchy, alignment, border
+  and token-drift problems in DataOps, with file and line, for a follow-up.
 
 ### Changed
 
+- `scripts/check-scale.mjs` grades raw px. The only raw values a `margin`,
+  `padding`, `gap` or `inset` may keep are `0` and the `1px` hairline. A raw
+  px off the 4px grid fails as before; a raw px on the grid (`8px` instead
+  of `var(--dk-space-2)`) is a warning, and a failure with `--strict`, with
+  the token to write in the message. The default grade keeps an existing
+  baseline valid; an app that adopts `--strict` deletes its baseline and
+  writes it again. Raw px `font-size` and negative margins fail as before.
+- A select's chevron box is 12px wide (was 10px), a space step, with the same
+  ink centred in it; the text clears it by `calc(3 * var(--dk-space-3))`
+  (36px, was 34px).
+- Inline `code`, `kbd` and `samp` pad with `--dk-space-1` (4px, was 5px).
 - Accent borders are forbidden. Use neutral borders, tinted status fills, and
   text or badges; keyboard focus outlines remain the sole exception.
 - Token files use W3C DTCG 2025.10 `$value`, `$type`, and `$description` syntax.

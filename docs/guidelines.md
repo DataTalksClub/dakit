@@ -7,26 +7,40 @@ and why. Examples use the `.dk-*` components from `css/components.css`.
 
 ### Mobile-first by default
 
-Design and implement every screen at **375px first**, then layer desktop
+Design and implement every screen at **375px first**, check it again at
+**360px** (the narrowest common Android width), then layer desktop
 enhancements above `820px`:
 
 - **Single-column flow first.** Stack sections, form fields, and split panes
   vertically by default; introduce multi-column grids or side-by-side panes
   only when the viewport has room (`> 820px`).
-- **Zero horizontal overflow.** No element may widen the document beyond `100vw`
-  at 375px. Long URLs, IDs, and code chips wrap or scroll inside their own
-  container (`overflow-x: auto` on code blocks and wide tables; never on `body`).
-- **44px touch targets.** Every interactive control (buttons, inputs, selects,
-  tabs, nav links, checkboxes via `label.dk-check`) must be at least
-  `--dk-size-touch` (44px) tall on coarse pointers and viewports `≤ 820px`.
+- **Zero horizontal overflow.** No element may widen the document at 360px
+  or 375px: `document.documentElement.scrollWidth` never exceeds
+  `window.innerWidth`. Long URLs, IDs, and code chips wrap
+  (`min-width: 0` and `overflow-wrap: anywhere` on the flex or grid child
+  that holds them) or scroll inside their own container (`overflow-x: auto`
+  on code blocks and wide tables; never on `body`).
+- **44px touch targets.** Every interactive control (buttons, inputs,
+  selects, tabs, nav links, checkboxes via `label.dk-check`) is at least
+  `--dk-size-touch` (44px) tall on coarse pointers and viewports `≤ 820px`,
+  with `--dk-space-2` or more between adjacent targets so a thumb cannot
+  hit the neighbour.
+- **Tables become rows.** A dense multi-column table degrades at `≤ 820px`
+  into labelled rows, each cell showing its column name, or scrolls inside
+  its own container. No column is reached by scrolling the page sideways.
+- **Dialogs become sheets.** At `≤ 820px` a `.dk-dialog` is a full-screen
+  sheet with its foot pinned to the bottom (see "Dialogs").
 - **Safe action wrapping.** Toolbars and button clusters wrap cleanly; primary
   actions stay easy to reach without floating action buttons.
 
 ### The 4px spacing scale
 
-All margins, padding, and gaps must come from `--dk-space-*` (4px grid) or the
-semantic spacing roles. Never invent ad-hoc values like `6px`, `10px`, `14px`,
-or `18px`.
+Spacing comes from tokens. Every `margin`, `padding`, and `gap` is a
+`--dk-space-*` step, a semantic spacing role, or a `calc()` of them. The
+only raw values allowed are `0` and the `1px` hairline that seats a border
+inside a grid-sized box (`.dk-badge`'s `padding: 1px var(--dk-space-2)`).
+Never write `6px`, `10px`, `14px`, or `18px`, and never an on-grid `8px`
+where `var(--dk-space-2)` says the same thing.
 
 | Token | Value | Typical use |
 |---|---|---|
@@ -35,13 +49,54 @@ or `18px`.
 | `--dk-space-3` | 12px | `--dk-gap-control`: gap between adjacent controls, horizontal cell padding |
 | `--dk-space-4` | 16px | `--dk-gap-block`, `--dk-pad-panel`: card padding, space above/below blocks |
 | `--dk-space-5` | 20px | Generous card padding or form section breathing room |
-| `--dk-space-6` | 24px | `--dk-gap-section`: space between page sections, page gutter |
+| `--dk-space-6` | 24px | `--dk-gap-section`: space between page sections; `--dk-pad-page-wide`: the page gutter above 820px |
 | `--dk-space-7` | 32px | Major vertical separation (auth/empty-state hero breathing room) |
 | `--dk-space-8` | 40px | Outer page top/bottom breathing room on standalone pages |
 
 **Proximity rule:** inner gaps must be smaller than outer gaps. If items inside a
 card are separated by `space-4` (16px), cards themselves must be separated by at
 least `space-5` or `space-6` (20–24px) so the eye reads groups effortlessly.
+
+The scale alone does not keep a rhythm. Four rules do:
+
+- **One gap between two blocks, never two.** Exactly one declaration draws
+  the space between adjacent blocks: the parent's `gap` (a `.dk-stack`) or
+  one margin on the later block. Never both, and never a margin on each.
+  Margins do not collapse inside flex and grid containers, so they add to
+  the gap and to each other; that is how 16px becomes 32px between sections
+  while 8px separates what belongs together.
+- **Vertical rhythm.** A heading sits closer to the content it introduces
+  than to the block before it: `space-1` to `space-2` from a heading to its
+  content, `gap-block` to `gap-section` from the previous block to the
+  heading. A section's last block carries no bottom margin; the section gap
+  above the next heading does that job.
+- **Card and panel padding.** A bordered panel or card pads with
+  `--dk-pad-panel` (16px) on all sides. When its content is a table or
+  divided rows, the cells pad with `--dk-pad-cell` and the panel itself
+  with none; a heading or a header or footer band inside it sits in a band
+  padded `var(--dk-space-3) var(--dk-space-4)` (`.dk-form-actions`,
+  `.dk-callout`) or `var(--dk-gap-block) var(--dk-space-4)`
+  (`.dk-table-footer`): 16px at the sides, like `--dk-pad-panel`, so it
+  lines up with every other panel. Nothing inside a panel sets an outer
+  margin.
+- **Page gutters.** `--dk-pad-page` (16px) between the viewport edge and the
+  content up to 820px, `--dk-pad-page-wide` (24px) above it, written as
+  `padding-inline`:
+
+  ```css
+  .page { padding-inline: var(--dk-pad-page); }
+  @media (min-width: 821px) { .page { padding-inline: var(--dk-pad-page-wide); } }
+  ```
+
+  Inside the app shell a page adds no gutter of its own: `.dk-main` already
+  has one (`--dk-pad-page` up to 820px, its own 24px × 32px frame above). A
+  bar above the page uses the same two roles for its inline padding, so its
+  wordmark and the page content share an edge.
+
+`scripts/check-scale.mjs` enforces the scale: a raw px off the grid fails,
+and with `--strict` any raw px beyond `0` and `1px` fails, with the token
+to write in the message. `npm run check-scale` runs the strict grade over
+this repository (`docs/adoption.md`, "Scale enforcement").
 
 - Page content maxes out at `--dk-size-content-max` and centers; dense
   operational screens may use the full width when the data needs it.
@@ -65,6 +120,11 @@ Pick the role, not a number. The semantic aliases resolve to the 4px grid:
 | `--dk-gap-section` | 24 | page sections |
 | `--dk-pad-cell` | 8 12 | table cells and divided rows |
 | `--dk-pad-panel` | 16 | inside a bordered panel or card |
+| `--dk-pad-page` | 16 | the viewport edge and the page content, up to 820px |
+| `--dk-pad-page-wide` | 24 | the same above 820px |
+
+The roles are the same in both themes: spacing is layout, not colour, so
+none of them has a dark value.
 
 A control that sits inside a block's header or footer band uses the band's
 padding instead of `gap-block`.
@@ -182,6 +242,25 @@ leads with its actionable list, not a stat strip or KPI tiles restating it.
 - Single exception: the keyboard focus indicator (`outline: 3px solid
   var(--dk-focus-ring)` with `outline-offset: 2px` on `:focus-visible`).
 
+So status is a fill and words, and the edge of whatever reports it stays
+neutral. A row shows a fill-only badge, or a dot and text; a region shows the
+tinted callout, whose own border is transparent:
+
+```html
+<span class="dk-badge dk-badge--warning">Due soon</span>
+<span><span class="dk-dot dk-dot--danger" aria-hidden="true"></span> Failed</span>
+
+<div class="dk-callout dk-callout--danger" role="alert">
+  <div class="dk-callout__body">
+    <div class="dk-callout__title">Couldn't save the schedule</div>
+    Try again.
+  </div>
+</div>
+```
+
+Never a status or accent border, a left stripe, a top bar, a rail, or a
+coloured outline. `scripts/check-borders.mjs` fails each of them.
+
 ## Buttons
 
 - One primary (`--primary`) action per view. Everything else is
@@ -273,36 +352,141 @@ Carbon's table toolbar and Linear's column "+" do it.
   tokens). Labels, prose, counts, headings and dialog titles are sans. Mono
   maxes at `weight-medium` (500): only 400/500 ship, and the font face maps
   bolder requests to 500 rather than synthesizing a smeared bold.
-- Validate with the status triplets: `danger` for errors, `warning` for
-  "proceed with care" — text alongside, color never alone.
+- Validation follows "States": `danger` for an error that blocks the
+  submit, `warning` for "proceed with care", the message in
+  `.dk-field-error`, text alongside colour and never colour alone.
 
-## Tables, alignment & density
+## Density & visual hierarchy
 
-- **Hierarchy & density:** Show one dominant question or register per view.
-  Use `space-4` inside panels and `space-6` between sections; avoid cramming
-  multiple competing headers, stat strips, or nested cards onto one screen.
-- **Alignment:** Left-align text, labels, and row titles on a clean vertical
-  axis. Right-align numbers and mono quantities in tables so decimals and
-  units scan vertically. Align icons and inline controls to the center axis of
-  their row (`align-items: center`).
-- **Tables:** Tables are the default data surface: `text-md` body, `text-xs`
-  uppercase `border-default` headers, row hover via `bg-hover`. On phone widths
-  (`≤ 820px`), convert dense multi-column tables into labelled rows or wrap in
-  a horizontal scroll container so the page never overflows.
-- Status in tables is a `dk-badge` or `dk-dot` + text — never color alone,
-  never a bare colored cell.
+A working screen answers one question. Everything on it is there to be read
+in that order or acted on, and nothing competes with anything else.
 
-## Empty & error states
+- **One register per view.** Show one dominant question or list. Use
+  `space-4` inside panels and `space-6` between sections; avoid cramming
+  multiple competing headers, stat strips, or nested cards onto one screen
+  ("Counts and metrics" names the one exception).
+- **One primary action per view.** One filled `--primary` button: the page's
+  create action or its submit. Everything else is `--secondary`, and a
+  destructive action is `--danger`, kept away from the primary. A view with
+  two filled buttons has none ("Action placement" says where it goes).
+- **Hierarchy by step, not by variety.** A level is one text step and one
+  weight (`text-xl` semibold for h2, `text-lg` semibold for h3, `text-body`
+  regular for copy). A fourth level is not invented with colour, all caps,
+  or letter-spacing, and a paragraph is never bold to make it matter.
+- **Density is set per region, not per element.** A toolbar and the rows it
+  controls are `--sm` (28px) throughout; a form uses the default size
+  (34px); `--lg` (40px) is for a page's one primary action. On a phone every
+  one of them is a 44px target.
 
-- **Empty states (`.dk-empty`):** Every collection, search, and detail pane
-  needs an explicit empty state. State clearly why nothing is shown ("No
-  schedules yet" or "No matches for 'foo'") and offer one safe next action
-  (e.g. "Create the first schedule" or "Clear filters"). Never show a blank
-  box or a false `0` summary tile.
-- **Error states:** Surface errors inline where the action or fetch failed
-  using `--dk-danger-bg` + `--dk-danger-text` (`.dk-callout--danger` or
-  inline field validation) with plain, actionable copy and a direct recovery
-  control ("Try again"). Never swallow errors silently or dump raw stack traces.
+### Aligned edges
+
+- Text, labels, icons, and row titles start on one vertical axis, the
+  panel's left padding edge. Nothing is nudged in by 2 or 4px to look
+  centred; an icon in a row sits in a fixed-width slot so every label after
+  it still starts on the axis.
+- Numbers and mono quantities are right-aligned in tables so decimals and
+  units scan vertically. Text columns and status columns (a badge is text)
+  are left-aligned.
+- Icons, avatars, and inline controls sit on the row's centre axis
+  (`align-items: center`).
+- The controls in one toolbar share one size, so they line up top and
+  bottom; a taller control goes on its own line, not between them.
+- Related controls read as one group by proximity: the gap inside a group
+  (`gap-control`, 12px) is smaller than the gap between groups (`gap-block`,
+  16px, or more).
+
+### Toolbar order: search and filters, create, secondary
+
+A register's `.dk-toolbar` reads left to right in the order people use it:
+
+1. **Search, then filters or view tabs.** The search `dk-input`, a
+   `dk-select` per filter, `.dk-tabs` for a single-choice view. They scope
+   the collection, so they come first.
+2. **The create action**, right after what scopes it: `+ New schedule` on
+   the small button, the page's one filled primary. A filtered collection
+   creates into the filter's scope.
+3. **Secondary actions** in `.dk-toolbar__end`, pushed right: the count said
+   once, then refresh and export; past three, a "..." menu.
+
+Never stack a separate action row above a filter row, and never move create
+to the page header's corner. On a phone the toolbar wraps: search and
+filters on the first line, create with them or directly under, secondary
+actions last, every control a 44px target.
+
+### Tables
+
+- Tables are the default data surface: `text-md` body, `text-xs` uppercase
+  `border-default` headers, row hover via `bg-hover`, cells padded with
+  `--dk-pad-cell`.
+- Status in tables is a `dk-badge` or `dk-dot` + text, never colour alone
+  and never a bare coloured cell.
+- At `≤ 820px` a dense multi-column table becomes labelled rows (each cell
+  shows its column name) or scrolls inside its own container.
+
+## States: empty, loading, error, validation
+
+A view that fetches, filters, or submits has four states besides its data.
+They are designed with the data state, not after it.
+
+### Empty (`.dk-empty`)
+
+- Every collection, search result, and detail pane has one. Say why nothing
+  is shown ("No schedules yet", "No matches for 'foo'") and offer one safe
+  next action: "Create the first schedule" for a new collection, "Clear
+  filters" for a search that found nothing.
+- Never a blank box, a bare "No data", or a false `0` summary tile. An
+  empty pane in a list–detail split says what to pick.
+- The create action in an empty state is a `--secondary` button; the
+  header's create stays where it is, so its location never moves.
+
+### Loading
+
+- **Nothing opens half-loaded.** A dialog that needs server data opens only
+  once its content is ready: `dakitDialogs.openWhenReady(trigger, load,
+  render)` keeps the trigger busy meanwhile (`aria-busy`, same size, a
+  spinner after 150ms, the `.dk-loading` overlay for a slow load) and
+  handles the error toast with Retry (`docs/dialog-loading.md`).
+- **One indicator per region.** A list or page that replaces its content
+  shows one `.dk-spinner` where the content will be. A refresh that keeps
+  the old content marks the region `aria-busy="true"` and changes nothing
+  else. `.dk-loading` is the modal one, for a load that blocks the page;
+  `.dk-skeleton` is only for a layout the user already knows. Never a
+  stack of grey placeholder cards.
+- **No layout jump.** The loading state reserves the space the content will
+  take.
+- **Nothing pops in late.** No field-by-field appearance, no buttons that
+  enable a moment later, no image-less avatars that flash.
+
+### Error
+
+- An error is shown where the action or fetch failed: `.dk-callout--danger`
+  (`--dk-danger-bg` + `--dk-danger-text`) for a region, `.dk-field-error`
+  under a field.
+- Plain, specific copy that says what happened and what to do ("Couldn't
+  save the schedule. Try again."), with the recovery action right there.
+  Never a page-level Refresh standing in for it, never a raw stack trace; a
+  reference ID may follow, in mono.
+- A failed region leaves the rest of the page working; a failed page keeps
+  its header and shows the callout.
+- An error is never swallowed, and a failed submit never clears what the
+  user typed.
+
+### Validation
+
+- Validate when the user leaves a field (`blur`) and again on submit, never
+  while they are still typing into a field they have not left.
+- An invalid field keeps its label and its value, gets `aria-invalid="true"`,
+  and shows the message in `.dk-field-error` (`space-1` below the control),
+  wired with `aria-describedby`. Colour is never the only sign: the message
+  says what is wrong and how to fix it ("Due date is required", "Ends must
+  be after starts").
+- A failed submit focuses the first invalid field; with more than one error
+  it also shows a `.dk-callout--danger` summary above the form.
+- `danger` is an error that blocks the submit; `warning` is "proceed with
+  care", a value that is valid but surprising.
+- While a submit is in flight its button is busy (`aria-busy="true"`, label
+  kept), so it cannot be sent twice; when the request fails, the button
+  comes back with the error.
 
 ## Motion
 

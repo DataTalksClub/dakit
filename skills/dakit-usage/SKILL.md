@@ -38,9 +38,15 @@ layer after `dist/dakit.css`.
    `--dk-accent-*`, `--dk-success-*`, `--dk-warning-*`, `--dk-danger-*`,
    `--dk-info-*`. Never reference `--dk-gray-*` or `--dk-blue-*` primitives, and
    never hardcode hex/rgb colors in app CSS.
-2. **4px spacing grid only:** use `--dk-space-1`..`--dk-space-8` (4px..40px) or
-   semantic spacing roles (`--dk-gap-control` 12px, `--dk-gap-block` 16px,
-   `--dk-gap-section` 24px, `--dk-pad-cell` 8px 12px, `--dk-pad-panel` 16px).
+2. **Spacing from tokens only:** every `margin`, `padding`, and `gap` is
+   `--dk-space-1`..`--dk-space-8` (4px..40px), a semantic spacing role
+   (`--dk-gap-control` 12px, `--dk-gap-block` 16px, `--dk-gap-section` 24px,
+   `--dk-pad-cell` 8px 12px, `--dk-pad-panel` 16px, and the page gutter
+   `--dk-pad-page` 16px / `--dk-pad-page-wide` 24px), or a `calc()` of them.
+   The only raw values are `0` and the `1px` hairline: no `6px`, no `10px`,
+   and no `8px` where `var(--dk-space-2)` says the same. Between two blocks
+   exactly one declaration draws the space. `scripts/check-scale.mjs`
+   enforces it (`--strict` for a new app, `--baseline` for existing debt).
 3. **Neutral borders only:** `1px solid var(--dk-border-default)` (or
    `--dk-border-strong` / `--dk-border-control-hover`). Accent borders, colored
    left/top stripes, and inset shadow accents are forbidden.
@@ -63,8 +69,15 @@ layer after `dist/dakit.css`.
 - **App shell & list–detail:** `.dk-shell` (`dist/shell.js`) for 4+ route apps
   or `.dk-shell--topbar` for 2–3 routes; `.dk-split` (`dist/split.js`) for
   master-detail views.
-- **Empty & error states:** always provide `.dk-empty` with explanation + next
-  action, and inline `.dk-callout--danger` / field errors with a retry action.
+- **Empty, loading, error & validation states** (`docs/guidelines.md`
+  "States"): always provide `.dk-empty` with an explanation and one next
+  action, inline `.dk-callout--danger` / `.dk-field-error` with a retry
+  action, and `.dk-spinner` or `aria-busy` for loading. Nothing opens or
+  pops in half-loaded.
+- **Density & hierarchy** (`docs/guidelines.md` "Density & visual
+  hierarchy"): one filled primary per view, one vertical axis for labels and
+  titles, and a toolbar in the order search and filters, create, secondary
+  actions.
 
 ## 4. Workflow for every UI task
 

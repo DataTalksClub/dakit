@@ -1,0 +1,7 @@
+/* On the 4px grid, but written as px instead of the token: a warning unless
+   --strict. The last line is off the grid, so it fails either way. */
+.a { padding: 8px 12px; }
+.b { gap: 4px; row-gap: 16px; }
+.c { padding: calc(var(--dk-space-2) + 4px); }
+.d { margin-top: 28px; }
+.e { gap: 2px; }

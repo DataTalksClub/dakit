@@ -130,9 +130,11 @@
 
     "pad": {
       "$type": "dimension",
-      "$description": "Inner padding by role. cell: table cells and divided rows. panel: inside a bordered panel or card.",
+      "$description": "Inner padding by role. cell: table cells and divided rows. panel: inside a bordered panel or card. page: the gutter between the viewport edge and the page content up to 820px; page-wide: the same above 820px. A page inside the app shell takes its gutter from .dk-main and adds none of its own. Spacing is the same in both themes, so no role here has a dark override.",
       "cell": { "$value": "{space.2} {space.3}" },
-      "panel": { "$value": "{space.4}" }
+      "panel": { "$value": "{space.4}" },
+      "page": { "$value": "{space.4}" },
+      "page-wide": { "$value": "{space.6}" }
     }
   }
 }

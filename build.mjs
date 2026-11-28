@@ -5,6 +5,7 @@
 //   - every "{ramp.step}" alias must resolve (no dangling references)
 //   - every dark override must exist in the light theme (dark is a remap, not a new vocabulary)
 //   - every pair in tokens/contrast.json must meet its WCAG ratio in BOTH themes
+//   - every margin, padding and gap in the kit's own CSS sits on the scale
 // A failing check exits nonzero and prints which token failed, in which theme.
 
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
@@ -13,6 +14,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkBorders } from "./scripts/check-borders.mjs";
 import { checkColors } from "./scripts/check-colors.mjs";
+import { scaleViolations } from "./scripts/check-scale.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const read = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
@@ -192,17 +194,20 @@ for (const [themeName, map] of Object.entries(themes)) {
   }
 }
 
-// --- border rules check ------------------------------------------------------
+// --- border, colour and scale rule checks --------------------------------------
 
-const borderViolations = checkBorders([
+const lintTargets = [
   join(root, "css"),
   ...readdirSync(root).filter((f) => /^showcase.*\.html$/.test(f)).map((f) => join(root, f)),
-]);
-for (const v of borderViolations) {
+];
+for (const v of checkBorders(lintTargets)) {
   fail(`border rule violation at ${v.file}:${v.line}: ${v.reason}`);
 }
 for (const v of checkColors([join(root, "css")])) {
   fail(`colour rule violation at ${v.file}:${v.line}: ${v.reason}`);
+}
+for (const v of scaleViolations(lintTargets, { strict: true })) {
+  fail(`spacing rule violation at ${v.file}:${v.line}: ${v.reason}`);
 }
 
 if (failed) {

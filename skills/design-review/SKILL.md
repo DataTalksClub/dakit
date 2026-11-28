@@ -28,7 +28,7 @@ If automated checks are available in the repo, run them too:
 node build.mjs
 node scripts/check-borders.mjs css <app-paths>
 node scripts/check-colors.mjs css <app-paths>
-node scripts/check-scale.mjs css <app-paths>
+node scripts/check-scale.mjs --strict css <app-paths>
 ```
 
 ## 2. Conformance checklist
@@ -52,8 +52,11 @@ node scripts/check-scale.mjs css <app-paths>
   `--dk-focus-ring` outline and is never clipped or removed.
 
 ### Spacing, alignment & hierarchy
-- [ ] **4px grid only:** all gaps, margins, and paddings use `--dk-space-*`,
-  `--dk-gap-*`, or `--dk-pad-*`. No ad-hoc pixel values.
+- [ ] **Spacing from tokens only:** all gaps, margins, and paddings use
+  `--dk-space-*`, `--dk-gap-*`, or `--dk-pad-*`. The only raw values are `0`
+  and the `1px` hairline; `check-scale.mjs --strict` passes.
+- [ ] **One gap between blocks:** no doubled gaps, neither a margin inside a
+  parent's gap nor a margin on each of two adjacent blocks.
 - [ ] **Proximity:** inner padding/gaps inside a group are strictly smaller than
   outer gaps between groups.
 - [ ] **Alignment:** labels and row titles share a clean vertical axis; icons
@@ -64,7 +67,7 @@ node scripts/check-scale.mjs css <app-paths>
 
 ### Mobile-first (`375x844`)
 - [ ] **Zero horizontal overflow:** `document.documentElement.scrollWidth <= window.innerWidth`
-  at `375px`. Long IDs, URLs, and tables wrap or scroll within their own container.
+  at `375px` and at `360px`. Long IDs, URLs, and tables wrap or scroll within their own container.
 - [ ] **44px touch targets:** every button, input, select, tab, nav item, and
   checkbox (`label.dk-check`) is at least `44px` (`--dk-size-touch`) tall.
 - [ ] **Readable text:** no text smaller than `11px` (`--dk-text-xs`); body copy
@@ -76,7 +79,10 @@ node scripts/check-scale.mjs css <app-paths>
 - [ ] **Error states:** inline/contextual `--dk-danger-*` feedback with plain
   copy and a recovery action ("Try again"), never a raw stack trace.
 - [ ] **Loading states:** dialogs load data before opening (`openWhenReady`);
-  no half-loaded flashes.
+  no half-loaded flashes, one indicator per region, no layout jump.
+- [ ] **Validation:** an invalid field keeps its label and value, gets
+  `aria-invalid="true"`, and shows the message in `.dk-field-error` (wired
+  with `aria-describedby`); a failed submit focuses the first invalid field.
 
 ## 3. Verdict format
 
