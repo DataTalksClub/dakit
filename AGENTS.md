@@ -1,7 +1,7 @@
 # dakit — working rules
 
-Shared design system for the internal tools (dapier, dataops, dataqna,
-relay). Tokens in, CSS/JS out; the build is the reviewer.
+A dependency-free, token-driven design system (MIT licensed). Tokens in,
+CSS/JS out; the build is the reviewer.
 
 ## The layer rule (non-negotiable)
 
@@ -52,6 +52,19 @@ tinted background fill (`--dk-*-bg`) + text/icon/badge (badges are
 fill-only). Selection = `--dk-accent-soft` fill with neutral border and
 accent text. Single exception: the keyboard focus indicator (outline with
 `--dk-focus-ring` on `:focus-visible`).
+
+## Agent skills & UI workflow
+
+All UI work in this repo and in projects consuming dakit must follow the skills
+in `skills/`:
+
+- `skills/dakit-usage/SKILL.md` — token layering, spacing scale, component
+  selection, and action placement.
+- `skills/mobile-first/SKILL.md` — 375px-first layout, 44px touch targets, zero
+  horizontal overflow, and responsive patterns.
+- `skills/design-review/SKILL.md` — mandatory independent designer-review gate
+  after every UI task (desktop `1440x900` and mobile `375x844` screenshots in
+  both light and dark themes; defaults to `CHANGES REQUESTED` until proven).
 
 ## Generated files
 

@@ -1,9 +1,9 @@
 {
   "name": "dakit",
   "version": "0.2.0",
-  "description": "Shared design system for the internal tools (dapier, dataops, dataqna, relay): design tokens, base styles, components, guidelines.",
+  "description": "A dependency-free, token-driven design system: design tokens, base styles, accessible components, and agent skills.",
+  "license": "MIT",
   "type": "module",
-  "private": true,
   "scripts": {
     "build": "node build.mjs",
     "check-borders": "node scripts/check-borders.mjs css showcase.html",
@@ -14,6 +14,7 @@
   "exports": {
     ".": "./dist/dakit.css",
     "./tokens.css": "./dist/tokens.css",
+    "./theme-dtc.css": "./dist/theme-dtc.css",
     "./tokens": "./dist/tokens.js",
     "./shell.js": "./dist/shell.js",
     "./split.js": "./dist/split.js",
@@ -25,11 +26,13 @@
     "./avatar.js": "./dist/avatar.js"
   },
   "files": [
+    "LICENSE",
     "dist",
     "css",
     "fonts",
     "tokens",
     "docs",
+    "skills",
     "scripts"
   ]
 }

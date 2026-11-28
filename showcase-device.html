@@ -26,8 +26,8 @@
 
 <div class="dk-auth-page">
   <header class="dk-auth-page__bar">
-    <a class="dk-auth-page__brand" href="#">DataOps</a>
-    <p class="dk-auth-page__identity" role="status" id="identity">grace@datatalks.club · <a href="#">Switch account</a></p>
+    <a class="dk-auth-page__brand" href="#">Workspace</a>
+    <p class="dk-auth-page__identity" role="status" id="identity">grace@example.com · <a href="#">Switch account</a></p>
   </header>
   <main class="dk-auth-page__main">
     <section class="dk-auth-card" id="card" aria-labelledby="card-title"></section>
@@ -39,8 +39,8 @@
   // GET /api/auth/device/pending and POST /api/auth/device/approve.
   import { normalizeUserCode, describeUserCodeError, bindCodeInput } from "./dist/device-code.js";
 
-  const APP = "DataOps";
-  const CLI = "dataops";
+  const APP = "Workspace";
+  const CLI = "workspace";
   const card = document.getElementById("card");
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const icon = (id, cls = "") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#${id}"/></svg>`;
@@ -133,7 +133,7 @@
     const offset = Date.now() - g.now; // server clock → local
     const started = new Date(g.created_at);
     const warn = g.same_network === false;
-    paint(`${head("Authorize this device?", `It will be able to act as <strong>grace@datatalks.club</strong> in ${APP} for 90 days, until you sign it out.`)}
+    paint(`${head("Authorize this device?", `It will be able to act as <strong>grace@example.com</strong> in ${APP} for 90 days, until you sign it out.`)}
       <div class="dk-auth-card__body">
         <dl class="dk-dl">
           <dt>Code</dt><dd class="dk-mono">${esc(display)}</dd>

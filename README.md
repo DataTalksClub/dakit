@@ -1,27 +1,56 @@
 # dakit
 
-The shared design system for the internal tools — dapier, dataops, dataqna,
-relay/datamailer, and whatever ships next. One visual language instead of four:
-tokens, base styles, a small component vocabulary, and the guidelines that keep
-them coherent.
+A lightweight, dependency-free, token-driven design system for web applications
+and client deliverables. Plain CSS, W3C DTCG JSON tokens, accessible vanilla JS
+primitives, self-hosted fonts, and built-in agent skills — licensed under MIT.
 
-It was drafted by merging the two strongest existing styles: **dataops**
-(GitHub-Primer-style neutral surfaces, one blue accent, Inter + IBM Plex Mono,
-semantic status colors — already adopted by relay) and **dapier** (strict
-status-only color, mono for data, a first-class dark theme, numerically
-verified contrast). See `docs/principles.md` for the merged philosophy and
-`docs/adoption.md` for per-project migration maps.
+## Why dakit?
+
+- **Zero runtime dependencies:** Ships plain CSS (`dist/dakit.css` or
+  `dist/tokens.css`), ES modules, and self-hosted Inter + IBM Plex Mono fonts.
+  No framework lock-in and no third-party CDN requests.
+- **Build-enforced quality:** `node build.mjs` resolves every token alias,
+  verifies dark-theme parity, checks WCAG AA contrast on every text/background
+  pair in both themes, and enforces neutral-border and spacing-scale rules.
+- **Calm, legible defaults:** Neutral surfaces, one primary accent, status hues
+  reserved strictly for status, and monospace typography for data and IDs.
+- **Mobile-first & accessible:** Built for `375px` viewports first, with
+  `44px` (`--dk-size-touch`) touch targets, full-screen mobile dialog sheets,
+  keyboard navigation, and `:focus-visible` outlines.
+- **First-class dark theme:** Dark mode is a token remap of the same semantic
+  roles — never a separate stylesheet or per-component override.
+- **Agent-ready:** Includes `skills/` (`dakit-usage`, `mobile-first`,
+  `design-review`) and `AGENTS.md` so AI coding agents follow the system and run
+  an independent visual review before merging UI changes.
 
 ## Quick start
 
-Dakit is plain CSS + JSON with zero runtime dependencies.
+### 1. Install or vendor
+
+Install from a local path or git URL, or copy `dist/` and `fonts/` into your
+project (for example with `node scripts/sync.mjs --to path/to/app/static/dakit`).
+
+### 2. Include the stylesheet
 
 ```html
 <link rel="stylesheet" href="path/to/dakit/dist/dakit.css">
 ```
 
-And the theme boot script (before first paint, in `<head>`; with no stored
-choice the OS preference decides):
+If you only want the CSS custom properties without base resets or `.dk-*`
+component classes, import `dist/tokens.css` instead.
+
+Optional brand themes (such as the included DataTalks.Club theme) layer after
+`dakit.css`:
+
+```html
+<link rel="stylesheet" href="path/to/dakit/dist/theme-dtc.css">
+<!-- set data-brand="dtc" on <html> -->
+```
+
+### 3. Add the theme boot script
+
+Place this in `<head>` before first paint so there is no flash of the wrong
+theme (falls back to OS preference when no choice is stored):
 
 ```html
 <script>
@@ -33,56 +62,71 @@ choice the OS preference decides):
 </script>
 ```
 
-Toggle with `document.documentElement.dataset.theme = "dark"` and persist under
-`dakit-theme`. For JS consumption, `import { light, dark } from "dakit/tokens"`.
+Toggle themes by setting `document.documentElement.dataset.theme = "dark"` (or
+`"light"`) and persisting under `dakit-theme`. For JS consumption:
 
-If you only want the tokens (apps that keep their own base styles), import
-`dist/tokens.css` instead of the bundle.
+```js
+import { light, dark, primitives } from "dakit/tokens";
+```
+
+### 4. Explore the showcase
+
+Build the bundle and open `showcase.html` (plus `showcase-shell.html`,
+`showcase-split.html`, and `showcase-device.html`) in a browser to inspect
+every token, component, and interactive state in light and dark themes:
+
+```bash
+npm run build
+```
 
 ## Structure
 
 ```
-tokens/primitives.json     raw ramps & scales (gray, blue, type, space…) — not for app use
-tokens/semantic.json       light-theme roles (bg, text, border, accent, status…) — the app-facing layer
-tokens/themes/dark.json    dark-theme remaps of the same roles
-tokens/contrast.json       WCAG pairs the build verifies in both themes
-css/base.css               reset + element defaults
-css/components.css         .dk-* components (buttons, fields, cards, chips, tables, callouts, menus, auth card…)
-css/shell.css              app shell: sidebar, icon rail, topbar, drawer, account menu, notifications
-js/dialogs.js              <dialog> backdrop dismissal + openWhenReady (load before open; copied to dist/ verbatim)
-js/shell.js                shell behaviour: collapse, drawer, popovers, counts, theme, copy
-js/split.js                list–detail split: list keyboard, focus per pane, resize grip
-js/tabs.js                 segmented control keyboard: roving tabindex, arrow keys for tablist/radiogroup
-js/tag-input.js            multi-select combobox: chips + filtered listbox (dakitTagInput.create)
-js/device-code.js          device-login code normalize/format (ES module, never truncates)
-js/avatar.js               avatar: initials with an optional photo laid over them (ES module)
-build.mjs                  tokens → dist/; validates aliases, dark coverage, contrast
-dist/                      generated: dakit.css (bundle), tokens.css, tokens.js, dialogs.js, shell.js, split.js, tabs.js, tag-input.js, device-code.js, avatar.js
+tokens/
+  primitives.json          raw ramps & scales — internal only, never for app use
+  semantic.json            light-theme roles (bg, text, border, accent, status…)
+  themes/dark.json         dark-theme remaps of the same roles
+  themes/dtc.json          optional DataTalks.Club brand theme override
+  contrast.json            WCAG AA pairs verified at build time in both themes
+css/
+  base.css                 reset + element defaults
+  components.css           .dk-* components (buttons, fields, cards, chips, tables, dialogs…)
+  shell.css                app shell: sidebar, icon rail, topbar, drawer, menus
+js/
+  dialogs.js               <dialog> backdrop dismissal + openWhenReady
+  shell.js                 shell behaviour: collapse, drawer, popovers, counts, theme, copy
+  split.js                 list–detail split: keyboard nav, focus per pane, resize grip
+  tabs.js                  segmented control keyboard: roving tabindex, arrow keys
+  tag-input.js             multi-select combobox: chips + filtered listbox
+  collection.js            collection header & keyboard shortcut ('c') helpers
+  device-code.js           device-login code normalize/format (ES module)
+  avatar.js                initials + optional photo avatar (ES module)
+skills/
+  dakit-usage/SKILL.md     token rules, spacing scale, and component usage guidance
+  mobile-first/SKILL.md    375px-first layout, 44px touch targets, responsive patterns
+  design-review/SKILL.md   mandatory desktop + 375px visual & token review gate
+docs/                      principles, token model, guidelines, component specs, migration notes
 fonts/                     self-hosted Inter + IBM Plex Mono (SIL OFL)
-showcase.html              living style guide — open after building
-showcase-shell.html        app shell in every state (?state=, ?variant=topbar)
-showcase-device.html       device-login page, live mock flow + every state
-showcase-split.html        list–detail split (?run=, ?state=scrolled, ?empty=1)
-docs/dialog-loading.md     a dialog never opens half-loaded: busy trigger, spinner, loading overlay, error toast
-docs/segmented.md          the one view-switcher/filter control (.dk-tabs): which ARIA when, sizes, mobile, tokens
-docs/tag-input.md          multi-select from a known vocabulary (.dk-tag-input): API, keyboard, ARIA, when not to use it
-docs/                      principles, token model, usage guidelines, adoption maps
+dist/                      generated bundle: dakit.css, tokens.css, theme-dtc.css, JS modules
+build.mjs                  tokens -> dist/; validates aliases, dark coverage, contrast & rules
+showcase*.html             living style guides for components, shell, split & device auth
 ```
 
-## Build
+## Build & checks
 
+```bash
+npm run build   # builds dist/ and verifies aliases, theme coverage, WCAG contrast & CSS rules
+npm test        # runs static rule tests + unit & Playwright behaviour tests
 ```
-node build.mjs     # or: npm run build
-```
-
-The build is the gatekeeper: it fails on dangling token aliases, dark overrides
-without a light counterpart, and any contrast pair under its WCAG minimum.
-Don't lower minimums to make a failing pair pass — fix the token.
 
 ## Rules in one breath
 
 Applications use **semantic tokens only** (`--dk-text-muted`, `--dk-danger-bg`),
 never primitive ramps or raw hex. Color carries status, not decoration: one
-accent, and status hues only for status. Everything on the 4px space grid, the
-shared type scale, and AA contrast in both themes — the build enforces the last
-one.
+accent, neutral `1px` borders only (no accent borders), everything on the `4px`
+space grid, mobile-first at `375px` with `44px` touch targets, and WCAG AA
+contrast in both themes.
+
+## License
+
+[MIT](LICENSE)

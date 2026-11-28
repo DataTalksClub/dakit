@@ -263,7 +263,7 @@ test('mobile: triggers move to the bar, drawer traps focus and returns it', asyn
   if (!page) return;
   assert.ok(await page.evaluate(() => !!document.querySelector('.dk-topbar__end .dk-notif-trigger') && !!document.querySelector('.dk-topbar__end .dk-account-trigger')));
   assert.equal(await page.evaluate(() => document.querySelectorAll('.dk-notif-trigger').length), 1);
-  assert.equal(await page.textContent('.dk-topbar__title'), 'DataOps', 'bar shows the wordmark; the h1 holds the page title');
+  assert.equal(await page.textContent('.dk-topbar__title'), 'Workspace', 'bar shows the wordmark; the h1 holds the page title');
   const attrs = () => page.evaluate(() => { const a = document.querySelector('.dk-sidebar'); return ['role', 'aria-modal', 'aria-label'].map((n) => a.getAttribute(n)).join('|'); });
   assert.equal(await attrs(), '||Workspace', 'closed drawer is a plain landmark');
   await page.click('[data-dk-drawer-toggle]');
@@ -342,7 +342,7 @@ test('mobile: a brand switcher in the drawer takes over from it as the sheet und
     button.setAttribute('aria-haspopup', 'menu');
     button.setAttribute('aria-expanded', 'false');
     button.setAttribute('aria-controls', 'dk-brand-menu');
-    button.innerHTML = '<span class="dk-brand__name">DataOps</span><span class="dk-brand__scope">Acme</span>';
+    button.innerHTML = '<span class="dk-brand__name">Workspace</span><span class="dk-brand__scope">Acme</span>';
     brand.replaceWith(button);
     const menu = document.createElement('div');
     menu.className = 'dk-menu dk-brand-menu';
@@ -470,7 +470,7 @@ test('copy: the width of "Copied" is reserved before the first click', async (t)
 test('device login: a long identity wraps and Switch account stays whole', async (t) => {
   const page = await open(t, '/showcase-device.html?theme=light&state=review', { width: 390, height: 844 }, { hasTouch: true });
   if (!page) return;
-  await page.evaluate(() => { document.querySelector('#identity').firstChild.textContent = 'grace.brewster.murray.hopper.long-address@engineering.datatalks.club · '; });
+  await page.evaluate(() => { document.querySelector('#identity').firstChild.textContent = 'grace.brewster.murray.hopper.long-address@engineering.example.com · '; });
   const box = await page.evaluate(() => {
     const id = document.querySelector('#identity'); const a = id.querySelector('a'); const r = a.getBoundingClientRect();
     return { clipped: id.scrollWidth > id.clientWidth, lines: a.getClientRects().length, right: r.right, vw: innerWidth };
@@ -479,7 +479,7 @@ test('device login: a long identity wraps and Switch account stays whole', async
   assert.equal(box.lines, 1, 'Switch account does not break');
   assert.ok(box.right <= box.vw, 'Switch account is inside the viewport');
   // Apps may use the sidebar's .dk-brand markup for the wordmark; it never truncates either.
-  await page.evaluate(() => { document.querySelector('.dk-auth-page__brand').outerHTML = '<a class="dk-brand" href="#"><span class="dk-brand__name">DataOps</span></a>'; });
+  await page.evaluate(() => { document.querySelector('.dk-auth-page__brand').outerHTML = '<a class="dk-brand" href="#"><span class="dk-brand__name">Workspace</span></a>'; });
   const name = await page.evaluate(() => { const n = document.querySelector('.dk-auth-page__bar .dk-brand__name'); return { clipped: n.scrollWidth > n.clientWidth, height: n.closest('.dk-brand').getBoundingClientRect().height }; });
   assert.equal(name.clipped, false, 'wordmark is not truncated');
   assert.ok(name.height >= 44, `wordmark target ${name.height}`);
