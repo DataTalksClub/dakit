@@ -515,6 +515,23 @@
   </section>
 
   <section>
+    <h2>Concise copy</h2>
+    <p class="caption">Label plus value plus at most one comparison. Method and diagnostics collapse into details. Warnings stay actionable. See guidelines "Concise copy".</p>
+    <div class="dk-stat-strip" aria-label="Demo performance">
+      <div class="dk-stat"><span class="dk-stat__label">Open rate</span><span class="dk-stat__value">48.3%</span><span class="dk-stat__meta">+2.1 pp vs last 4 issues</span></div>
+      <div class="dk-stat"><span class="dk-stat__label">Click rate</span><span class="dk-stat__value">6.4%</span><span class="dk-stat__meta">Median 6.1%</span></div>
+    </div>
+    <details class="dk-details">
+      <summary>How this is counted</summary>
+      <div class="dk-details__body"><p>Confirmed opens only. Test sends excluded. Full source list on the coverage page.</p></div>
+    </details>
+    <div class="dk-stack dk-stack--tight">
+      <div class="dk-callout dk-callout--warning"><div class="dk-callout__body"><span class="dk-callout__title">Token expires in 3 days.</span><span>Rotate it before Friday.</span></div><div class="dk-callout__actions"><button class="dk-button dk-button--secondary dk-button--sm" type="button">Rotate</button></div></div>
+      <p class="dk-muted" style="font-size: var(--dk-text-sm)">Partial range: Jan to Mar indexed, Apr pending. <a href="#concise-copy">Coverage</a></p>
+    </div>
+  </section>
+
+  <section id="concise-copy">
     <h2>Icons</h2>
     <p class="caption">The canonical shared shapes: 24×24 paths rendered at 20px, stroke currentColor 1.8, round caps/joins, no fills. Copy from here so strokes stay identical across apps; nav and rows always pair icon + text.</p>
     <div class="row" id="icon-set" style="gap: var(--dk-space-4)"></div>

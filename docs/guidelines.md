@@ -137,6 +137,55 @@ leads with its actionable list, not a stat strip or KPI tiles restating it.
   opens, clicks, CTR) uses one `.dk-stat-strip`, and each figure shows its
   comparison or trend in `.dk-stat__meta`.
 
+### Concise copy
+
+Visible copy is the label, the value, and at most one comparison. Method and
+diagnostics collapse into `<details class="dk-details">`.
+
+- **Metric cards:** label (required) plus value plus at most one
+  `.dk-stat__meta` comparison or trend. No description paragraph inside a
+  `.dk-stat`. Put counting rules and coverage notes in a `dk-details` block
+  after the strip, so the numbers stay scannable and the method stays
+  available to screen readers and search.
+- **Warnings:** a `.dk-callout--warning` or `--danger` appears only for an
+  actionable state and carries its fix (a button or link). Diagnostics such
+  as partial ranges, unposted counts, or account windows stay out of the
+  warning: use muted text, a `dk-details` block, or a link to the coverage
+  page.
+- **Sections:** no visible "Methodology" or "Semantics" list restating what
+  the table already shows. Keep the heading, the table, and one
+  `dk-details` block when the method matters. Keep required labels and
+  recovery actions; cut the rest.
+
+Do:
+
+```html
+<div class="dk-stat-strip" aria-label="August performance">
+  <div class="dk-stat">
+    <span class="dk-stat__label">Open rate</span>
+    <span class="dk-stat__value">48.3%</span>
+    <span class="dk-stat__meta">+2.1 pp vs last 4 issues</span>
+  </div>
+</div>
+<details class="dk-details">
+  <summary>How this is counted</summary>
+  <div class="dk-details__body">
+    <p>Confirmed opens only. Test sends excluded.</p>
+  </div>
+</details>
+<div class="dk-callout dk-callout--warning">
+  <div class="dk-callout__body">
+    <span class="dk-callout__title">Token expires in 3 days.</span>
+    <span>Rotate it before Friday.</span>
+  </div>
+  <div class="dk-callout__actions"><button class="dk-button dk-button--secondary dk-button--sm" type="button">Rotate</button></div>
+</div>
+```
+
+Don't: a paragraph under every stat restating its label, a warning whose
+body lists diagnostic ranges with no fix, or a visible semantics list of
+seven bullets explaining the table.
+
 ## Typography
 
 Dakit uses **at most 4 type sizes** and **2 font weights** (`--dk-weight-regular`
