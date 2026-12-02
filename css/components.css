@@ -68,7 +68,7 @@
 .dk-textarea { height: auto; min-height: 76px; padding: var(--dk-space-2) var(--dk-space-3); resize: vertical; }
 /* Keep the class's own clearance for the base layer's chevron rather than
    inheriting it from the element rule's higher specificity. */
-.dk-select { padding-right: calc(2 * var(--dk-space-3) + 10px); }
+.dk-select { padding-right: calc(2 * var(--dk-space-3) + var(--dk-select-chevron-width)); }
 .dk-input::placeholder, .dk-textarea::placeholder { color: var(--dk-text-faint); }
 .dk-input:hover, .dk-select:hover, .dk-textarea:hover { border-color: var(--dk-border-strong); }
 .dk-input:focus-visible, .dk-select:focus-visible, .dk-textarea:focus-visible { outline: 3px solid var(--dk-focus-ring); outline-offset: 2px; }
@@ -90,13 +90,13 @@
   display: inline-flex;
   align-items: center;
   gap: var(--dk-space-1);
-  padding: 1px var(--dk-space-2);
+  height: var(--dk-space-5); /* 20px with the border; text centred by the flex box */
+  padding: 0 var(--dk-space-2);
   border: 1px solid var(--dk-border-strong);
   border-radius: var(--dk-radius-sm);
   background: var(--dk-bg-muted);
   color: var(--dk-text-muted);
   font-size: var(--dk-text-sm);
-  line-height: 1.5;
   white-space: nowrap;
 }
 
@@ -104,7 +104,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--dk-space-1);
-  padding: 1px var(--dk-space-2);
+  height: var(--dk-space-5);
+  padding: 0 var(--dk-space-2);
   border: 1px solid transparent;
   border-radius: var(--dk-radius-sm);
   font-size: var(--dk-text-sm);

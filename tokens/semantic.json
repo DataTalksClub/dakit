@@ -120,6 +120,11 @@
       "pad-x-sm": { "$type": "dimension", "$value": "{space.2}" }
     },
 
+    "select": {
+      "$description": "The native select's drawn chevron (a background-image from the base layer). chevron-width is the glyph's width, so the text's right padding (space.3 either side of the glyph) clears it.",
+      "chevron-width": { "$type": "dimension", "$value": "10px" }
+    },
+
     "gap": {
       "$type": "dimension",
       "$description": "Layout rhythm by role, so apps stop inventing 6/10/14px gaps. control: between adjacent interactive controls (also the row gap when a group wraps). block: between a block (table, panel, empty state, form) and the controls before or after it. section: between page sections.",
