@@ -72,7 +72,8 @@ padding instead of `gap-block`.
 ### Layout primitives
 
 - `.dk-stack` stacks children at `gap-block`; `--tight` (8) and `--section`
-  (24) change the step. Set `--dk-stack-gap` for anything else on the grid.
+  (24) change the step. Set `--dk-stack-gap` on the stack itself for anything
+  else on the grid; it never leaks into a nested stack.
 - `.dk-cluster` is a wrapping row at `gap-control`: button groups, filter
   rows, chip lists.
 - `.dk-toolbar` is the one bar above a register: search and filters first,

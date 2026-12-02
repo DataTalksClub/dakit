@@ -165,7 +165,9 @@
    cluster (a wrapping row of controls), and a toolbar (one filter/action bar
    above a register). The gaps are the --dk-gap-* roles. */
 
-.dk-stack { display: flex; flex-direction: column; gap: var(--dk-stack-gap, var(--dk-gap-block)); }
+/* The stack sets its own default so a plain stack nested in a --tight one
+   doesn't inherit the parent's step through the custom property. */
+.dk-stack { --dk-stack-gap: var(--dk-gap-block); display: flex; flex-direction: column; gap: var(--dk-stack-gap); }
 .dk-stack--tight { --dk-stack-gap: var(--dk-space-2); }
 .dk-stack--section { --dk-stack-gap: var(--dk-gap-section); }
 

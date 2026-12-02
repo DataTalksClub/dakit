@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>dk-stack fixture</title>
+<link rel="stylesheet" href="/dist/dakit.css">
+</head>
+<body>
+<div class="dk-stack" data-id="plain"><p>a</p><p>b</p></div>
+<div class="dk-stack dk-stack--tight" data-id="tight">
+  <div class="dk-stack" data-id="plain-in-tight"><p>a</p><p>b</p></div>
+</div>
+<div class="dk-stack dk-stack--section">
+  <div class="dk-stack" data-id="plain-in-section"><p>a</p><p>b</p></div>
+</div>
+<div class="dk-stack">
+  <div class="dk-stack dk-stack--tight" data-id="tight-in-plain"><p>a</p><p>b</p></div>
+</div>
+<div class="dk-stack" style="--dk-stack-gap: var(--dk-space-1)" data-id="custom"><p>a</p><p>b</p></div>
+</body>
+</html>
