@@ -29,6 +29,7 @@ node build.mjs
 node scripts/check-borders.mjs css <app-paths>
 node scripts/check-colors.mjs css <app-paths>
 node scripts/check-scale.mjs css <app-paths>
+node scripts/check-slop.mjs css js <app-paths>
 ```
 
 ## 2. Conformance checklist
@@ -77,6 +78,18 @@ node scripts/check-scale.mjs css <app-paths>
   copy and a recovery action ("Try again"), never a raw stack trace.
 - [ ] **Loading states:** dialogs load data before opening (`openWhenReady`);
   no half-loaded flashes.
+
+### Concise copy & no information overload
+- [ ] **Clear month, period & unit labels:** every time-scoped or unit-bearing
+  metric, heading, and table column states its period and unit directly.
+- [ ] **Concise metric cards:** label + value + at most one `.dk-stat__meta`
+  comparison; no description paragraphs inside `.dk-stat`.
+- [ ] **No redundant commentary:** no gratuitous comments or visible "Semantics",
+  "Methodology", or "Calculation definitions" sections repeating UI labels or
+  narrating internal calculation formulas.
+- [ ] **Useful details & actionable warnings:** `<details class="dk-details">`
+  used only where genuinely useful (omitted when self-explanatory);
+  `.dk-callout--warning` / `--danger` used only for actionable states with a fix.
 
 ## 3. Verdict format
 

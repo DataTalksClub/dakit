@@ -139,52 +139,72 @@ leads with its actionable list, not a stat strip or KPI tiles restating it.
 
 ### Concise copy
 
-Visible copy is the label, the value, and at most one comparison. Method and
-diagnostics collapse into `<details class="dk-details">`.
+Visible copy is the label, the value, and at most one comparison. Useful
+supporting context collapses into `<details class="dk-details">`.
 
 - **Metric cards:** label (required) plus value plus at most one
   `.dk-stat__meta` comparison or trend. No description paragraph inside a
-  `.dk-stat`. Put counting rules and coverage notes in a `dk-details` block
-  after the strip, so the numbers stay scannable and the method stays
-  available to screen readers and search.
+  `.dk-stat`.
+- **Clear month, period, and unit labels:** state the month, period, and unit
+  directly in the heading, label, column header, or `.dk-stat__meta` (for
+  example, `Total spending (Mar 2026)`, `USD, posted`, `-6% vs Feb 2026`).
+  Never make the user infer which month or currency a number covers.
+- **No gratuitous comments or Semantics sections:** never add a visible
+  "Semantics", "Methodology", or "Calculation definitions" section that repeats
+  what the UI or table already shows, or narrates internal calculation
+  formulas (such as SQL filters, rounding, or aggregation steps). Avoid
+  gratuitous code comments that merely restate obvious UI markup or labels.
+- **Accessible details only where useful:** use `<details class="dk-details">`
+  only when genuinely useful supporting context cannot fit in a label or
+  `.dk-stat__meta` (for example, excluded internal transfers or data cutoff), so
+  the numbers stay scannable while remaining available to screen readers and
+  search. If a metric or table is already clear from its label, period, and
+  unit, omit `<details>` altogether.
 - **Warnings:** a `.dk-callout--warning` or `--danger` appears only for an
   actionable state and carries its fix (a button or link). Diagnostics such
   as partial ranges, unposted counts, or account windows stay out of the
-  warning: use muted text, a `dk-details` block, or a link to the coverage
-  page.
-- **Sections:** no visible "Methodology" or "Semantics" list restating what
-  the table already shows. Keep the heading, the table, and one
-  `dk-details` block when the method matters. Keep required labels and
-  recovery actions; cut the rest.
+  warning: use muted text, a useful `dk-details` block, or a link to the
+  coverage page.
 
-Do:
+Do (PF Spending example):
 
 ```html
-<div class="dk-stat-strip" aria-label="August performance">
+<div class="dk-stat-strip" aria-label="PF Spending, March 2026">
   <div class="dk-stat">
-    <span class="dk-stat__label">Open rate</span>
-    <span class="dk-stat__value">48.3%</span>
-    <span class="dk-stat__meta">+2.1 pp vs last 4 issues</span>
+    <span class="dk-stat__label">Total spending (Mar 2026)</span>
+    <span class="dk-stat__value">$2,480</span>
+    <span class="dk-stat__meta">-6% vs Feb 2026</span>
+  </div>
+  <div class="dk-stat">
+    <span class="dk-stat__label">Recurring bills</span>
+    <span class="dk-stat__value">$1,120</span>
+    <span class="dk-stat__meta">45% of Mar 2026 total</span>
+  </div>
+  <div class="dk-stat">
+    <span class="dk-stat__label">Discretionary</span>
+    <span class="dk-stat__value">$1,360</span>
+    <span class="dk-stat__meta">USD, posted</span>
   </div>
 </div>
 <details class="dk-details">
-  <summary>How this is counted</summary>
+  <summary>Included transactions</summary>
   <div class="dk-details__body">
-    <p>Confirmed opens only. Test sends excluded.</p>
+    <p>Posted card and bank debits in USD. Internal transfers and pending holds excluded.</p>
   </div>
 </details>
 <div class="dk-callout dk-callout--warning">
   <div class="dk-callout__body">
-    <span class="dk-callout__title">Token expires in 3 days.</span>
-    <span>Rotate it before Friday.</span>
+    <span class="dk-callout__title">Import stale (4 days).</span>
+    <span>Upload the March CSV to include recent card charges.</span>
   </div>
-  <div class="dk-callout__actions"><button class="dk-button dk-button--secondary dk-button--sm" type="button">Rotate</button></div>
+  <div class="dk-callout__actions"><button class="dk-button dk-button--secondary dk-button--sm" type="button">Upload CSV</button></div>
 </div>
 ```
 
-Don't: a paragraph under every stat restating its label, a warning whose
-body lists diagnostic ranges with no fix, or a visible semantics list of
-seven bullets explaining the table.
+Don't: a paragraph under every stat restating its label, a visible "Semantics"
+list repeating table columns and internal calculation definitions, a `<details>`
+block on a self-explanatory metric, or a warning whose body lists diagnostic
+ranges with no fix.
 
 ## Typography
 

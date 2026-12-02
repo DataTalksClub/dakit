@@ -39,11 +39,17 @@ others) should apply the following token and CSS migrations when upgrading:
   zero-dependency Node CLI runnable by consuming apps (`node scripts/check-slop.mjs <paths...>`)
   that flags em dashes (`—`, `&mdash;`, `&#8212;`, `&#x2014;`) in UI strings
   and any reference to removed dakit tokens.
-- Concise copy defaults (`docs/principles.md` 9, `docs/guidelines.md`
-  "Concise copy", showcase "Concise copy"): metric cards keep the required
-  label plus value plus at most one `__meta` comparison; method and
-  diagnostics collapse into the new `.dk-details` disclosure; warnings stay
-  actionable with a fix. No new lint rule; the showcase is the reference.
+- Concise copy defaults (`docs/principles.md` 8 rule 7 and 9,
+  `docs/guidelines.md` "Concise copy", `skills/dakit-usage/SKILL.md`,
+  `skills/design-review/SKILL.md`, `showcase.html` "Concise copy"): metric cards
+  keep the required label (with clear month, period, and unit) plus value plus
+  at most one `__meta` comparison; no gratuitous comments or visible
+  "Semantics" / "Methodology" sections repeating UI labels or internal
+  calculation definitions; supporting context collapses into `.dk-details` only
+  where useful; warnings stay actionable with a fix. `scripts/check-slop.mjs`
+  also flags redundant `Semantics`, `Methodology`, and `Calculation definitions`
+  headings in HTML/JSX/TSX markup, and `showcase.html` demonstrates the pattern
+  with a synthetic PF Spending example.
 - `dist/avatar.js` (ES module: `createAvatar`, `updateAvatar`,
   `avatarInitials`): a `.dk-avatar` with the person's initials and an optional
   photo laid over them. Only https photos load, with no referrer; a photo that
