@@ -90,7 +90,46 @@ runtime dependencies. Applications can avoid third-party font/CDN requests, and 
 design system that needs a build pipeline to consume is a design system teams
 will skip.
 
-## 8. Tokens carry opinions, docs carry reasons
+## 8. Restraint over UI slop
+
+Visual noise creeps in through small habits that add no information. Dakit
+enforces six restraint rules across the kit and every consuming app:
+
+1. **No em dashes in UI copy.** Use a colon, comma, parenthesis, or a second
+   sentence in labels, titles, empty states, callouts, and notifications.
+   Enforced in CI by `scripts/check-slop.mjs`.
+2. **At most 4 type sizes.** `--dk-text-sm` (12px), `--dk-text-body` (14px),
+   `--dk-text-lg` (16px), and `--dk-text-xl` (22px). Intermediate 1px steps
+   (`11px`, `13px`) and oversized `32px` page headers add churn without
+   hierarchy.
+3. **2 font weights.** `--dk-weight-regular` (400) and `--dk-weight-bold`
+   (700). Medium (500) and semibold (600) blur the contrast between body and
+   emphasis.
+4. **No default micro text under fields.** A clear label carries the field on
+   its own. Add `.dk-hint` only when the user genuinely needs format, syntax,
+   or side-effect information that the label cannot hold.
+5. **Pills only where justified.** `.dk-count` renders as plain tabular mono
+   by default (no pill), and chips/badges use `--dk-radius-sm` (4px). Reserve
+   `--dk-radius-full` for circular geometry where roundness is the affordance:
+   avatars, status dots, spinners, switches, and overlaid icon unread badges.
+6. **Dividers only where justified.** Let spacing (`--dk-space-*`,
+   `--dk-gap-*`) separate sections, headings, and facts lists. Draw a 1px
+   neutral rule only where whitespace alone cannot separate distinct zones
+   (such as table rows, dialog bands, or menu groups).
+
+Two common anti-slop rules are **explicitly rejected** in dakit:
+
+- **Banning Inter and IBM Plex Mono** — rejected because Principle 3 ("Data
+  reads as data") depends on Inter for prose and IBM Plex Mono for quantities,
+  timings, IDs, and code, self-hosted under SIL OFL.
+- **Max 2 colors** — rejected because Principle 2 ("Color is status, not
+  decoration") requires semantic status colors (success green, warning amber,
+  danger red, info blue) with build-verified AA contrast pairs.
+
+Already covered by earlier principles: neutral 1px borders only (Principle 1),
+one accent (Principle 1), and motion only for state (`docs/guidelines.md`).
+
+## 9. Tokens carry opinions, docs carry reasons
 
 The JSON says what is allowed; these principles say why. When a request fights
 a token, resolve it here first — and if the principle loses, change the

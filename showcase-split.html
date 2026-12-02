@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>dakit — list–detail split</title>
+<title>dakit: list-detail split</title>
 <script>
   const params = new URLSearchParams(location.search);
   const urlTheme = params.get("theme");
@@ -243,7 +243,7 @@
       detail.innerHTML = run
         ? `<header class="dk-split__head">${back}<h2 class="dk-split__title">${esc(run.title)}</h2><span class="dk-badge dk-badge--${run.tone}">${run.label}</span></header>
            <div class="dk-split__scroll"><div class="demo-detail">
-             <dl class="dk-dl dk-dl--divided"><dt>Run</dt><dd class="dk-mono">${run.id}</dd><dt>Workflow</dt><dd>${esc(run.workflow)}</dd><dt>Started</dt><dd class="dk-mono">2026-10-14 ${run.when}</dd><dt>Duration</dt><dd class="dk-mono">${(run.ms / 1000).toFixed(1)}s</dd></dl>
+             <dl class="dk-dl"><dt>Run</dt><dd class="dk-mono">${run.id}</dd><dt>Workflow</dt><dd>${esc(run.workflow)}</dd><dt>Started</dt><dd class="dk-mono">2026-10-14 ${run.when}</dd><dt>Duration</dt><dd class="dk-mono">${(run.ms / 1000).toFixed(1)}s</dd></dl>
              ${Array.from({ length: 6 }, (_, k) => `<section class="dk-stack dk-stack--tight"><h3 class="dk-section-header__title">Step ${k + 1}</h3><p>The agent read the inbound message, matched it to the workflow, and wrote its result back to the card. Long detail scrolls inside this pane while the run list keeps its own position.</p><pre class="demo-log">[${run.when}:0${k}] step ${k + 1} ok · ${120 + k * 37}ms</pre></section>`).join("")}
            </div></div>`
         : `<div class="dk-split__empty"><div class="dk-empty"><p class="dk-empty__title">Select a run</p><p class="dk-empty__desc">Pick a run on the left to read its result and log. ↑ and ↓ move through the list.</p></div></div>`;

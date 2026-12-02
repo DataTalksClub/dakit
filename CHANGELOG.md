@@ -6,8 +6,39 @@ in a minor version with migration notes.
 
 ## [0.2.0] - Unreleased
 
+### Changed (Breaking — migration notes for consuming apps)
+
+Consuming apps (`dapier`, `dataops`, `dataqna`, `relay`, `hub`, `mod`, and
+others) should apply the following token and CSS migrations when upgrading:
+
+- **Type scale reduced from 7 to 4 sizes** (`--dk-text-sm` 12px, `--dk-text-body`
+  14px, `--dk-text-lg` 16px, `--dk-text-xl` 22px):
+  - `--dk-text-xs` (11px) **removed** → replace with `--dk-text-sm` (12px)
+  - `--dk-text-md` (13px) **removed** → replace with `--dk-text-body` (14px)
+  - `--dk-text-page` (32px) **removed** → replace with `--dk-text-xl` (22px)
+- **Font weights reduced from 4 to 2** (`--dk-weight-regular` 400, `--dk-weight-bold` 700):
+  - `--dk-weight-medium` (500) **removed** → replace with `--dk-weight-regular` (400) for controls/nav/body, or `--dk-weight-bold` (700) where emphasis is required
+  - `--dk-weight-semibold` (600) **removed** → replace with `--dk-weight-bold` (700)
+- **Pills & dividers reduced:**
+  - `.dk-count` is now plain tabular mono text by default (no pill fill or rounded capsule); only overlaid icon unread badges (`.dk-icon-button > .dk-count`) and collapsed-rail dots keep `--dk-radius-full`.
+  - `.dk-chip`, `.dk-tag-input__chip`, and `.dk-tag-input__remove` now use `--dk-radius-sm` (4px) instead of `--dk-radius-full`.
+  - `.dk-dl--divided` **removed** → use plain `.dk-dl` (spacing separates key/value pairs without row rules).
+  - Remove decorative `border-bottom` rules under section headings and unnecessary `.dk-hint` micro text under self-explanatory form fields.
+- **CI check for consuming apps:** run `node <dakit>/scripts/check-slop.mjs <src-paths...>`
+  to find every remaining removed token and every em dash in UI copy.
+
 ### Added
 
+- Principle 8, "Restraint over UI slop" (`docs/principles.md`, `docs/guidelines.md`):
+  adopts six restraint rules (no em dashes in UI copy; at most 4 type sizes; 2
+  font weights; no default micro text under fields; pills only where justified;
+  dividers only where justified) and records the two explicitly rejected rules
+  with reasons (keeping Inter + IBM Plex Mono for data-as-mono; keeping semantic
+  status colors rather than capping at 2 colors).
+- `scripts/check-slop.mjs` (`npm run check-slop`, enforced in `build.mjs`):
+  zero-dependency Node CLI runnable by consuming apps (`node scripts/check-slop.mjs <paths...>`)
+  that flags em dashes (`—`, `&mdash;`, `&#8212;`, `&#x2014;`) in UI strings
+  and any reference to removed dakit tokens.
 - `dist/avatar.js` (ES module: `createAvatar`, `updateAvatar`,
   `avatarInitials`): a `.dk-avatar` with the person's initials and an optional
   photo laid over them. Only https photos load, with no referrer; a photo that

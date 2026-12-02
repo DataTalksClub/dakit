@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>dakit — showcase</title>
+<title>dakit: showcase</title>
 <script>
   // Same boot script the README prescribes: stored choice wins, else OS preference.
   const urlTheme = new URLSearchParams(location.search).get("theme");
@@ -20,28 +20,27 @@
 <script src="dist/tag-input.js"></script>
 <script src="dist/collection.js"></script>
 <style>
-  /* Showcase chrome only — everything below demonstrates the system itself. */
+  /* Showcase chrome only; everything below demonstrates the system itself. */
   .page { max-width: var(--dk-size-content-max); margin: 0 auto; padding: var(--dk-space-7) var(--dk-space-6) var(--dk-space-8); display: grid; gap: var(--dk-space-7); }
   .topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: var(--dk-space-3); padding: var(--dk-space-3) 0; background: var(--dk-bg-page); border-bottom: 1px solid var(--dk-border-default); }
-  .topbar .wordmark { margin-right: auto; font-weight: var(--dk-weight-semibold); letter-spacing: -0.01em; }
+  .topbar .wordmark { margin-right: auto; font-weight: var(--dk-weight-bold); letter-spacing: -0.01em; }
   section { display: grid; gap: var(--dk-space-4); }
-  section > h2 { border-bottom: 1px solid var(--dk-border-default); padding-bottom: var(--dk-space-2); }
   .row { display: flex; flex-wrap: wrap; gap: var(--dk-space-3); align-items: center; }
   .grid-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: var(--dk-space-2); }
-  .swatch { border: 1px solid var(--dk-border-default); border-radius: var(--dk-radius-md); overflow: hidden; font-size: var(--dk-text-xs); }
+  .swatch { border: 1px solid var(--dk-border-default); border-radius: var(--dk-radius-md); overflow: hidden; font-size: var(--dk-text-sm); }
   .swatch .chip-color { height: 44px; border-bottom: 1px solid var(--dk-border-default); }
   .swatch .chip-meta { padding: var(--dk-space-2); display: grid; gap: 2px; }
   .swatch .chip-name { font-family: var(--dk-font-mono); color: var(--dk-text-primary); }
   .swatch .chip-value { font-family: var(--dk-font-mono); color: var(--dk-text-muted); }
-  .ramp { display: grid; gap: var(--dk-space-1); font-size: var(--dk-text-xs); }
+  .ramp { display: grid; gap: var(--dk-space-1); font-size: var(--dk-text-sm); }
   .ramp-row { display: flex; align-items: center; gap: var(--dk-space-2); }
   .ramp .ramp-swatch { width: 96px; height: 22px; border: 1px solid var(--dk-border-default); border-radius: var(--dk-radius-sm); }
   .ramp code { background: none; padding: 0; color: var(--dk-text-muted); }
   .scale-space { display: grid; gap: var(--dk-space-1); font-size: var(--dk-text-sm); }
   .scale-space .bar { height: 14px; background: var(--dk-accent-default); border-radius: var(--dk-radius-sm); }
-  .scale-radius { display: flex; flex-wrap: wrap; gap: var(--dk-space-3); font-size: var(--dk-text-xs); text-align: center; }
+  .scale-radius { display: flex; flex-wrap: wrap; gap: var(--dk-space-3); font-size: var(--dk-text-sm); text-align: center; }
   .scale-radius .box { width: 72px; height: 48px; border: 1px solid var(--dk-border-strong); background: var(--dk-bg-muted); display: grid; place-items: end center; padding-bottom: 2px; }
-  .type-specimen > div { display: flex; align-items: baseline; gap: var(--dk-space-4); border-bottom: 1px dashed var(--dk-border-default); padding: var(--dk-space-2) 0; }
+  .type-specimen > div { display: flex; align-items: baseline; gap: var(--dk-space-4); padding: var(--dk-space-2) 0; }
   .type-specimen code { width: 130px; flex: none; background: none; padding: 0; color: var(--dk-text-muted); }
   .field-demo { display: grid; gap: var(--dk-space-1); max-width: 320px; }
   legend, .caption { color: var(--dk-text-muted); font-size: var(--dk-text-sm); margin-bottom: var(--dk-space-2); }
@@ -58,13 +57,13 @@
 
   <section>
     <h2>Semantic roles</h2>
-    <p class="caption">The app-facing layer. Components and screens use these — never the raw ramps.</p>
+    <p class="caption">The app-facing layer. Components and screens use these, never the raw ramps.</p>
     <div class="grid-swatches" id="semantic-swatches"></div>
   </section>
 
   <section>
     <h2>Primitive ramps</h2>
-    <p class="caption">Source values. For the design system's own use — applications don't touch these.</p>
+    <p class="caption">Source values. For the design system's own use; applications don't touch these.</p>
     <div class="row" style="align-items: start">
       <div class="ramp" id="ramp-gray"></div>
       <div class="ramp" id="ramp-blue"></div>
@@ -76,15 +75,13 @@
 
   <section>
     <h2>Typography</h2>
+    <p class="caption">Four type sizes and two weights (regular 400, bold 700). Prose in Inter; data in IBM Plex Mono.</p>
     <div class="type-specimen">
-      <div><code>--dk-text-page</code><span style="font-size: var(--dk-text-page); font-weight: var(--dk-weight-bold); line-height: var(--dk-leading-tight); color: var(--dk-text-heading)">Page title 32px</span></div>
-      <div><code>--dk-text-xl</code><span style="font-size: var(--dk-text-xl); font-weight: var(--dk-weight-semibold); line-height: var(--dk-leading-tight); color: var(--dk-text-heading)">Section title 22px</span></div>
-      <div><code>--dk-text-lg</code><span style="font-size: var(--dk-text-lg); font-weight: var(--dk-weight-semibold); color: var(--dk-text-heading)">Card heading 16px</span></div>
-      <div><code>--dk-text-body</code><span style="font-size: var(--dk-text-body)">Body copy 14px — prose reads in Inter.</span></div>
-      <div><code>--dk-text-md</code><span style="font-size: var(--dk-text-md)">Controls &amp; tables 13px</span></div>
-      <div><code>--dk-text-sm</code><span style="font-size: var(--dk-text-sm)">Labels &amp; hints 12px</span></div>
-      <div><code>--dk-text-xs</code><span style="font-size: var(--dk-text-xs)">Chips &amp; badges 11px</span></div>
-      <div><code>--dk-font-mono</code><span class="dk-mono" style="font-size: var(--dk-text-md)">quantities, timings, IDs: 1,024 rows · 82ms · wf_9f2c</span></div>
+      <div><code>--dk-text-xl</code><span style="font-size: var(--dk-text-xl); font-weight: var(--dk-weight-bold); line-height: var(--dk-leading-tight); color: var(--dk-text-heading)">Page title 22px</span></div>
+      <div><code>--dk-text-lg</code><span style="font-size: var(--dk-text-lg); font-weight: var(--dk-weight-bold); line-height: var(--dk-leading-tight); color: var(--dk-text-heading)">Section heading 16px</span></div>
+      <div><code>--dk-text-body</code><span style="font-size: var(--dk-text-body)">Body copy and controls 14px. Prose reads in Inter.</span></div>
+      <div><code>--dk-text-sm</code><span style="font-size: var(--dk-text-sm)">Labels, metadata, and badges 12px</span></div>
+      <div><code>--dk-font-mono</code><span class="dk-mono" style="font-size: var(--dk-text-body)">quantities, timings, IDs: 1,024 rows · 82ms · wf_9f2c</span></div>
     </div>
   </section>
 
@@ -132,7 +129,7 @@
 
   <section>
     <h2>Status</h2>
-    <p class="caption">Status hues report status — status pairs (text on tinted bg) are contrast-checked at build time.</p>
+    <p class="caption">Status hues report status. Status pairs (text on tinted bg) are contrast-checked at build time.</p>
     <div class="row">
       <span class="dk-badge dk-badge--success"><span class="dk-dot dk-dot--success"></span>Healthy</span>
       <span class="dk-badge dk-badge--warning"><span class="dk-dot dk-dot--warning"></span>Due soon</span>
@@ -499,7 +496,7 @@
       <div class="dk-callout dk-callout--danger"><div class="dk-callout__body"><span>Couldn't load notifications.</span></div><div class="dk-callout__actions"><button class="dk-button dk-button--secondary dk-button--sm" type="button">Retry</button></div></div>
     </div>
     <div class="row" style="align-items: start; gap: var(--dk-space-7)">
-      <dl class="dk-dl dk-dl--divided" style="min-width: 320px">
+      <dl class="dk-dl" style="min-width: 320px">
         <dt>Machine</dt><dd class="dk-mono">grace@build-box</dd>
         <dt>Requested from</dt><dd class="dk-mono">203.0.113.7</dd>
         <dt>Expires</dt><dd class="dk-mono">2026-11-13 14:02</dd>
@@ -519,7 +516,7 @@
 
   <section>
     <h2>Icons</h2>
-    <p class="caption">The canonical shared shapes — 24×24 paths rendered at 20px, stroke currentColor 1.8, round caps/joins, no fills. Copy from here so strokes stay identical across apps; nav and rows always pair icon + text.</p>
+    <p class="caption">The canonical shared shapes: 24×24 paths rendered at 20px, stroke currentColor 1.8, round caps/joins, no fills. Copy from here so strokes stay identical across apps; nav and rows always pair icon + text.</p>
     <div class="row" id="icon-set" style="gap: var(--dk-space-4)"></div>
     <script>
       (() => {
@@ -557,7 +554,7 @@
 <script>
   const { light, primitives } = globalThis.dakitTokens;
 
-  const pick = (token, el) => getComputedStyle(el).getPropertyValue(token).trim() || "—";
+  const pick = (token, el) => getComputedStyle(el).getPropertyValue(token).trim() || "-";
 
   // Semantic swatches: name + live computed value for the current theme.
   const groups = {

@@ -85,8 +85,8 @@ open".
 
 ### Counts
 
-A trailing `<span class="dk-count">` inside a segment loses its pill: it is
-mono `--dk-text-xs` semibold, tabular, in `--dk-tabs-count` on an idle
+A trailing `<span class="dk-count">` inside a segment is plain tabular mono
+`--dk-text-sm` bold in `--dk-tabs-count` on an idle
 segment and in the selected text colour on the selected one. Omit the count
 when it is zero, or show `0` everywhere; don't mix. Never colour a count by
 status.
@@ -102,7 +102,7 @@ applies later ("Output" before a run finishes).
 
 | Size | Class | Segment height | Side padding | Type |
 |---|---|---|---|---|
-| default | `.dk-tabs` | `--dk-tabs-height` (28px) | `--dk-tabs-pad-x` (12px) | `--dk-text-md` |
+| default | `.dk-tabs` | `--dk-tabs-height` (28px) | `--dk-tabs-pad-x` (12px) | `--dk-text-body` |
 | compact | `.dk-tabs.dk-tabs--sm` | `--dk-tabs-height-sm` (24px) | `--dk-tabs-pad-x-sm` (8px) | `--dk-text-sm` |
 
 Default for page-level views and filters. Compact for a control inside a

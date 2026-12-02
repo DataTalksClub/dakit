@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>dakit — app shell</title>
+<title>dakit: app shell</title>
 <script>
   const params = new URLSearchParams(location.search);
   const urlTheme = params.get("theme");
@@ -22,7 +22,7 @@
   .demo-row > span:empty { display: none; }
   .demo-row > :last-child { grid-column: -2; }
   .demo-row:hover { background: var(--dk-bg-hover); }
-  .demo-row__title { color: var(--dk-text-primary); font-size: var(--dk-text-body); font-weight: var(--dk-weight-medium); }
+  .demo-row__title { color: var(--dk-text-primary); font-size: var(--dk-text-body); font-weight: var(--dk-weight-regular); }
   .demo-row__meta { color: var(--dk-text-muted); font-size: var(--dk-text-sm); }
   .demo-row__when { color: var(--dk-text-muted); font-family: var(--dk-font-mono); font-size: var(--dk-text-sm); white-space: nowrap; }
   @media (max-width: 820px) { .demo-row { grid-template-columns: minmax(0, 1fr) auto; } .demo-row .dk-badge { display: none; } }

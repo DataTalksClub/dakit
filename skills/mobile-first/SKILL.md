@@ -53,8 +53,8 @@ At `<= 820px` or on coarse pointers (`(pointer: coarse)`):
 
 ## 4. Typography & spacing on phone
 
-- Use `--dk-text-body` (`14px`) or `--dk-text-md` (`13px`) for body and form
-  controls; never shrink text below `--dk-text-xs` (`11px`).
+- Use `--dk-text-body` (`14px`) for body and form controls; never shrink text
+  below `--dk-text-sm` (`12px`).
 - Keep page gutters at `--dk-space-4` (16px) on phone and `--dk-space-6` (24px)
   on desktop.
 - Stack form actions cleanly or place primary action last/full-width when

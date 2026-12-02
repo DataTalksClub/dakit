@@ -13,6 +13,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkBorders } from "./scripts/check-borders.mjs";
 import { checkColors } from "./scripts/check-colors.mjs";
+import { checkSlop } from "./scripts/check-slop.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const read = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
@@ -203,6 +204,13 @@ for (const v of borderViolations) {
 }
 for (const v of checkColors([join(root, "css")])) {
   fail(`colour rule violation at ${v.file}:${v.line}: ${v.reason}`);
+}
+for (const v of checkSlop([
+  join(root, "css"),
+  join(root, "js"),
+  ...readdirSync(root).filter((f) => /^showcase.*\.html$/.test(f)).map((f) => join(root, f)),
+])) {
+  fail(`anti-slop violation at ${v.file}:${v.line}: ${v.reason}`);
 }
 
 if (failed) {

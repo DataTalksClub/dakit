@@ -230,7 +230,7 @@ outlined.
 
 - It extends `.dk-input` with `height: var(--dk-size-control-lg)` (40px).
   At ≤820px or `(pointer: coarse)` it gets `min-height: var(--dk-size-touch)`.
-  Styling: `font-family: var(--dk-font-mono); font-size: var(--dk-text-xl); font-weight: var(--dk-weight-medium); letter-spacing: 0.12em; text-align: center; text-transform: uppercase; font-variant-numeric: tabular-nums;`.
+  Styling: `font-family: var(--dk-font-mono); font-size: var(--dk-text-xl); font-weight: var(--dk-weight-bold); letter-spacing: 0.12em; text-align: center; text-transform: uppercase; font-variant-numeric: tabular-nums;`.
 - The placeholder is `XXXX-XXXX` in `--dk-text-faint`, with
   `text-transform: none` so it looks like a mask, not a value.
 - It's one field, not eight boxes. Paste, autofill and screen readers all

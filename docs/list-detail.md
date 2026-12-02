@@ -102,7 +102,7 @@ This file replaces those versions. Working demo: `showcase-split.html`
 | List width | `--dk-split-list`, default `--dk-size-split-list` (320px). Clamped in CSS to `240px … 50%` of the split, so a narrow window never loses the detail. An app sets a different fixed width with `style="--dk-split-list: 384px"` or a rule on its own class. |
 | Split minimum height | 320px. On a very short window the content area scrolls rather than squeezing the panes to nothing. |
 | Head band | min 48px (`--dk-size-topbar`), `--dk-space-2` × `--dk-space-4` padding, `--dk-bg-muted`, 1px bottom divider. |
-| Row | `--dk-space-3` × `--dk-space-4` padding, `--dk-space-1` between name and meta, 1px neutral bottom divider, `--dk-text-md`. |
+| Row | `--dk-space-3` × `--dk-space-4` padding, `--dk-space-1` between name and meta, 1px neutral bottom divider, `--dk-text-body`. |
 | Detail padding | `--dk-pad-panel` (16px); `.dk-split__scroll--flush` removes it (iframes, full-bleed tables). |
 | Touch | At ≤ 820px or on a coarse pointer, rows are at least `--dk-size-touch` (44px). Back is always 44px tall. |
 

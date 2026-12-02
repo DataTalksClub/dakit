@@ -67,7 +67,7 @@ node scripts/check-scale.mjs css <app-paths>
   at `375px`. Long IDs, URLs, and tables wrap or scroll within their own container.
 - [ ] **44px touch targets:** every button, input, select, tab, nav item, and
   checkbox (`label.dk-check`) is at least `44px` (`--dk-size-touch`) tall.
-- [ ] **Readable text:** no text smaller than `11px` (`--dk-text-xs`); body copy
+- [ ] **Readable text:** no text smaller than `12px` (`--dk-text-sm`); body copy
   is `14px` (`--dk-text-body`).
 
 ### Empty, loading & error states

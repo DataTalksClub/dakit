@@ -83,7 +83,7 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
   min-width: 0;
   overflow: hidden;
   font-size: var(--dk-text-body);
-  font-weight: var(--dk-weight-semibold);
+  font-weight: var(--dk-weight-bold);
   letter-spacing: -0.01em;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -107,8 +107,8 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
   background: var(--dk-bg-surface);
   color: var(--dk-text-heading);
   font-family: var(--dk-font-mono);
-  font-size: var(--dk-text-md);
-  font-weight: var(--dk-weight-semibold);
+  font-size: var(--dk-text-body);
+  font-weight: var(--dk-weight-bold);
 }
 
 .dk-sidebar__search { flex: none; padding: 0 var(--dk-space-2) var(--dk-space-2); }
@@ -136,7 +136,7 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
   outline: none;
   background: transparent;
   color: var(--dk-text-primary);
-  font-size: var(--dk-text-md);
+  font-size: var(--dk-text-body);
 }
 .dk-search input::placeholder { color: var(--dk-text-muted); }
 
@@ -167,8 +167,8 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
   height: 24px;
   padding: 0 var(--dk-space-2) var(--dk-space-1);
   color: var(--dk-text-muted);
-  font-size: var(--dk-text-xs);
-  font-weight: var(--dk-weight-semibold);
+  font-size: var(--dk-text-sm);
+  font-weight: var(--dk-weight-bold);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   user-select: none;
@@ -186,8 +186,8 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
   border-radius: var(--dk-radius-md);
   background: transparent;
   color: var(--dk-text-primary);
-  font-size: var(--dk-text-md);
-  font-weight: var(--dk-weight-medium);
+  font-size: var(--dk-text-body);
+  font-weight: var(--dk-weight-regular);
   text-align: left;
   text-decoration: none;
   white-space: nowrap;
@@ -197,9 +197,9 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
 .dk-nav-item__icon { width: 20px; height: 20px; flex: none; color: var(--dk-text-muted); }
 .dk-nav-item:hover .dk-nav-item__icon { color: var(--dk-text-primary); }
 .dk-nav-item__label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.dk-nav-item[aria-current="page"] { background: var(--dk-accent-soft); color: var(--dk-accent-default); font-weight: var(--dk-weight-semibold); }
+.dk-nav-item[aria-current="page"] { background: var(--dk-accent-soft); color: var(--dk-accent-default); font-weight: var(--dk-weight-bold); }
 .dk-nav-item[aria-current="page"] .dk-nav-item__icon { color: var(--dk-accent-default); }
-.dk-nav-item[aria-current="page"] .dk-count { background: var(--dk-bg-surface); color: var(--dk-accent-default); }
+.dk-nav-item[aria-current="page"] .dk-count { color: var(--dk-accent-default); font-weight: var(--dk-weight-bold); }
 
 .dk-sidebar__foot {
   flex: none;
@@ -223,8 +223,8 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
   border-radius: var(--dk-radius-md);
   background: transparent;
   color: var(--dk-text-primary);
-  font-size: var(--dk-text-md);
-  font-weight: var(--dk-weight-medium);
+  font-size: var(--dk-text-body);
+  font-weight: var(--dk-weight-regular);
   text-align: left;
 }
 .dk-account-trigger:hover,
@@ -271,6 +271,7 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
     height: 8px;
     min-width: 0;
     padding: 0;
+    border-radius: var(--dk-radius-full);
     background: var(--dk-accent-default);
     font-size: 0;
   }
@@ -335,7 +336,7 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
   padding: var(--dk-space-1) var(--dk-space-2) var(--dk-space-1) var(--dk-space-4);
   border-bottom: 1px solid var(--dk-border-default);
 }
-.dk-notif-panel__title { color: var(--dk-text-heading); font-size: var(--dk-text-md); font-weight: var(--dk-weight-semibold); }
+.dk-notif-panel__title { color: var(--dk-text-heading); font-size: var(--dk-text-body); font-weight: var(--dk-weight-bold); }
 /* Focus lands on the title when the panel opens; it is not a control, so no ring. */
 .dk-notif-panel__title:focus { outline: none; }
 .dk-notif-panel__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
@@ -349,8 +350,8 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
   padding: 0 var(--dk-space-4) var(--dk-space-1);
   background: var(--dk-bg-surface);
   color: var(--dk-text-faint);
-  font-size: var(--dk-text-xs);
-  font-weight: var(--dk-weight-semibold);
+  font-size: var(--dk-text-sm);
+  font-weight: var(--dk-weight-bold);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -364,7 +365,7 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
   background: var(--dk-bg-muted);
   color: var(--dk-text-link);
   font-size: var(--dk-text-sm);
-  font-weight: var(--dk-weight-medium);
+  font-weight: var(--dk-weight-regular);
 }
 .dk-notif-panel__new:hover { background: var(--dk-bg-hover); }
 .dk-notif-panel__foot {
@@ -374,7 +375,7 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
   height: 40px;
   padding: 0 var(--dk-space-4);
   border-top: 1px solid var(--dk-border-default);
-  font-size: var(--dk-text-md);
+  font-size: var(--dk-text-body);
 }
 .dk-notif-panel__foot a { text-decoration: none; }
 .dk-notif-panel__foot a:hover { text-decoration: underline; }
@@ -387,7 +388,7 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
   column-gap: var(--dk-space-3);
   padding: var(--dk-space-3) var(--dk-space-4);
   border-top: 1px solid var(--dk-border-default);
-  font-size: var(--dk-text-md);
+  font-size: var(--dk-text-body);
 }
 .dk-notif-panel__day + .dk-notif-item,
 .dk-notif-panel__body > .dk-notif-item:first-child { border-top: 0; }
@@ -395,17 +396,17 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
 .dk-notif-item:has(.dk-notif-item__link:focus-visible) { outline: 3px solid var(--dk-focus-ring); outline-offset: -3px; }
 .dk-notif-item__marker { height: 1lh; display: flex; align-items: center; }
 .dk-notif-item__main { min-width: 0; display: grid; }
-.dk-notif-item__link { color: var(--dk-text-primary); font-weight: var(--dk-weight-medium); text-decoration: none; }
+.dk-notif-item__link { color: var(--dk-text-primary); font-weight: var(--dk-weight-regular); text-decoration: none; }
 .dk-notif-item__link:hover { color: inherit; }
 .dk-notif-item__link:focus-visible { outline: none; }
 .dk-notif-item__link::after { content: ""; position: absolute; inset: 0; z-index: 0; }
-.dk-notif-item[data-unread="true"] .dk-notif-item__link { color: var(--dk-text-heading); font-weight: var(--dk-weight-semibold); }
+.dk-notif-item[data-unread="true"] .dk-notif-item__link { color: var(--dk-text-heading); font-weight: var(--dk-weight-bold); }
 .dk-notif-item__desc { overflow: hidden; color: var(--dk-text-muted); font-size: var(--dk-text-sm); text-overflow: ellipsis; white-space: nowrap; }
 /* Time and the mark-read button share one cell: hover/focus swaps them, so
    unread and read rows keep the same height. Touch shows both, stacked. */
 .dk-notif-item__side { display: grid; justify-items: end; align-content: start; }
 .dk-notif-item__side > * { grid-area: 1 / 1; }
-.dk-notif-item__time { color: var(--dk-text-faint); font-family: var(--dk-font-mono); font-size: var(--dk-text-xs); line-height: 1lh; white-space: nowrap; }
+.dk-notif-item__time { color: var(--dk-text-faint); font-family: var(--dk-font-mono); font-size: var(--dk-text-sm); line-height: 1lh; white-space: nowrap; }
 .dk-notif-item__read { position: relative; z-index: 1; opacity: 0; }
 .dk-notif-item:not([data-unread="true"]) .dk-notif-item__read { display: none; }
 .dk-notif-item:is(:hover, :focus-within) .dk-notif-item__read { opacity: 1; }
@@ -481,7 +482,7 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
     text-decoration: none;
     color: var(--dk-text-heading);
     font-size: var(--dk-text-body);
-    font-weight: var(--dk-weight-semibold);
+    font-weight: var(--dk-weight-bold);
     text-overflow: ellipsis;
     white-space: nowrap;
   }

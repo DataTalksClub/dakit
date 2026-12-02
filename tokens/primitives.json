@@ -63,13 +63,10 @@
 
   "text": {
     "$type": "dimension",
-    "xs": { "$value": "11px" },
     "sm": { "$value": "12px" },
-    "md": { "$value": "13px" },
     "body": { "$value": "14px" },
     "lg": { "$value": "16px" },
-    "xl": { "$value": "22px" },
-    "page": { "$value": "32px" }
+    "xl": { "$value": "22px" }
   },
 
   "leading": {
@@ -81,8 +78,6 @@
   "weight": {
     "$type": "fontWeight",
     "regular": { "$value": "400" },
-    "medium": { "$value": "500" },
-    "semibold": { "$value": "600" },
     "bold": { "$value": "700" }
   },
 

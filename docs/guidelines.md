@@ -139,21 +139,32 @@ leads with its actionable list, not a stat strip or KPI tiles restating it.
 
 ## Typography
 
-| Token | Use |
-|---|---|
-| `text-page` (32) | one per page, the h1 |
-| `text-xl` (22) | h2, major sections |
-| `text-lg` (16) | h3, card headings |
-| `text-body` (14) | body copy, default |
-| `text-md` (13) | inputs, buttons, table body |
-| `text-sm` (12) | labels, hints, secondary UI |
-| `text-xs` (11) | chips, badges, table headers |
+Dakit uses **at most 4 type sizes** and **2 font weights** (`--dk-weight-regular`
+400 and `--dk-weight-bold` 700):
 
-- Headings use `weight-semibold` (bold only for h1), tight leading, and
-  `--dk-text-heading`. Body text uses `--dk-text-primary`.
-- Never resize below `text-xs`; if it doesn't fit, the layout is doing too
-  much. Never style with color alone — pair muted/faint text with weight or
-  size so it still reads in grayscale.
+| Token | Value | Use |
+|---|---|---|
+| `text-xl` | 22px | page titles (`h1`, `.dk-page-header__title`), hero stat values, device code input |
+| `text-lg` | 16px | section, card, collection, and dialog headings (`h2`), mobile inputs |
+| `text-body` | 14px | body copy, inputs, buttons, tables, nav, menus (`h3`/`h4` in bold) |
+| `text-sm` | 12px | labels, table headers, badges, chips, counts, metadata, captions |
+
+- Headings (`h1`–`h4`), `strong`, `.dk-label`, `.dk-table th`, and active
+  nav/tab states use `weight-bold` (700) with `--dk-text-heading` (or
+  `--dk-accent-default` for active selection). Body copy, idle controls, and
+  table cells use `weight-regular` (400) with `--dk-text-primary`.
+- Never resize below `text-sm` (12px); if it doesn't fit, the layout is doing
+  too much. Never style with color alone — pair muted/faint text with weight
+  or size so it still reads in grayscale.
+- **No em dashes in UI copy.** Use a colon, comma, parenthesis, or separate
+  sentence in titles, labels, callouts, empty states, and status messages.
+  Run `node scripts/check-slop.mjs <paths...>` in CI to catch em dashes and
+  removed tokens (`--dk-text-xs`, `--dk-text-md`, `--dk-text-page`,
+  `--dk-weight-medium`, `--dk-weight-semibold`).
+- **Explicitly NOT adopted from generic anti-slop lists:** we keep Inter + IBM
+  Plex Mono (data-as-mono separates values from prose, Principle 3) and we keep
+  semantic status colors (green/amber/red/blue report state, Principle 2,
+  rather than capping the palette at 2 colors).
 
 ## Color
 
@@ -263,16 +274,33 @@ Carbon's table toolbar and Linear's column "+" do it.
 </header>
 ```
 
+## Pills & dividers
+
+- **Pills only where justified.** `.dk-count` renders as plain tabular mono
+  text by default (no pill fill or rounded capsule). `.dk-chip`, `.dk-badge`,
+  and `.dk-tag-input__chip` use `--dk-radius-sm` (4px). Reserve
+  `--dk-radius-full` for circular geometry where roundness is the affordance:
+  `.dk-avatar`, `.dk-dot`, `.dk-spinner`, `.dk-switch`, and overlaid icon
+  unread counts (`.dk-icon-button > .dk-count`).
+- **Dividers only where justified.** Separate sections, headings, and facts
+  lists (`.dk-dl`) with whitespace (`--dk-space-*`, `--dk-gap-*`), not rules.
+  Never draw a bottom border under page or section headings. Use 1px neutral
+  dividers only where whitespace alone cannot separate distinct zones (table
+  rows, dialog header/footer bands, menu groups, or a rare `.dk-divider`
+  between unrelated blocks).
+
 ## Forms
 
-- Every field: `dk-label` above, control, then `dk-hint` when the label
-  can't carry the explanation. Labels are sentence case.
+- Every field: `dk-label` above, then the control. **No default micro text
+  under fields:** omit `.dk-hint` whenever the label is self-explanatory; add
+  `.dk-hint` only for non-obvious format, syntax, or side-effect constraints.
+  Labels are sentence case.
 - Quantities, timings, IDs, and anything copy-pasteable render in
   `dk-mono`/`--dk-font-mono`.
 - Mono is for machine values only (ids, timestamps, durations, expressions,
-  tokens). Labels, prose, counts, headings and dialog titles are sans. Mono
-  maxes at `weight-medium` (500): only 400/500 ship, and the font face maps
-  bolder requests to 500 rather than synthesizing a smeared bold.
+  tokens). Labels, prose, counts, headings and dialog titles are sans. Only
+  400/500 ship for IBM Plex Mono, and the font face maps `weight-bold` (700)
+  to the 500 face rather than synthesizing a smeared bold.
 - Validate with the status triplets: `danger` for errors, `warning` for
   "proceed with care" — text alongside, color never alone.
 
@@ -285,7 +313,7 @@ Carbon's table toolbar and Linear's column "+" do it.
   axis. Right-align numbers and mono quantities in tables so decimals and
   units scan vertically. Align icons and inline controls to the center axis of
   their row (`align-items: center`).
-- **Tables:** Tables are the default data surface: `text-md` body, `text-xs`
+- **Tables:** Tables are the default data surface: `text-body` body, `text-sm`
   uppercase `border-default` headers, row hover via `bg-hover`. On phone widths
   (`≤ 820px`), convert dense multi-column tables into labelled rows or wrap in
   a horizontal scroll container so the page never overflows.
