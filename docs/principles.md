@@ -129,7 +129,17 @@ Two common anti-slop rules are **explicitly rejected** in dakit:
 Already covered by earlier principles: neutral 1px borders only (Principle 1),
 one accent (Principle 1), and motion only for state (`docs/guidelines.md`).
 
-## 9. Tokens carry opinions, docs carry reasons
+## 9. Concise copy, details for method
+
+Visible copy stays short: a label names the thing, a value states it, and at
+most one `__meta` line carries its comparison or trend. Methodology,
+coverage notes, and other diagnostics live in a collapsed
+`<details class="dk-details">`, not in the metric, the warning, or a visible
+methodology section. A warning appears only for an actionable state and
+carries its fix; everything else is muted text, a details block, or a link
+to the coverage source. See `docs/guidelines.md` "Concise copy".
+
+## 10. Tokens carry opinions, docs carry reasons
 
 The JSON says what is allowed; these principles say why. When a request fights
 a token, resolve it here first — and if the principle loses, change the

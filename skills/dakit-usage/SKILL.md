@@ -65,6 +65,9 @@ layer after `dist/dakit.css`.
   master-detail views.
 - **Empty & error states:** always provide `.dk-empty` with explanation + next
   action, and inline `.dk-callout--danger` / field errors with a retry action.
+- **Concise copy:** metric label plus value plus at most one comparison in
+  `.dk-stat__meta`; method and diagnostics in collapsed
+  `<details class="dk-details">`; warnings only when actionable with a fix.
 
 ## 4. Workflow for every UI task
 

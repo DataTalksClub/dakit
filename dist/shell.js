@@ -1,4 +1,4 @@
-/* dakit 0.2.0 7225b63 */
+/* dakit 0.2.0 f9b9258 */
 // Dakit app shell behaviour — the contract is docs/shell.md.
 //
 // Load once per page, at the end of <body> (no defer, so the persisted
