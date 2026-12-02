@@ -84,9 +84,11 @@ node scripts/check-slop.mjs css js <app-paths>
   metric, heading, and table column states its period and unit directly.
 - [ ] **Concise metric cards:** label + value + at most one `.dk-stat__meta`
   comparison; no description paragraphs inside `.dk-stat`.
-- [ ] **No redundant commentary:** no gratuitous comments or visible "Semantics",
-  "Methodology", or "Calculation definitions" sections repeating UI labels or
-  narrating internal calculation formulas.
+- [ ] **No slop leaks:** challenge every heading, summary, chip, column, and
+  message in the rendered default, filtered, empty, and incomplete states.
+  Check for runtime source names, duplicate labels, calculation narration, and
+  diagnostic dumps. Useful evidence has a named secondary destination.
+  See [Concise copy and slop leaks](../../docs/guidelines.md#concise-copy-and-slop-leaks).
 - [ ] **Useful details & actionable warnings:** `<details class="dk-details">`
   used only where genuinely useful (omitted when self-explanatory);
   `.dk-callout--warning` / `--danger` used only for actionable states with a fix.

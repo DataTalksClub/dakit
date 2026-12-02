@@ -137,18 +137,21 @@ Two common anti-slop rules are **explicitly rejected** in dakit:
 Already covered by earlier principles: neutral 1px borders only (Principle 1),
 one accent (Principle 1), and motion only for state (`docs/guidelines.md`).
 
-## 9. Concise copy, details only where useful
+## 9. Prevent slop leaks
 
-Visible copy stays short: a label names the thing (with its month, period,
-and unit when applicable), a value states it, and at most one `__meta` line
-carries its comparison or trend. Supporting context (such as exclusion rules or
-data cutoffs) lives in a collapsed `<details class="dk-details">` only where
-useful, not in the metric, the warning, or a visible "Semantics" /
-"Methodology" section. Never repeat UI columns or narrate internal calculation
-definitions in visible copy or gratuitous code comments. A warning appears only
-for an actionable state and carries its fix; everything else is muted text, a
-useful details block, or a link to the coverage source. See Principle 8 (rule 7)
-and `docs/guidelines.md` "Concise copy".
+A **slop leak** is internal commentary that reaches the default screen without
+helping the reader interpret a value, make a decision, or take an action.
+Calculation narration, raw source names, repeated date ranges, and boilerplate
+under a self-explanatory heading are common examples.
+
+Give each visible element a job. Keep the label, value, unit, period, and any
+caveat that changes how the value should be used. Put useful supporting evidence
+in a named disclosure or on the page where the reader can act on it. Put
+maintainer explanations in source comments or developer docs. Omit text that
+serves neither audience.
+
+See [Concise copy and slop leaks](guidelines.md#concise-copy-and-slop-leaks) for
+placement examples and the rendered review check.
 
 ## 10. Tokens carry opinions, docs carry reasons
 

@@ -137,7 +137,29 @@ leads with its actionable list, not a stat strip or KPI tiles restating it.
   opens, clicks, CTR) uses one `.dk-stat-strip`, and each figure shows its
   comparison or trend in `.dk-stat__meta`.
 
-### Concise copy
+### Concise copy and slop leaks
+
+Review the default screen one heading, metric, badge, table column, and message
+at a time. Ask what the reader would do differently if the element disappeared.
+Use the answer to decide where the information belongs.
+
+| Information | Place it here |
+| --- | --- |
+| A period, unit, or caveat the reader needs to interpret a number | The label, amount, or one nearby line |
+| A problem the reader can fix now | A short warning with its recovery action |
+| A filing date, reconciliation, or import history that helps answer a real follow-up question | A named disclosure or the relevant destination |
+| Implementation rationale, formulas, and debug notes used by maintainers | Source comments or developer docs |
+| Repetition or commentary with no reader or maintainer use | Omit it |
+
+A spending screen can show `Some accounts are incomplete · View coverage`.
+The Coverage page can show each account's date range. Judge import completeness against the elapsed portion of the period. An unposted count belongs with the transaction workflow
+when the reader can act on it.
+
+Keep sensitive or access-controlled diagnostics out of HTML comments and
+hidden markup. Source comments belong in the repository. Review the rendered
+default, filtered, empty, and incomplete states at desktop and mobile widths.
+A static linter can catch wording patterns. The rendered review catches
+commentary assembled from data at runtime.
 
 Visible copy is the label, the value, and at most one comparison. Useful
 supporting context collapses into `<details class="dk-details">`.
