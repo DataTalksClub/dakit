@@ -93,7 +93,7 @@ will skip.
 ## 8. Restraint over UI slop
 
 Visual noise creeps in through small habits that add no information. Dakit
-enforces six restraint rules across the kit and every consuming app:
+enforces seven restraint rules across the kit and every consuming app:
 
 1. **No em dashes in UI copy.** Use a colon, comma, parenthesis, or a second
    sentence in labels, titles, empty states, callouts, and notifications.
@@ -116,6 +116,14 @@ enforces six restraint rules across the kit and every consuming app:
    `--dk-gap-*`) separate sections, headings, and facts lists. Draw a 1px
    neutral rule only where whitespace alone cannot separate distinct zones
    (such as table rows, dialog bands, or menu groups).
+7. **Concise interface copy, no redundant commentary.** State the label (with
+   clear month, period, and unit where applicable), the value, and at most one
+   `.dk-stat__meta` comparison. Never add gratuitous comments or visible
+   "Semantics" / "Methodology" sections that repeat UI labels or narrate
+   internal calculation definitions. Collapse supporting details into
+   `<details class="dk-details">` only where useful, and reserve warnings for
+   actionable states with a fix. Enforced in CI by `scripts/check-slop.mjs`
+   and `skills/design-review/SKILL.md`.
 
 Two common anti-slop rules are **explicitly rejected** in dakit:
 
@@ -129,15 +137,18 @@ Two common anti-slop rules are **explicitly rejected** in dakit:
 Already covered by earlier principles: neutral 1px borders only (Principle 1),
 one accent (Principle 1), and motion only for state (`docs/guidelines.md`).
 
-## 9. Concise copy, details for method
+## 9. Concise copy, details only where useful
 
-Visible copy stays short: a label names the thing, a value states it, and at
-most one `__meta` line carries its comparison or trend. Methodology,
-coverage notes, and other diagnostics live in a collapsed
-`<details class="dk-details">`, not in the metric, the warning, or a visible
-methodology section. A warning appears only for an actionable state and
-carries its fix; everything else is muted text, a details block, or a link
-to the coverage source. See `docs/guidelines.md` "Concise copy".
+Visible copy stays short: a label names the thing (with its month, period,
+and unit when applicable), a value states it, and at most one `__meta` line
+carries its comparison or trend. Supporting context (such as exclusion rules or
+data cutoffs) lives in a collapsed `<details class="dk-details">` only where
+useful, not in the metric, the warning, or a visible "Semantics" /
+"Methodology" section. Never repeat UI columns or narrate internal calculation
+definitions in visible copy or gratuitous code comments. A warning appears only
+for an actionable state and carries its fix; everything else is muted text, a
+useful details block, or a link to the coverage source. See Principle 8 (rule 7)
+and `docs/guidelines.md` "Concise copy".
 
 ## 10. Tokens carry opinions, docs carry reasons
 

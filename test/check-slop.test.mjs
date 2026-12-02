@@ -96,4 +96,38 @@ assert.deepEqual(tsxFound, [
   [4, "em-dash"],
 ]);
 
+// Redundant Semantics / Methodology / Calculation definitions headings in HTML and TSX.
+const slopHeadingHtml = join(dir, "slop-heading.html");
+writeFileSync(
+  slopHeadingHtml,
+  `<!doctype html>
+<!-- <h2>Semantics</h2> in comment is ignored -->
+<h2>Semantics</h2>
+<h3>Methodology</h3>
+<h4>Calculation definitions</h4>
+<h2>PF Spending (Mar 2026)</h2>
+`,
+);
+assert.deepEqual(
+  checkSlop([slopHeadingHtml]).map((v) => [v.line, v.kind]),
+  [
+    [3, "slop-section"],
+    [4, "slop-section"],
+    [5, "slop-section"],
+  ],
+);
+
+const slopHeadingTsx = join(dir, "slop-heading.tsx");
+writeFileSync(
+  slopHeadingTsx,
+  `export function SpendingPage() {
+  return <section><h3>Semantics</h3></section>;
+}
+`,
+);
+assert.deepEqual(
+  checkSlop([slopHeadingTsx]).map((v) => [v.line, v.kind]),
+  [[2, "slop-section"]],
+);
+
 console.log("ok: all check-slop tests passed.");

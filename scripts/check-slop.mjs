@@ -8,6 +8,9 @@
 //      Code comments (//, /* */, <!-- -->) are ignored.
 //   2. No use of removed dakit tokens (--dk-text-xs, --dk-text-md, --dk-text-page,
 //      --dk-weight-medium, --dk-weight-semibold, and removed colored border tokens).
+//   3. No redundant "Semantics", "Methodology", or "Calculation definitions"
+//      section headings in HTML/JSX/TSX markup; put genuinely useful context
+//      in <details class="dk-details"> instead.
 //
 // Same file discovery as check-borders.mjs (vendored dakit assets are skipped):
 //   node scripts/check-slop.mjs <paths...>
@@ -36,6 +39,7 @@ const REMOVED_TOKEN_RE = new RegExp(
 );
 
 const EM_DASH_RE = /\u2014|&mdash;|&#8212;|&#x2014;/gi;
+const SLOP_HEADING_RE = /<h[1-6]\b[^>]*>\s*(Semantics|Methodology|Calculation definitions)\s*<\/h[1-6]>/gi;
 
 // Preserve line numbers by replacing every non-newline char in matched ranges with a space.
 const blank = (str) => str.replace(/[^\n]/g, " ");
@@ -161,6 +165,19 @@ function scanEmDashes(file, source, text, baseOffset, violations) {
   }
 }
 
+function scanSlopHeadings(file, source, markup, violations) {
+  SLOP_HEADING_RE.lastIndex = 0;
+  let m;
+  while ((m = SLOP_HEADING_RE.exec(markup)) !== null) {
+    violations.push({
+      file,
+      line: lineAt(source, m.index),
+      kind: "slop-section",
+      reason: `redundant "${m[1]}" heading: omit UI/calculation repetition or use <details class="dk-details"> only where useful`,
+    });
+  }
+}
+
 function checkCssFile(file, source, violations) {
   const cleaned = stripCssComments(source);
   scanRemovedTokens(file, source, cleaned, violations);
@@ -181,13 +198,15 @@ function checkJsFile(file, source, ext, violations) {
     scanEmDashes(file, source, text, start, violations);
   }
 
-  // In JSX/TSX, also scan text between tags (> ... <) outside comments/strings.
+  // In JSX/TSX, also scan text between tags (> ... <) outside comments/strings,
+  // and flag redundant Semantics/Methodology/Calculation definitions headings.
   if (ext === ".jsx" || ext === ".tsx") {
     const textRe = />([^<>{}]+)</g;
     let m;
     while ((m = textRe.exec(cleaned)) !== null) {
       scanEmDashes(file, source, m[1], m.index + 1, violations);
     }
+    scanSlopHeadings(file, source, cleaned, violations);
   }
 }
 
@@ -241,9 +260,10 @@ function checkHtmlFile(file, source, violations) {
     return blank(full);
   });
 
-  // Remaining markup: check removed tokens (e.g. inline style="") and em dashes in UI copy.
+  // Remaining markup: check removed tokens (e.g. inline style=""), em dashes, and slop headings.
   scanRemovedTokens(file, source, markup, violations);
   scanEmDashes(file, source, markup, 0, violations);
+  scanSlopHeadings(file, source, markup, violations);
 }
 
 export function checkSlop(paths = []) {
@@ -286,7 +306,7 @@ function runCli() {
     console.error(`\nFAIL: found ${violations.length} anti-slop violation(s).`);
     process.exit(1);
   }
-  console.log("PASS: no em dashes in UI strings or removed tokens found.");
+  console.log("PASS: no anti-slop violations found.");
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
