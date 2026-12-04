@@ -308,6 +308,13 @@ the header sits right on the list. Once a description, tabs or a card
 border sits between them, the action belongs on the collection, the way
 Carbon's table toolbar and Linear's column "+" do it.
 
+**Section links belong below the content.** Place detail, read-more, and
+related navigation links in a left-aligned footer after the content they
+explain. Use the existing table footer for a register or a wrapping row
+for other sections. Keep the section heading for orientation and any
+direct primary control that operates on the section. Links such as
+"Spending details" and "View all runs" always belong in the footer.
+
 1. **The page header is for orientation, not actions.** `.dk-page-header`
    holds the title, the description and, at most, page-scoped view
    switches. Create, refresh and export never sit in its top-right corner.
