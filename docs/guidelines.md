@@ -240,10 +240,10 @@ Dakit uses **at most 4 type sizes** and **2 font weights** (`--dk-weight-regular
 | `text-body` | 14px | body copy, inputs, buttons, tables, nav, menus (`h3`/`h4` in bold) |
 | `text-sm` | 12px | labels, table headers, badges, chips, counts, metadata, captions |
 
-- Headings (`h1`–`h4`), `strong`, `.dk-label`, `.dk-table th`, and active
+- Headings (`h1`–`h4`), `strong`, `.dk-label`, table column headers and totals, and active
   nav/tab states use `weight-bold` (700) with `--dk-text-heading` (or
   `--dk-accent-default` for active selection). Body copy, idle controls, and
-  table cells use `weight-regular` (400) with `--dk-text-primary`.
+  table cells and body row labels use `weight-regular` (400) with `--dk-text-primary`.
 - Never resize below `text-sm` (12px); if it doesn't fit, the layout is doing
   too much. Never style with color alone — pair muted/faint text with weight
   or size so it still reads in grayscale.
@@ -407,7 +407,9 @@ Carbon's table toolbar and Linear's column "+" do it.
 - **Tables:** Tables are the default data surface: `text-body` body, `text-sm`
   uppercase `border-default` headers, row hover via `bg-hover`. On phone widths
   (`≤ 820px`), convert dense multi-column tables into labelled rows or wrap in
-  a horizontal scroll container so the page never overflows.
+  a horizontal scroll container so the page never overflows. Mark row labels
+  with `<th scope="row">` and column headers with `<th scope="col">`. Row labels
+  and their links read at the same weight as other body cells.
 - Status in tables is a `dk-badge` or `dk-dot` + text — never color alone,
   never a bare colored cell.
 

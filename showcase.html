@@ -147,13 +147,13 @@
   <section>
     <h2>Cards &amp; tables</h2>
     <div class="dk-card">
-      <h3 style="margin-bottom: var(--dk-space-2)">Recent runs</h3>
+      <h3 id="workflow-runs" style="margin-bottom: var(--dk-space-2)">Recent runs</h3>
       <table class="dk-table">
         <thead><tr><th>Workflow</th><th>Status</th><th>Duration</th><th style="text-align: right">Rows</th></tr></thead>
         <tbody>
-          <tr><td class="dk-mono">nightly-sync</td><td><span class="dk-badge dk-badge--success"><span class="dk-dot dk-dot--success"></span>ok</span></td><td class="dk-mono">3m 12s</td><td class="dk-mono" style="text-align: right">1,024</td></tr>
-          <tr><td class="dk-mono">invoice-parser</td><td><span class="dk-badge dk-badge--warning"><span class="dk-dot dk-dot--warning"></span>retrying</span></td><td class="dk-mono">48s</td><td class="dk-mono" style="text-align: right">96</td></tr>
-          <tr><td class="dk-mono">webhook-fanout</td><td><span class="dk-badge dk-badge--danger"><span class="dk-dot dk-dot--danger"></span>failed</span></td><td class="dk-mono">2s</td><td class="dk-mono" style="text-align: right">0</td></tr>
+          <tr><th scope="row" class="dk-mono">nightly-sync</th><td><span class="dk-badge dk-badge--success"><span class="dk-dot dk-dot--success"></span>ok</span></td><td class="dk-mono">3m 12s</td><td class="dk-mono" style="text-align: right">1,024</td></tr>
+          <tr><th scope="row" class="dk-mono"><a href="#workflow-runs">invoice-parser</a></th><td><span class="dk-badge dk-badge--warning"><span class="dk-dot dk-dot--warning"></span>retrying</span></td><td class="dk-mono">48s</td><td class="dk-mono" style="text-align: right">96</td></tr>
+          <tr><th scope="row" class="dk-mono">webhook-fanout</th><td><span class="dk-badge dk-badge--danger"><span class="dk-dot dk-dot--danger"></span>failed</span></td><td class="dk-mono">2s</td><td class="dk-mono" style="text-align: right">0</td></tr>
         </tbody>
       </table>
     </div>

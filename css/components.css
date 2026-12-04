@@ -137,7 +137,16 @@
   border-bottom: 1px solid var(--dk-border-default);
 }
 .dk-table td { padding: var(--dk-pad-cell); border-bottom: 1px solid var(--dk-border-default); vertical-align: top; }
-.dk-table tbody tr:hover td { background: var(--dk-bg-hover); }
+/* Body headers retain their row relationship and read like the adjacent cells. */
+.dk-table tbody th:not([scope="col"], [scope="colgroup"]) {
+  color: var(--dk-text-primary);
+  font-size: inherit;
+  font-weight: var(--dk-weight-regular);
+  text-transform: none;
+  letter-spacing: normal;
+  vertical-align: top;
+}
+.dk-table tbody tr:hover :is(th, td) { background: var(--dk-bg-hover); }
 
 /* Register footer band: count, "Load more" and pagination live inside the
    bordered container, never flush below it. Place it as the container's
