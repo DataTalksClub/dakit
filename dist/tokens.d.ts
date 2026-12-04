@@ -1,4 +1,4 @@
-/* dakit 0.2.0 cad1410 */
+/* dakit 0.2.0 d0d5c91 */
 export declare const version: string;
 export declare const commit: string;
 export declare const light: Record<string, string>;
