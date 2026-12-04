@@ -189,6 +189,26 @@ Baseline keys are file paths relative to the baseline file. File discovery and
 vendoring match the other checkers. It is opt-in per site: only DataOps runs it
 today.
 
+## Exempting a path (--ignore)
+
+All three checkers take a repeatable `--ignore <path>` for code that must not
+follow the app's design rules, such as a renderer that reproduces externally
+published images pixel for pixel in brand colours. The path is a file or a
+directory, resolved against the working directory like the scanned paths; a
+directory exempts its whole subtree. Exact paths only, no globs, so every
+exemption is spelled out where the checker is invoked.
+
+```bash
+node path/to/vendor/dakit/check-borders.mjs --ignore src/visuals .
+node path/to/vendor/dakit/check-colors.mjs --ignore src/visuals .
+node path/to/vendor/dakit/check-scale.mjs --ignore src/visuals --baseline scale-baseline.json .
+```
+
+Exemptions are never silent: each run prints `ignored: <path>` for every one.
+An `--ignore` that matches nothing under the scanned paths fails the run, so a
+typo or a moved directory cannot leave a stale exemption behind. Do not use it
+for app UI debt: that belongs in a fix or, for scale, in the baseline.
+
 ## Cascade layers
 
 The built `dist/dakit.css` declares `@layer dk.base, dk.components;` and wraps

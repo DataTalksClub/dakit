@@ -29,6 +29,10 @@ others) should apply the following token and CSS migrations when upgrading:
 
 ### Added
 
+- `--ignore <path>` (repeatable) on `check-borders.mjs`, `check-colors.mjs` and
+  `check-scale.mjs`: an explicit exemption for a file or directory, resolved
+  against the working directory. Each run prints `ignored: <path>`, and an
+  exemption that matches nothing fails (`docs/adoption.md`).
 - Principle 8, "Restraint over UI slop" (`docs/principles.md`, `docs/guidelines.md`):
   adopts six restraint rules (no em dashes in UI copy; at most 4 type sizes; 2
   font weights; no default micro text under fields; pills only where justified;
