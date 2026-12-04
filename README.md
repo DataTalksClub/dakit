@@ -119,6 +119,12 @@ npm run build   # builds dist/ and verifies aliases, theme coverage, WCAG contra
 npm test        # runs static rule tests + unit & Playwright behaviour tests
 ```
 
+## Check rendered forms
+
+Use the [browser spacing check](docs/guidelines.md#check-spacing-on-a-rendered-form)
+to find missing gaps between form fields and submit actions in an app. It
+measures the visible form against Dakit tokens on desktop and on a phone.
+
 ## Rules in one breath
 
 Applications use **semantic tokens only** (`--dk-text-muted`, `--dk-danger-bg`),

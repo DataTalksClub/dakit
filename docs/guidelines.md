@@ -433,3 +433,16 @@ Reduced-motion aware (base.css handles the reset). Any transition is
 Design once, verify twice: every screen must be checked in both themes before
 shipping. Never fork a component per theme — if the dark rendering is wrong,
 the token mapping is wrong; fix the token.
+
+## Check spacing on a rendered form
+
+Use [the form spacing checker](../scripts/check-form-spacing.py) before closing a stacked-form change. It opens the actual page in Chromium at 360, 768 and 1280 pixels with both browser color preferences. It compares each visible field-to-field gap and the final field-to-submit gap with the role's computed length. In particular, it catches inputs that carry `dk-input` styling but sit in a form with no vertical stack.
+
+```sh
+uv run --with playwright playwright install chromium
+uv run --with playwright python scripts/check-form-spacing.py \
+  http://127.0.0.1:8000/settings 'main form'
+uv run --with playwright python test/check-form-spacing.py
+```
+
+By default, the checker uses direct `.dk-field` children, the form's visible submit button and `--dk-gap-block`. To check a different vertical group, pass selectors with `--fields` and `--actions`, and set the intended role with `--token`. For an authenticated page, pass a local Playwright state file with `--storage-state`. Keep that file out of Git. The checker reads layout and does not submit the form.

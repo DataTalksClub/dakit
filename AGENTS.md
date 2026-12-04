@@ -36,6 +36,13 @@ Use the scales: `--dk-text-*`, `--dk-leading-*`, `--dk-space-*` (4px grid),
 grid. Mono (`--dk-font-mono`) for quantities, timings, IDs, and code — data
 should read as data, not prose.
 
+## Rendered form spacing
+
+When editing a stacked form, use the [browser spacing check](docs/guidelines.md#check-spacing-on-a-rendered-form)
+on the app route. Inspect field-to-field and field-to-action gaps in both
+themes and at phone widths. A component class on each input does not establish
+spacing between field groups. Use the existing stack primitive for that job.
+
 ## Components
 
 `css/components.css` stays small: only vocabulary that at least two projects
