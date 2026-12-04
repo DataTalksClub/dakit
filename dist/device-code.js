@@ -1,4 +1,4 @@
-/* dakit 0.2.0 7712cb3 */
+/* dakit 0.2.0 cad1410 */
 // Dakit device-login code helpers — the contract is docs/device-login.md.
 //
 // ES module; pure functions plus one optional input binder. Usable in the
