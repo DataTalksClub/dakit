@@ -102,9 +102,10 @@ enforces seven restraint rules across the kit and every consuming app:
    `--dk-text-lg` (16px), and `--dk-text-xl` (22px). Intermediate 1px steps
    (`11px`, `13px`) and oversized `32px` page headers add churn without
    hierarchy.
-3. **2 font weights.** `--dk-weight-regular` (400) and `--dk-weight-bold`
-   (700). Medium (500) and semibold (600) blur the contrast between body and
-   emphasis.
+3. **Regular weight by default.** Use the regular token (400) across
+   component typography. Give headings and metrics hierarchy with size,
+   spacing, and ink. Keep the bold token (700) for deliberate emphasis in
+   authored content or a specific semantic highlight.
 4. **No default micro text under fields.** A clear label carries the field on
    its own. Add `.dk-hint` only when the user genuinely needs format, syntax,
    or side-effect information that the label cannot hold.

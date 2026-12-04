@@ -83,7 +83,7 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
   min-width: 0;
   overflow: hidden;
   font-size: var(--dk-text-body);
-  font-weight: var(--dk-weight-bold);
+  font-weight: var(--dk-weight-regular);
   letter-spacing: -0.01em;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -108,7 +108,7 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
   color: var(--dk-text-heading);
   font-family: var(--dk-font-mono);
   font-size: var(--dk-text-body);
-  font-weight: var(--dk-weight-bold);
+  font-weight: var(--dk-weight-regular);
 }
 
 .dk-sidebar__search { flex: none; padding: 0 var(--dk-space-2) var(--dk-space-2); }
@@ -168,7 +168,7 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
   padding: 0 var(--dk-space-2) var(--dk-space-1);
   color: var(--dk-text-muted);
   font-size: var(--dk-text-sm);
-  font-weight: var(--dk-weight-bold);
+  font-weight: var(--dk-weight-regular);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   user-select: none;
@@ -197,9 +197,9 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
 .dk-nav-item__icon { width: 20px; height: 20px; flex: none; color: var(--dk-text-muted); }
 .dk-nav-item:hover .dk-nav-item__icon { color: var(--dk-text-primary); }
 .dk-nav-item__label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.dk-nav-item[aria-current="page"] { background: var(--dk-accent-soft); color: var(--dk-accent-default); font-weight: var(--dk-weight-bold); }
+.dk-nav-item[aria-current="page"] { background: var(--dk-accent-soft); color: var(--dk-accent-default); font-weight: var(--dk-weight-regular); }
 .dk-nav-item[aria-current="page"] .dk-nav-item__icon { color: var(--dk-accent-default); }
-.dk-nav-item[aria-current="page"] .dk-count { color: var(--dk-accent-default); font-weight: var(--dk-weight-bold); }
+.dk-nav-item[aria-current="page"] .dk-count { color: var(--dk-accent-default); font-weight: var(--dk-weight-regular); }
 
 .dk-sidebar__foot {
   flex: none;
@@ -336,7 +336,7 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
   padding: var(--dk-space-1) var(--dk-space-2) var(--dk-space-1) var(--dk-space-4);
   border-bottom: 1px solid var(--dk-border-default);
 }
-.dk-notif-panel__title { color: var(--dk-text-heading); font-size: var(--dk-text-body); font-weight: var(--dk-weight-bold); }
+.dk-notif-panel__title { color: var(--dk-text-heading); font-size: var(--dk-text-body); font-weight: var(--dk-weight-regular); }
 /* Focus lands on the title when the panel opens; it is not a control, so no ring. */
 .dk-notif-panel__title:focus { outline: none; }
 .dk-notif-panel__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
@@ -351,7 +351,7 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
   background: var(--dk-bg-surface);
   color: var(--dk-text-faint);
   font-size: var(--dk-text-sm);
-  font-weight: var(--dk-weight-bold);
+  font-weight: var(--dk-weight-regular);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -400,7 +400,7 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
 .dk-notif-item__link:hover { color: inherit; }
 .dk-notif-item__link:focus-visible { outline: none; }
 .dk-notif-item__link::after { content: ""; position: absolute; inset: 0; z-index: 0; }
-.dk-notif-item[data-unread="true"] .dk-notif-item__link { color: var(--dk-text-heading); font-weight: var(--dk-weight-bold); }
+.dk-notif-item[data-unread="true"] .dk-notif-item__link { color: var(--dk-text-heading); font-weight: var(--dk-weight-regular); }
 .dk-notif-item__desc { overflow: hidden; color: var(--dk-text-muted); font-size: var(--dk-text-sm); text-overflow: ellipsis; white-space: nowrap; }
 /* Time and the mark-read button share one cell: hover/focus swaps them, so
    unread and read rows keep the same height. Touch shows both, stacked. */
@@ -482,7 +482,7 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
     text-decoration: none;
     color: var(--dk-text-heading);
     font-size: var(--dk-text-body);
-    font-weight: var(--dk-weight-bold);
+    font-weight: var(--dk-weight-regular);
     text-overflow: ellipsis;
     white-space: nowrap;
   }

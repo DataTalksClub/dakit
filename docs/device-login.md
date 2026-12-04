@@ -79,7 +79,7 @@ consent decision is noise, and the dataops embedding is retired.
   container, not an overlay.
 - Slots, top to bottom, all `display: grid; gap: var(--dk-space-4)`:
   - `.dk-auth-card__head`: `h1.dk-auth-card__title` (`--dk-text-xl`,
-    semibold, `tabindex="-1"` so it can receive focus) and
+    regular, `tabindex="-1"` so it can receive focus) and
     `p.dk-auth-card__lede` (`--dk-text-body`, muted).
   - `.dk-auth-card__body`: the step content.
   - `.dk-auth-card__actions`: `display: grid; grid-template-columns: 1fr 1fr; gap: var(--dk-space-3);`.
@@ -230,7 +230,7 @@ outlined.
 
 - It extends `.dk-input` with `height: var(--dk-size-control-lg)` (40px).
   At ≤820px or `(pointer: coarse)` it gets `min-height: var(--dk-size-touch)`.
-  Styling: `font-family: var(--dk-font-mono); font-size: var(--dk-text-xl); font-weight: var(--dk-weight-bold); letter-spacing: 0.12em; text-align: center; text-transform: uppercase; font-variant-numeric: tabular-nums;`.
+  Styling: `font-family: var(--dk-font-mono); font-size: var(--dk-text-xl); font-weight: var(--dk-weight-regular); letter-spacing: 0.12em; text-align: center; text-transform: uppercase; font-variant-numeric: tabular-nums;`.
 - The placeholder is `XXXX-XXXX` in `--dk-text-faint`, with
   `text-transform: none` so it looks like a mask, not a value.
 - It's one field, not eight boxes. Paste, autofill and screen readers all

@@ -258,13 +258,14 @@ Dakit uses **at most 4 type sizes** and **2 font weights** (`--dk-weight-regular
 |---|---|---|
 | `text-xl` | 22px | page titles (`h1`, `.dk-page-header__title`), hero stat values, device code input |
 | `text-lg` | 16px | section, card, collection, and dialog headings (`h2`), mobile inputs |
-| `text-body` | 14px | body copy, inputs, buttons, tables, nav, menus (`h3`/`h4` in bold) |
+| `text-body` | 14px | body copy, inputs, buttons, tables, nav, menus, small headings |
 | `text-sm` | 12px | labels, table headers, badges, chips, counts, metadata, captions |
 
-- Headings (`h1`–`h4`), `strong`, `.dk-label`, table column headers and totals, and active
-  nav/tab states use `weight-bold` (700) with `--dk-text-heading` (or
-  `--dk-accent-default` for active selection). Body copy, idle controls, and
-  table cells and body row labels use `weight-regular` (400) with `--dk-text-primary`.
+- Use regular weight (400) as the default for headings, labels, tables,
+  navigation, summaries, and metrics. Let size, spacing, and text color
+  establish hierarchy. Identify current controls with the selection fill
+  and accent text. Use bold for deliberate emphasis in the content, such
+  as a short phrase that needs to stand out within a paragraph.
 - Never resize below `text-sm` (12px); if it doesn't fit, the layout is doing
   too much. Never style with color alone — pair muted/faint text with weight
   or size so it still reads in grayscale.

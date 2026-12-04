@@ -36,7 +36,7 @@ combobox element). `setValue` does not call `onChange`.
 
 - **Matching**: case-insensitive substring on the label and every alias.
   Label-prefix matches rank first; otherwise vocabulary order holds. The
-  matched part of the label is set in semibold.
+  matched part of the label is shown in bold.
 - **Icons**: `icon` is a function returning a Node (called per render), a Node
   (cloned), or a short string. It shows on the option and on the chip, at
   16px in `--dk-text-muted`.

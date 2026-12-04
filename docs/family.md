@@ -34,7 +34,7 @@ account-chrome rules that used to live here. In short:
 
 ## Page anatomy (hierarchy)
 
-1. Page header (`.dk-page-header`): one `h1` at 22px semibold in operator
+1. Page header (`.dk-page-header`): one `h1` at 22px regular in operator
    apps (32px only in single-purpose views) + an optional one-line muted
    description. No create, refresh or export in its corner: those sit on the
    collection they act on (guidelines "Action placement").
@@ -53,7 +53,7 @@ Container + row recipe:
   border-radius: 6px; }           /* no shadow — shadows are overlays/modals only */
 .panel-header { padding: var(--dk-space-3) var(--dk-space-4);
   background: var(--dk-bg-muted); border-bottom: 1px solid var(--dk-border-default);
-  font-size: var(--dk-text-lg); font-weight: 600; }
+  font-size: var(--dk-text-lg); font-weight: var(--dk-weight-regular); }
 .row { display: flex; align-items: center; gap: var(--dk-space-3);
   padding: var(--dk-space-2) var(--dk-space-4); min-height: 40px;
   border-bottom: 1px solid var(--dk-border-default); }

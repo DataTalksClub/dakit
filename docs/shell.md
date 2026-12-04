@@ -64,7 +64,7 @@ Grounded in `~/tmp/agent-reports/dakit-audit.md` §5 and `docs/family-reference/
 - **Collapse goes to a working icon rail** (56px) that keeps every
   destination, the bell and the avatar. A collapsed sidebar is never a blank
   strip.
-- **Wordmark, no logo block.** The brand is the app name set in semibold
+- **Wordmark, no logo block.** The brand is the app name set in regular
   text. A one-letter mark only appears in the rail, as a neutral tile, never
   an accent fill.
 - **Data reads as data.** Counts, times, versions and regions are set in
@@ -188,7 +188,7 @@ column: `background: var(--dk-bg-muted); border-right: 1px solid var(--dk-border
 It has no bottom border. The search field or the nav carries on beneath it.
 
 - `.dk-brand`: an `<a href="/">` with `flex: 1; min-width: 0;` holding
-  `.dk-brand__name` (`--dk-text-body`, semibold, `--dk-text-heading`,
+  `.dk-brand__name` (`--dk-text-body`, regular, `--dk-text-heading`,
   ellipsis). For a short scope you can add `.dk-brand__scope` (`--dk-text-sm`,
   muted), such as relay's active client.
 - **Switcher form** (relay clients, a future workspace switch): `.dk-brand`
@@ -214,7 +214,7 @@ text field.
 
 - `.dk-nav-group` is a `display: grid; gap: var(--dk-space-1)` container
   labelled by its `.dk-nav-group__label` (via `aria-labelledby`). The label
-  is `--dk-text-xs`, semibold, uppercase, `letter-spacing: 0.06em`,
+  is `--dk-text-xs`, regular, uppercase, `letter-spacing: 0.06em`,
   `--dk-text-muted` (faint text fails AA on the sidebar's `--dk-bg-muted`, so
   faint is for surfaces only), with `padding: 0 var(--dk-space-2); height: 24px;`
   aligned to the end. Use groups only with 6 or more items. Below that,
@@ -253,7 +253,7 @@ The rail is the same DOM; only CSS changes. Every control is a centred
 ```
 ┌──────┐
 │ [D]  │ brand tile: 28px, --dk-bg-surface, 1px --dk-border-default,
-│ [🔔]•│   --dk-text-heading, mono semibold initial; links home
+│ [🔔]•│   --dk-text-heading, mono regular initial; links home
 │ [⌕]  │ search becomes an icon button that opens/focuses search
 │ ──── │ groups separated by a 1px --dk-border-default divider
 │ [▣]  │ nav icons; the current item keeps the accent-soft fill
@@ -304,7 +304,7 @@ switch and links, which `role="menu"` can't express. It's a
   into the canvas.
 - Contents, in order. Leave out any section the app doesn't have:
   1. **Identity** (`.dk-menu__identity`, not focusable): name
-     (`--dk-text-md` semibold) and email (`--dk-text-sm` muted, ellipsis).
+     (`--dk-text-md` regular) and email (`--dk-text-sm` muted, ellipsis).
      There's no "Signed in as" eyebrow.
   2. **Scope** (dataops "Viewing work for"): a `.dk-menu__label` followed by
      `role="radiogroup"` with `.dk-menu__item[role="radio"][aria-checked]`
@@ -342,8 +342,8 @@ correct, not a gap.
 - `.dk-icon-button` (32×32, 20px bell) in the brand row (§5.1), in the
   topbar (§4.2), or in the mobile bar (§10).
 - `.dk-count` is plain tabular mono by default (`font-family: var(--dk-font-mono); font-size: var(--dk-text-sm); font-variant-numeric: tabular-nums; color: var(--dk-text-muted);`, no pill).
-  - On the bell (`.dk-icon-button > .dk-count`) it sits at `position: absolute; top: 0; right: 0;` with a solid pill backing (`height: 16px; min-width: 16px; padding: 0 var(--dk-space-1); border-radius: var(--dk-radius-full); font-weight: var(--dk-weight-bold);`) in `--dk-accent-default` / `--dk-text-on-accent` so it remains legible over the icon. It's **never** danger.
-  - On a nav item it sits inline at the end of the row in `--dk-text-muted`, stepping up to `--dk-accent-default` bold on the current item (no pill box).
+  - On the bell (`.dk-icon-button > .dk-count`) it sits at `position: absolute; top: 0; right: 0;` with a solid pill backing (`height: 16px; min-width: 16px; padding: 0 var(--dk-space-1); border-radius: var(--dk-radius-full); font-weight: var(--dk-weight-regular);`) in `--dk-accent-default` / `--dk-text-on-accent` so it remains legible over the icon. It's **never** danger.
+  - On a nav item it sits inline at the end of the row in `--dk-text-muted`, stepping up to `--dk-accent-default` on the current item (no pill box).
 - Rules, all enforced by `setCount()`:
   - `n ≤ 0` (or missing) sets `hidden`. **A `0` is never visible.**
   - 1–99 shows exactly. 100 and above shows `99+`.
@@ -363,7 +363,7 @@ using the `.dk-menu` surface with `padding: 0` and a flex column.
 │ [ Unread 3 ][ All ]                              │ .dk-tabs--sm (only if > 1 page)
 ├──────────────────────────────────────────────────┤
 │ TODAY                                            │ day label 28px, sticky
-│ •  Guest reply waiting                      14m  │ unread: dot + semibold
+│ •  Guest reply waiting                      14m  │ unread: dot + regular
 │    Episode 42 · waiting since Tue              ✓ │ mark-read button on hover/focus
 │    Sponsor invoice countersigned             3h  │ read: no dot, medium weight
 │ EARLIER                                          │
@@ -374,7 +374,7 @@ using the `.dk-menu` surface with `padding: 0` and a flex column.
 ```
 
 - **Head** (`__head`) uses `height: 44px; padding: 0 var(--dk-space-2) 0 var(--dk-space-4); border-bottom: 1px solid var(--dk-border-default)`,
-  with no grey band. The title is `h2`, `--dk-text-md`, semibold.
+  with no grey band. The title is `h2`, `--dk-text-md`, regular.
   "Mark all read" is a `.dk-button--secondary.dk-button--sm` that is
   `hidden` when nothing is unread. On touch the head grows to 52px so the 44px
   button keeps a 4px margin.
@@ -389,7 +389,7 @@ using the `.dk-menu` surface with `padding: 0` and a flex column.
     dot plus `<span class="dk-visually-hidden">Unread:</span>`. On read rows
     it's empty.
   - Column 2 (`__main`) holds the title link (`.dk-notif-item__link`,
-    `--dk-text-md`: semibold `--dk-text-heading` when unread, medium
+    `--dk-text-md`: regular `--dk-text-heading` when unread, regular
     `--dk-text-primary` when read) and one line of context (`__desc`,
     `--dk-text-sm` muted, ellipsis; two lines on coarse pointers so a trailing date isn't cut). The link's `::after` covers the whole
     row, so the row is one click target without nesting a button inside an
@@ -425,7 +425,7 @@ using the `.dk-menu` surface with `padding: 0` and a flex column.
   `flex: 0 0 auto; max-width: 100%`. They share a row whenever their content
   fits, and wrap only when it does not. Apps do not override this layout. Space and the next block separate it from the
   content.
-  - `__title` is `h1`: `--dk-text-xl` (22px), semibold, `--dk-leading-tight`,
+  - `__title` is `h1`: `--dk-text-xl` (22px), regular, `--dk-leading-tight`,
     `letter-spacing: -0.01em`. `--dk-text-page` (32px) is only for
     single-purpose views. This replaces `family.md`'s 32px default for
     operator apps.
@@ -455,13 +455,13 @@ borders or fill only.
 | Class | Spec |
 |---|---|
 | `.dk-icon-button` | 32×32 (`--sm` 24×24), `--dk-radius-md`, transparent, icon `--dk-text-muted`. Hover and `[aria-expanded="true"]`: `--dk-bg-hover` + `--dk-text-primary`. It always has an `aria-label`. |
-| `.dk-callout` (+ `--info/--success/--warning/--danger`) | Neutral: `--dk-bg-muted` + 1px `--dk-border-default`. Status: tinted `--dk-*-bg` fill, `--dk-*-text`, and `border-color: transparent`. `display: flex; gap: var(--dk-space-3); padding: var(--dk-space-3) var(--dk-space-4); border-radius: var(--dk-radius-md); font-size: var(--dk-text-body)`. Slots: optional 16px `__icon`, `__body` (`__title` bold + text), `__actions` (end). `role="status"` or `role="alert"` is set by the app. |
-| `.dk-stat-strip` / `.dk-stat` | **Performance and analytics views only** (principle 4: no vanity metrics on working screens); every `__meta` carries a comparison or trend. One container: 1px `--dk-border-default`, `--dk-radius-md`, `--dk-bg-surface`, `overflow: hidden`, `display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr))`. Each `.dk-stat` (`padding: var(--dk-space-3) var(--dk-space-4)`, transparent) draws neutral 1px hairlines on its right and bottom edges (`box-shadow: 1px 0 0 …, 0 1px 0 …` in `--dk-border-default`). The strip clips the outer ones, so a short last row leaves plain surface. There are no negative margins and no filled gaps. `__label` is `--dk-text-sm` muted. `__value` is mono `--dk-text-xl` bold, tabular, heading colour. `__meta` is `--dk-text-sm` faint. Status is shown with a `.dk-badge` in `__meta`, never a coloured value. |
+| `.dk-callout` (+ `--info/--success/--warning/--danger`) | Neutral: `--dk-bg-muted` + 1px `--dk-border-default`. Status: tinted `--dk-*-bg` fill, `--dk-*-text`, and `border-color: transparent`. `display: flex; gap: var(--dk-space-3); padding: var(--dk-space-3) var(--dk-space-4); border-radius: var(--dk-radius-md); font-size: var(--dk-text-body)`. Slots: optional 16px `__icon`, `__body` (`__title` + text), `__actions` (end). `role="status"` or `role="alert"` is set by the app. |
+| `.dk-stat-strip` / `.dk-stat` | **Performance and analytics views only** (principle 4: no vanity metrics on working screens); every `__meta` carries a comparison or trend. One container: 1px `--dk-border-default`, `--dk-radius-md`, `--dk-bg-surface`, `overflow: hidden`, `display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr))`. Each `.dk-stat` (`padding: var(--dk-space-3) var(--dk-space-4)`, transparent) draws neutral 1px hairlines on its right and bottom edges (`box-shadow: 1px 0 0 …, 0 1px 0 …` in `--dk-border-default`). The strip clips the outer ones, so a short last row leaves plain surface. There are no negative margins and no filled gaps. `__label` is `--dk-text-sm` muted. `__value` is mono `--dk-text-xl` regular, tabular, heading colour. `__meta` is `--dk-text-sm` faint. Status is shown with a `.dk-badge` in `__meta`, never a coloured value. |
 | `.dk-dl` | `display: grid; grid-template-columns: minmax(112px, max-content) minmax(0, 1fr); gap: var(--dk-space-2) var(--dk-space-4); margin: 0`. `dt` is `--dk-text-sm` muted. `dd` is `--dk-text-body`, `overflow-wrap: anywhere`, and gets `.dk-mono` for IDs, IPs and times. `--stacked` uses one column, with `dt` above `dd`. Spacing separates pairs (no row dividers). |
-| `.dk-empty` | Centred grid, `gap: var(--dk-space-2); padding: var(--dk-space-8) var(--dk-space-6)`. `__title` is `--dk-text-body` bold heading. `__desc` is `--dk-text-body` muted, `max-width: 44ch`, and says why it's empty and what to do. `__actions`: one safe next action. No illustration. `--compact` uses `padding: var(--dk-space-6) var(--dk-space-4)`. |
+| `.dk-empty` | Centred grid, `gap: var(--dk-space-2); padding: var(--dk-space-8) var(--dk-space-6)`. `__title` is `--dk-text-body` regular heading. `__desc` is `--dk-text-body` muted, `max-width: 44ch`, and says why it's empty and what to do. `__actions`: one safe next action. No illustration. `--compact` uses `padding: var(--dk-space-6) var(--dk-space-4)`. |
 | `.dk-switch` | A `button[role="switch"][aria-checked]` (or a span inside such a row). Track 32×20, `--dk-radius-full`, 1px `--dk-border-strong`, `--dk-bg-inset`. Thumb 12px `--dk-text-muted`, `margin: var(--dk-space-1)`. Checked: the track is `--dk-accent-default` with `border-color: transparent`, and the thumb is `--dk-text-on-accent` at `translateX(12px)`. `transition: 120ms` under `prefers-reduced-motion: no-preference` only. |
 | `.dk-menu` | The popover surface in §6: `__item` (32px), `__item--danger`, `__label` (sm faint uppercase 24px), `__sep` (1px hairline, `margin: var(--dk-space-1) 0`), `__identity`, `__meta`. |
-| `.dk-avatar` | 28px (`--xs` 20, `--sm` 24, `--lg` 36), `--dk-radius-full`, `--dk-accent-soft` fill, `--dk-accent-default` text, `--dk-text-sm` bold sans initials (one or two), no border. A photo is an `<img>` laid over the initials (`js/avatar.js`: `createAvatar` / `updateAvatar`), fetched with no referrer and removed if it fails, so the initials show while it loads and whenever there is none. It's decorative (`aria-hidden`) when a name sits next to it. |
+| `.dk-avatar` | 28px (`--xs` 20, `--sm` 24, `--lg` 36), `--dk-radius-full`, `--dk-accent-soft` fill, `--dk-accent-default` text, `--dk-text-sm` regular sans initials (one or two), no border. A photo is an `<img>` laid over the initials (`js/avatar.js`: `createAvatar` / `updateAvatar`), fetched with no referrer and removed if it fails, so the initials show while it loads and whenever there is none. It's decorative (`aria-hidden`) when a name sits next to it. |
 | `.dk-count` | §7.2. |
 | `.dk-kbd` | Mono `--dk-text-sm`, `min-width: 20px; height: 20px; padding: 0 var(--dk-space-1)`, `--dk-bg-surface`, 1px `--dk-border-default`, `--dk-radius-sm`, `--dk-text-muted`. Hidden under `(pointer: coarse)`: a shortcut hint means nothing without a keyboard. |
 | inline `code` | Mono chip (`--dk-bg-inset`). `:not(pre) > code` is `white-space: nowrap`, so an inline command such as `dataops login` never splits across lines. Long-form prose readers that may hold long code spans opt back into wrapping in their own reader styles. |
@@ -485,7 +485,7 @@ navigation.**
   `.dk-topbar` is shown only here, with `background: var(--dk-bg-muted); border-bottom: 1px solid var(--dk-border-default); padding: 0 var(--dk-space-1);`.
   - It contains a 44×44 menu button (`aria-controls="dk-sidebar"`,
     `aria-expanded`), the app wordmark (`.dk-topbar__title`,
-    `--dk-text-body` semibold, ellipsis, linking home), the 44×44 bell, and
+    `--dk-text-body` regular, ellipsis, linking home), the 44×44 bell, and
     a 44×44 avatar-only account trigger.
   - The page title appears **once**, as the `h1` in content. The bar
     doesn't repeat it: the wordmark says which tool of the family you're

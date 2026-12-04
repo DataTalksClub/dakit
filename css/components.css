@@ -50,7 +50,7 @@
 
 /* Optional field hint: only when the label cannot carry the explanation;
    never add micro text under every field by default. */
-.dk-label { display: block; margin-bottom: var(--dk-space-1); color: var(--dk-text-heading); font-size: var(--dk-text-sm); font-weight: var(--dk-weight-bold); }
+.dk-label { display: block; margin-bottom: var(--dk-space-1); color: var(--dk-text-heading); font-size: var(--dk-text-sm); font-weight: var(--dk-weight-regular); }
 .dk-hint { margin-top: var(--dk-space-1); color: var(--dk-text-muted); font-size: var(--dk-text-sm); }
 
 .dk-input, .dk-select, .dk-textarea {
@@ -130,7 +130,7 @@
   text-align: left;
   color: var(--dk-text-muted);
   font-size: var(--dk-text-sm);
-  font-weight: var(--dk-weight-bold);
+  font-weight: var(--dk-weight-regular);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   padding: var(--dk-pad-cell);
@@ -202,7 +202,7 @@
 .dk-collection-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--dk-space-2) var(--dk-gap-control); min-width: 0; }
 .dk-collection-header__lead { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dk-space-3); min-width: 0; }
 .dk-collection-header__lead > :is(h1, h2, h3, h4) { margin: 0; }
-.dk-collection-header__title { color: var(--dk-text-heading); font-size: var(--dk-text-lg); font-weight: var(--dk-weight-bold); overflow-wrap: anywhere; }
+.dk-collection-header__title { color: var(--dk-text-heading); font-size: var(--dk-text-lg); font-weight: var(--dk-weight-regular); overflow-wrap: anywhere; }
 .dk-collection-header__trail { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dk-space-2); margin-left: auto; }
 .dk-collection-header__meta { color: var(--dk-text-muted); font-size: var(--dk-text-sm); }
 /* "+ New schedule": a small button with a leading plus; 44px on touch like every .dk-button. */
@@ -241,7 +241,7 @@
   padding: var(--dk-space-4) var(--dk-space-5);
   border-bottom: 1px solid var(--dk-border-default);
 }
-.dk-dialog__head h2 { min-width: 0; font-size: var(--dk-text-lg); font-weight: var(--dk-weight-bold); overflow-wrap: anywhere; }
+.dk-dialog__head h2 { min-width: 0; font-size: var(--dk-text-lg); font-weight: var(--dk-weight-regular); overflow-wrap: anywhere; }
 .dk-dialog__head > div:not(.dk-tabs) { min-width: 0; display: grid; gap: var(--dk-space-1); }
 .dk-dialog__head p { margin: 0; color: var(--dk-text-muted); font-size: var(--dk-text-sm); }
 .dk-dialog__body {
@@ -490,7 +490,7 @@
   border-radius: var(--dk-radius-full);
   background: var(--dk-accent-default);
   color: var(--dk-text-on-accent);
-  font-weight: var(--dk-weight-bold);
+  font-weight: var(--dk-weight-regular);
   line-height: 16px;
 }
 
@@ -521,7 +521,7 @@
   background: var(--dk-accent-soft);
   color: var(--dk-accent-default);
   font-size: var(--dk-text-sm);
-  font-weight: var(--dk-weight-bold);
+  font-weight: var(--dk-weight-regular);
   line-height: 1;
   text-transform: uppercase;
   user-select: none;
@@ -551,12 +551,12 @@
 .dk-callout--danger { background: var(--dk-danger-bg); color: var(--dk-danger-text); border-color: transparent; }
 .dk-callout__icon { width: 16px; height: 1lh; flex: none; } /* one line tall, so the glyph centres on the first line */
 .dk-callout__body { flex: 1 1 auto; min-width: 0; display: grid; gap: var(--dk-space-1); }
-.dk-callout__title { font-weight: var(--dk-weight-bold); }
+.dk-callout__title { font-weight: var(--dk-weight-regular); }
 .dk-callout__actions { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--dk-space-2); }
 
 /* Details for methodology and diagnostics: collapsed by default, so visible copy stays concise. */
 .dk-details { border: 1px solid var(--dk-border-default); border-radius: var(--dk-radius-md); background: var(--dk-bg-surface); padding: var(--dk-space-2) var(--dk-space-4); }
-.dk-details > summary { cursor: pointer; color: var(--dk-text-heading); font-size: var(--dk-text-sm); font-weight: var(--dk-weight-bold); }
+.dk-details > summary { cursor: pointer; color: var(--dk-text-heading); font-size: var(--dk-text-sm); font-weight: var(--dk-weight-regular); }
 .dk-details[open] > summary { margin-bottom: var(--dk-space-2); }
 .dk-details__body { display: grid; gap: var(--dk-space-2); color: var(--dk-text-muted); font-size: var(--dk-text-sm); }
 .dk-details__body p { margin: 0; }
@@ -568,13 +568,13 @@
 .dk-page-header__crumb { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dk-space-1); color: var(--dk-text-muted); font-size: var(--dk-text-sm); }
 .dk-page-header__crumb a { color: inherit; text-decoration: none; }
 .dk-page-header__crumb a:hover { color: var(--dk-text-link-hover); text-decoration: underline; }
-.dk-page-header__title { font-size: var(--dk-text-xl); font-weight: var(--dk-weight-bold); line-height: var(--dk-leading-tight); letter-spacing: -0.01em; color: var(--dk-text-heading); overflow-wrap: anywhere; }
+.dk-page-header__title { font-size: var(--dk-text-xl); font-weight: var(--dk-weight-regular); line-height: var(--dk-leading-tight); letter-spacing: -0.01em; color: var(--dk-text-heading); overflow-wrap: anywhere; }
 .dk-page-header__title--page { font-size: var(--dk-text-xl); }
 .dk-page-header__subtitle { color: var(--dk-text-muted); font-size: var(--dk-text-body); }
 .dk-page-header__actions { flex: 0 0 auto; max-width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: var(--dk-space-2); margin-left: auto; }
 .dk-page-header__meta { color: var(--dk-text-faint); font-family: var(--dk-font-mono); font-size: var(--dk-text-sm); }
 .dk-section-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--dk-gap-control); }
-.dk-section-header__title { font-size: var(--dk-text-lg); font-weight: var(--dk-weight-bold); color: var(--dk-text-heading); }
+.dk-section-header__title { font-size: var(--dk-text-lg); font-weight: var(--dk-weight-regular); color: var(--dk-text-heading); }
 
 /* --- segmented control (docs/segmented.md) -----------------------------------
    The one look for view switchers and single-choice list filters: a rounded
@@ -636,11 +636,11 @@
   border-color: var(--dk-border-default);
   background: var(--dk-tabs-selected);
   color: var(--dk-tabs-selected-text);
-  font-weight: var(--dk-weight-bold);
+  font-weight: var(--dk-weight-regular);
 }
 .dk-tab:is(:disabled, [aria-disabled="true"]) { background: transparent; color: var(--dk-tabs-disabled-text); cursor: not-allowed; }
 /* The count rides inside the segment: mono, no pill. */
-.dk-tab .dk-count { color: var(--dk-tabs-count); font-weight: var(--dk-weight-bold); }
+.dk-tab .dk-count { color: var(--dk-tabs-count); font-weight: var(--dk-weight-regular); }
 .dk-tab:is([aria-current="page"], [aria-selected="true"], [aria-checked="true"], [aria-pressed="true"]) .dk-count { color: inherit; }
 .dk-tab:is(:disabled, [aria-disabled="true"]) .dk-count { color: inherit; }
 .dk-tabs--sm .dk-tab { height: var(--dk-tabs-height-sm); padding: 0 var(--dk-tabs-pad-x-sm); font-size: var(--dk-text-sm); }
@@ -664,7 +664,7 @@
 }
 .dk-stat { display: grid; align-content: start; gap: var(--dk-space-1); padding: var(--dk-space-3) var(--dk-space-4); min-width: 0; box-shadow: 1px 0 0 var(--dk-border-default), 0 1px 0 var(--dk-border-default); }
 .dk-stat__label { color: var(--dk-text-muted); font-size: var(--dk-text-sm); font-weight: var(--dk-weight-regular); }
-.dk-stat__value { color: var(--dk-text-heading); font-family: var(--dk-font-mono); font-size: var(--dk-text-xl); font-weight: var(--dk-weight-bold); font-variant-numeric: tabular-nums; line-height: var(--dk-leading-tight); }
+.dk-stat__value { color: var(--dk-text-heading); font-family: var(--dk-font-mono); font-size: var(--dk-text-xl); font-weight: var(--dk-weight-regular); font-variant-numeric: tabular-nums; line-height: var(--dk-leading-tight); }
 .dk-stat__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dk-space-2); color: var(--dk-text-faint); font-size: var(--dk-text-sm); }
 
 /* Facts list (separated by spacing, no row dividers). */
@@ -678,7 +678,7 @@
 /* Empty state: why it is empty + one safe next action. No illustration. */
 .dk-empty { display: grid; justify-items: center; gap: var(--dk-space-2); padding: var(--dk-space-8) var(--dk-space-6); text-align: center; }
 .dk-empty--compact { padding: var(--dk-space-6) var(--dk-space-4); }
-.dk-empty__title { color: var(--dk-text-heading); font-size: var(--dk-text-body); font-weight: var(--dk-weight-bold); }
+.dk-empty__title { color: var(--dk-text-heading); font-size: var(--dk-text-body); font-weight: var(--dk-weight-regular); }
 .dk-empty__desc { max-width: 44ch; color: var(--dk-text-muted); font-size: var(--dk-text-body); }
 .dk-empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--dk-space-2); margin-top: var(--dk-space-2); }
 
@@ -753,10 +753,10 @@
 .dk-menu__item--danger,
 .dk-menu__item--danger > svg { color: var(--dk-danger-text); }
 .dk-menu__item--danger:hover { background: var(--dk-danger-bg); color: var(--dk-danger-text); }
-.dk-menu__label { display: flex; align-items: flex-end; height: 24px; padding: 0 var(--dk-space-2) var(--dk-space-1); color: var(--dk-text-faint); font-size: var(--dk-text-sm); font-weight: var(--dk-weight-bold); letter-spacing: 0.06em; text-transform: uppercase; }
+.dk-menu__label { display: flex; align-items: flex-end; height: 24px; padding: 0 var(--dk-space-2) var(--dk-space-1); color: var(--dk-text-faint); font-size: var(--dk-text-sm); font-weight: var(--dk-weight-regular); letter-spacing: 0.06em; text-transform: uppercase; }
 .dk-menu__sep { height: 0; margin: var(--dk-space-1) 0; border: 0; border-top: 1px solid var(--dk-border-default); }
 .dk-menu__identity { display: grid; gap: 0; padding: var(--dk-space-2); min-width: 0; }
-.dk-menu__name { color: var(--dk-text-heading); font-weight: var(--dk-weight-bold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dk-menu__name { color: var(--dk-text-heading); font-weight: var(--dk-weight-regular); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dk-menu__email { color: var(--dk-text-muted); font-size: var(--dk-text-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dk-menu__meta { display: flex; justify-content: space-between; gap: var(--dk-space-2); padding: var(--dk-space-1) var(--dk-space-2); color: var(--dk-text-faint); font-family: var(--dk-font-mono); font-size: var(--dk-text-sm); }
 .dk-menu form { display: contents; }
@@ -870,7 +870,7 @@
 }
 .dk-tag-input__popup[hidden], .dk-tag-input__listbox[hidden], .dk-tag-input__empty[hidden] { display: none; }
 .dk-tag-input__group + .dk-tag-input__group { margin-top: var(--dk-space-1); padding-top: var(--dk-space-1); border-top: 1px solid var(--dk-border-default); }
-.dk-tag-input__group-label { display: flex; align-items: flex-end; height: 24px; padding: 0 var(--dk-space-2) var(--dk-space-1); color: var(--dk-text-faint); font-size: var(--dk-text-sm); font-weight: var(--dk-weight-bold); letter-spacing: 0.06em; text-transform: uppercase; }
+.dk-tag-input__group-label { display: flex; align-items: flex-end; height: 24px; padding: 0 var(--dk-space-2) var(--dk-space-1); color: var(--dk-text-faint); font-size: var(--dk-text-sm); font-weight: var(--dk-weight-regular); letter-spacing: 0.06em; text-transform: uppercase; }
 .dk-tag-input__option {
   display: flex;
   align-items: center;
@@ -917,7 +917,7 @@
 /* The bar is 48px for a normal identity. A long address wraps (never clips),
    the bar grows, and Switch account stays whole on the last line. */
 .dk-auth-page__bar { min-height: var(--dk-size-topbar); display: flex; align-items: center; justify-content: space-between; gap: var(--dk-space-4); padding: var(--dk-space-1) var(--dk-space-4); min-width: 0; }
-.dk-auth-page__brand { flex: none; display: inline-flex; align-items: center; color: var(--dk-text-heading); font-size: var(--dk-text-body); font-weight: var(--dk-weight-bold); text-decoration: none; }
+.dk-auth-page__brand { flex: none; display: inline-flex; align-items: center; color: var(--dk-text-heading); font-size: var(--dk-text-body); font-weight: var(--dk-weight-regular); text-decoration: none; }
 /* The wordmark (.dk-auth-page__brand or a .dk-brand) never yields width to the identity. */
 .dk-auth-page__bar .dk-brand { flex: none; }
 .dk-auth-page__identity { min-width: 0; color: var(--dk-text-muted); font-size: var(--dk-text-sm); text-align: right; overflow-wrap: anywhere; }
@@ -934,7 +934,7 @@
   background: var(--dk-bg-surface);
 }
 .dk-auth-card__head { display: grid; gap: var(--dk-space-2); }
-.dk-auth-card__title { display: flex; align-items: center; gap: var(--dk-space-2); font-size: var(--dk-text-xl); font-weight: var(--dk-weight-bold); line-height: var(--dk-leading-tight); color: var(--dk-text-heading); }
+.dk-auth-card__title { display: flex; align-items: center; gap: var(--dk-space-2); font-size: var(--dk-text-xl); font-weight: var(--dk-weight-regular); line-height: var(--dk-leading-tight); color: var(--dk-text-heading); }
 /* A focus target for screen readers, not a control: no ring. */
 .dk-auth-card__title:focus { outline: none; }
 .dk-auth-card__title > svg { width: 20px; height: 20px; flex: none; }
@@ -950,7 +950,7 @@
   height: var(--dk-size-control-lg);
   font-family: var(--dk-font-mono);
   font-size: var(--dk-text-xl);
-  font-weight: var(--dk-weight-bold);
+  font-weight: var(--dk-weight-regular);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.12em;
   text-align: center;
@@ -1010,7 +1010,7 @@
   background: var(--dk-bg-muted);
   min-width: 0;
 }
-.dk-split__title { flex: 1 1 auto; min-width: 0; margin: 0; color: var(--dk-text-heading); font-size: var(--dk-text-body); font-weight: var(--dk-weight-bold); overflow-wrap: anywhere; }
+.dk-split__title { flex: 1 1 auto; min-width: 0; margin: 0; color: var(--dk-text-heading); font-size: var(--dk-text-body); font-weight: var(--dk-weight-regular); overflow-wrap: anywhere; }
 .dk-split__title:focus { outline: none; }
 .dk-split__count { color: var(--dk-text-muted); font-family: var(--dk-font-mono); font-size: var(--dk-text-sm); font-variant-numeric: tabular-nums; }
 /* A toolbar row inside a pane (search, filter chips): no gap-block below, the band pads it. */
@@ -1062,7 +1062,7 @@
 .dk-split__name { display: flex; align-items: center; gap: var(--dk-space-2); min-width: 0; color: var(--dk-text-heading); font-weight: var(--dk-weight-regular); overflow-wrap: anywhere; }
 .dk-split__item[aria-current="true"] .dk-split__name,
 .dk-split__item[aria-current="page"] .dk-split__name,
-.dk-split__item[aria-selected="true"] .dk-split__name { color: var(--dk-accent-default); font-weight: var(--dk-weight-bold); }
+.dk-split__item[aria-selected="true"] .dk-split__name { color: var(--dk-accent-default); font-weight: var(--dk-weight-regular); }
 .dk-split__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dk-space-1) var(--dk-space-2); min-width: 0; color: var(--dk-text-muted); font-size: var(--dk-text-sm); }
 
 /* Nothing selected: the detail pane says what to do. Holds a .dk-empty. */

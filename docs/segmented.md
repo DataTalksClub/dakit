@@ -86,7 +86,7 @@ open".
 ### Counts
 
 A trailing `<span class="dk-count">` inside a segment is plain tabular mono
-`--dk-text-sm` bold in `--dk-tabs-count` on an idle
+`--dk-text-sm` regular in `--dk-tabs-count` on an idle
 segment and in the selected text colour on the selected one. Omit the count
 when it is zero, or show `0` everywhere; don't mix. Never colour a count by
 status.
@@ -167,7 +167,7 @@ click.
 | `--dk-tabs-pad-x` / `--dk-tabs-pad-x-sm` | 12px / 8px | segment side padding |
 | `--dk-tabs-text` | `text-muted` | idle label |
 | `--dk-tabs-hover` / `--dk-tabs-hover-text` | `bg-hover` / `text-primary` | hovered idle segment |
-| `--dk-tabs-selected` / `--dk-tabs-selected-text` | `accent-soft` / `accent-default` | selected segment (semibold) |
+| `--dk-tabs-selected` / `--dk-tabs-selected-text` | `accent-soft` / `accent-default` | selected segment |
 | `--dk-tabs-count` | `text-muted` | idle count |
 | `--dk-tabs-disabled-text` | `text-faint` | disabled label |
 | `--dk-tabs-focus` | `focus-ring` | 2px keyboard ring, drawn inside the segment so the track never clips it |
