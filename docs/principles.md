@@ -150,6 +150,18 @@ in a named disclosure or on the page where the reader can act on it. Put
 maintainer explanations in source comments or developer docs. Omit text that
 serves neither audience.
 
+- **Give the main figure a clear lead.** The rows that make it up can explain
+  it in place. Keep transaction history with the transactions.
+- **Label each fact once where it is used.** Give a balance its observation
+  date and a payment its booking date. Show uncertainty when it changes how
+  the reader should use the value. Derive a status from evidence.
+- **Let a compact register do the work.** Keep two-column labels and amounts
+  close enough to scan together, use regular weight for repeated labels and
+  links, and use row separators as the primary structure.
+- **Use a valid basis for totals.** Combine amounts in the same currency or
+  with a documented conversion. Keep original amounts accessible when they
+  help the reader verify the total.
+
 See [Concise copy and slop leaks](guidelines.md#concise-copy-and-slop-leaks) for
 placement examples and the rendered review check.
 

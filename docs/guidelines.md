@@ -188,6 +188,27 @@ supporting context collapses into `<details class="dk-details">`.
   warning: use muted text, a useful `dk-details` block, or a link to the
   coverage page.
 
+Review financial summaries and other fact-heavy pages in reading order:
+
+1. **Lead with one figure for the page's main question.** Let the records
+   below it explain the figure. Add calculation details only when they help
+   verify something the records cannot show.
+2. **Choose the date that describes the fact.** Use the observation date
+   for a balance, the booking date for a booked payment, and a labelled date
+   for any estimate that depends on one. Attach a meaningful uncertainty to
+   the value it qualifies. Use a timing or status label when the source
+   establishes it.
+3. **Keep the label and amount in the same visual range.** Constrain simple
+   two-column registers to a readable measure. Use neutral row separators,
+   a single outer boundary where a group needs it, and regular-weight
+   repeated labels and links.
+4. **Combine money only on a common basis.** Sum native amounts in the same
+   currency, or use recorded exchange rates. Show native amounts separately
+   when a conversion is unavailable. Link to original values when they
+   matter to verification.
+5. **Put the next link after the content.** Use one clearly labelled link to
+   the details or underlying records, in the left-aligned section footer.
+
 Do (PF Spending example):
 
 ```html
