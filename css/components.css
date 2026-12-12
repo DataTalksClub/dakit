@@ -147,6 +147,15 @@
   vertical-align: top;
 }
 .dk-table tbody tr:hover :is(th, td) { background: var(--dk-bg-hover); }
+/* Totals read like body cells: primary ink, inherited size, regular weight. */
+.dk-table tfoot :is(th, td) {
+  color: var(--dk-text-primary);
+  font-size: inherit;
+  font-weight: var(--dk-weight-regular);
+  text-transform: none;
+  letter-spacing: normal;
+  vertical-align: top;
+}
 
 /* Register footer band: count, "Load more" and pagination live inside the
    bordered container, never flush below it. Place it as the container's
