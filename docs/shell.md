@@ -67,7 +67,7 @@ Grounded in an audit of several real apps that each built their own shell.
   text. A one-letter mark only appears in the rail, as a neutral tile, never
   an accent fill.
 - **Data reads as data.** Counts, times, versions and regions are set in
-  `--dk-font-mono` with `tabular-nums`. Controls and nav use `--dk-text-md`
+  `--dk-font-mono` with `tabular-nums`. Controls and nav use `--dk-text-body`
   (13px).
 
 Banned (and kept out by review):
@@ -171,7 +171,7 @@ or a designer tool. A 240px column for two links is waste.
 - On the right (`margin-left: auto`) are the bell, then an avatar-only
   account trigger (`.dk-account-trigger--compact`, 32×32). Popovers drop
   below the trigger and align to the right edge: `top: calc(var(--dk-size-topbar) + var(--dk-space-1)); right: var(--dk-space-4)`.
-- At ≤820px it stays a bar. Two or three links fit at 390px; if they don't,
+- At ≤820px it stays a bar. Two or three links fit at 375px; if they don't,
   the link row scrolls horizontally (`.dk-shell__nav`). There's no drawer.
 
 ---
@@ -219,7 +219,7 @@ text field.
   aligned to the end. Use groups only with 6 or more items. Below that,
   one unlabelled group.
 - `.dk-nav-item` is an `<a>` (or a `<button>` for in-app surfaces):
-  `display: flex; align-items: center; gap: var(--dk-space-2); height: 32px; padding: 0 var(--dk-space-2); border: 1px solid transparent; border-radius: var(--dk-radius-md); color: var(--dk-text-primary); font-size: var(--dk-text-md); font-weight: var(--dk-weight-medium);`.
+  `display: flex; align-items: center; gap: var(--dk-space-2); height: 32px; padding: 0 var(--dk-space-2); border: 1px solid transparent; border-radius: var(--dk-radius-md); color: var(--dk-text-primary); font-size: var(--dk-text-body); font-weight: var(--dk-weight-regular);`.
   - `__icon` is 20px, `--dk-text-muted`. `__label` takes `flex: 1` and
     ellipsis. `.dk-count` is optional at the end of the row.
   - Hover: `--dk-bg-hover`; the icon turns `--dk-text-primary`.
@@ -235,7 +235,7 @@ text field.
 
 - `.dk-account-trigger` is a `<button aria-haspopup="true" aria-expanded aria-controls="dk-account-menu">`
   with `flex: 1; min-width: 0; height: 36px; padding: 0 var(--dk-space-2); gap: var(--dk-space-2); border-radius: var(--dk-radius-md);`.
-  It holds `.dk-avatar--sm` (24px), the name (`--dk-text-md`, medium,
+  It holds `.dk-avatar--sm` (24px), the name (`--dk-text-body`, regular,
   ellipsis) and a 16px chevron (muted). Its accessible name is
   "Account, Grace Hopper".
 - `.dk-sidebar__toggle` is a 32×32 `.dk-icon-button` with a panel-left
@@ -303,7 +303,7 @@ switch and links, which `role="menu"` can't express. It's a
   into the canvas.
 - Contents, in order. Leave out any section the app doesn't have:
   1. **Identity** (`.dk-menu__identity`, not focusable): name
-     (`--dk-text-md` regular) and email (`--dk-text-sm` muted, ellipsis).
+     (`--dk-text-body` regular) and email (`--dk-text-sm` muted, ellipsis).
      There's no "Signed in as" eyebrow.
   2. **Scope** ("Viewing work for"): a `.dk-menu__label` followed by
      `role="radiogroup"` with `.dk-menu__item[role="radio"][aria-checked]`
@@ -322,7 +322,7 @@ switch and links, which `role="menu"` can't express. It's a
      `--dk-danger-text`, hover `--dk-danger-bg`. It's a `<form method="post">`
      button where the app posts logout.
 - Menu rows (`.dk-menu__item`) are 32px tall, with
-  `padding: 0 var(--dk-space-2)`, `--dk-radius-md`, `--dk-text-md`, a
+  `padding: 0 var(--dk-space-2)`, `--dk-radius-md`, `--dk-text-body`, a
   16px leading icon only when it helps scanning (theme, shortcuts, sign
   out), and one line each, with no subtitles.
 
@@ -364,7 +364,7 @@ using the `.dk-menu` surface with `padding: 0` and a flex column.
 │ TODAY                                            │ day label 28px, sticky
 │ •  Guest reply waiting                      14m  │ unread: dot + regular
 │    Episode 42 · waiting since Tue              ✓ │ mark-read button on hover/focus
-│    Sponsor invoice countersigned             3h  │ read: no dot, medium weight
+│    Sponsor invoice countersigned             3h  │ read: no dot, regular weight
 │ EARLIER                                          │
 │    …                                             │
 ├──────────────────────────────────────────────────┤
@@ -373,7 +373,7 @@ using the `.dk-menu` surface with `padding: 0` and a flex column.
 ```
 
 - **Head** (`__head`) uses `height: 44px; padding: 0 var(--dk-space-2) 0 var(--dk-space-4); border-bottom: 1px solid var(--dk-border-default)`,
-  with no grey band. The title is `h2`, `--dk-text-md`, regular.
+  with no grey band. The title is `h2`, `--dk-text-body`, regular.
   "Mark all read" is a `.dk-button--secondary.dk-button--sm` that is
   `hidden` when nothing is unread. On touch the head grows to 52px so the 44px
   button keeps a 4px margin.
@@ -388,7 +388,7 @@ using the `.dk-menu` surface with `padding: 0` and a flex column.
     dot plus `<span class="dk-visually-hidden">Unread:</span>`. On read rows
     it's empty.
   - Column 2 (`__main`) holds the title link (`.dk-notif-item__link`,
-    `--dk-text-md`: regular `--dk-text-heading` when unread, regular
+    `--dk-text-body`: regular `--dk-text-heading` when unread, regular
     `--dk-text-primary` when read) and one line of context (`__desc`,
     `--dk-text-sm` muted, ellipsis; two lines on coarse pointers so a trailing date isn't cut). The link's `::after` covers the whole
     row, so the row is one click target without nesting a button inside an
@@ -430,7 +430,7 @@ using the `.dk-menu` surface with `padding: 0` and a flex column.
     operator apps.
   - `__crumb` (optional, above the title) is `--dk-text-sm` muted, made of
     links. It's for detail pages: "Tasks / T-1042".
-  - `__subtitle` is optional, one line, `--dk-text-md` muted. Use it only
+  - `__subtitle` is optional, one line, `--dk-text-body` muted. Use it only
     when the title doesn't say it already.
   - `__actions` has `margin-left: auto`. It holds page-scoped view
     switches, or a record's own actions on a detail page. **Create,
