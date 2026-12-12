@@ -1,10 +1,9 @@
 # List–detail split (`.dk-split`)
 
 Binding contract for the two-pane view: a list of items on one side and the
-selected item's content on the other. dapier (Agents, Emails › Received) and
-dataops (Sponsors, Review, Templates, Assistants) each built it themselves,
+selected item's content on the other. Projects tend to build it themselves,
 with different widths, scroll models, selection markers and phone behaviour.
-This file replaces those versions. Working demo: `showcase-split.html`
+This file replaces those ad-hoc versions. Working demo: `showcase-split.html`
 (`?run=<id>`, `?state=scrolled`, `?empty=1`, `?theme=dark`).
 
 ## 1. What it is, and what it isn't
@@ -12,7 +11,7 @@ This file replaces those versions. Working demo: `showcase-split.html`
 - **Is:** a list where choosing a row shows that row's content beside it,
   and the selection is a place you can link to (the URL holds the id).
 - **Isn't:** a list whose rows open dialogs, a filter column that only narrows
-  another list (dapier Hooks), or two stacked panels (dapier Addresses). Use a
+  another list (e.g. a hooks list), or two stacked panels (e.g. an addresses view). Use a
   `.dk-table` or plain panels for those.
 
 ## 2. Rules

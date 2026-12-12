@@ -8,9 +8,9 @@ contract (endpoints, error vocabulary, budgets, hashing) is owned by the
 auth repo. It's summarised here only where the UI depends on it. Source:
 `~/tmp/agent-reports/dakit-device-login-inventory.md` §8, research §9.
 
-Pocketshell's `/device` is the blueprint. dataops is the nearest
-dakit-native implementation. dapier's single-step, approve-only form is the
-anti-pattern this replaces.
+The two-step page (enter code, then approve) described here is the
+recommended pattern. A single-step, approve-only form is the anti-pattern
+this replaces.
 
 ---
 
@@ -38,11 +38,11 @@ anti-pattern this replaces.
 ## 2. Page shell (`.dk-auth-page`)
 
 The device page doesn't render inside the app shell. A sidebar next to a
-consent decision is noise, and the dataops embedding is retired.
+consent decision is noise, and embedding it in the app shell is not recommended.
 
 ```
 ┌──────────────────────────────────────────────┐
-│ DataOps                    grace@example.com │ .dk-auth-page__bar 48px
+│ Acme App                   grace@example.com │ .dk-auth-page__bar 48px
 │                                              │
 │        ┌──────────────────────────────┐      │
 │        │ .dk-auth-card                │      │
@@ -97,7 +97,7 @@ consent decision is noise, and the dataops embedding is retired.
 
 ```
 Authorize a device
-DataOps CLI asked to sign in as you. Enter the code
+The Acme CLI asked to sign in as you. Enter the code
 shown in your terminal.
 
 Device code
@@ -142,7 +142,7 @@ Check that this matches your terminal exactly.     (only when prefilled)
 
 ```
 Authorize this device?
-It will be able to act as grace@example.com in DataOps
+It will be able to act as grace@example.com in Acme App
 for 90 days, until you sign it out.
 
 Code          BCDF-GHJK
@@ -266,7 +266,7 @@ export function describeUserCodeError(result, { length } = {});
 export function bindCodeInput(input, { alphabet } = {}): () => void; // returns unbind
 ```
 
-- Apps whose servers still issue L or V (dataops and pocketshell today)
+- Apps whose servers still issue L or V (older deployments)
   pass `alphabet: "BCDFGHJKLMNPQRSTVWXZ23456789"` until they migrate. The
   validator must accept every code the server issues.
 - `display` is always `formatUserCode(raw)`, so error copy can quote what
@@ -297,8 +297,8 @@ export function bindCodeInput(input, { alphabet } = {}): () => void; // returns 
 
 ## 8. Session list (optional, `.dk-session-list`)
 
-For apps that expose CLI sessions in the browser (the target is dataops,
-following pocketshell), use one bordered container with divided rows. Each
+For apps that expose CLI sessions in the browser (for example a CLI that signs in
+through this page), use one bordered container with divided rows. Each
 row shows the label (medium), a mono meta line with the IP, "created",
 "last used" and "expires", and one `Sign out` `.dk-button--sm.dk-button--danger`
 that asks for confirmation through `.dk-dialog`. The header holds "Sign out
