@@ -1,8 +1,7 @@
 # The dakit app shell
 
 Binding contract for the shared application shell (`css/components.css`,
-`js/shell.js`) and the small components it needs, used by dataops, dapier,
-dataqna, relay and (next) agent-hub. It **supersedes** the "Who uses which
+`js/shell.js`) and the small components it needs, used by any app that adopts dakit. It **supersedes** the "Who uses which
 shell" and "Account chrome" sections of `family.md`. Where an app's local shell
 disagrees with this file, the app changes.
 
@@ -35,7 +34,7 @@ Grounded in `~/tmp/agent-reports/dakit-audit.md` §5 and `docs/family-reference/
    dataqna uses a 268px sidebar for two links. relay rotates the word
    "Menu" vertically.
 5. **The header has template tells.** A 32px solid-accent letter block sits
-   beside a two-line title ("DataOps / Daily operations workspace"), and
+   beside a two-line title ("Acme / Daily operations workspace"), and
    the search box has its own caption. That's three lines of chrome before
    the first link.
 6. **It misreports and drifts off the grid.** dataops shows a red `0`
@@ -129,7 +128,7 @@ Z-order: popovers 40, scrim 45, drawer 50, mobile sheets 60.
 
 ```
 ┌─ .dk-sidebar 240 ───────┬─ .dk-main ──────────────────────────────────┐
-│ DataOps            [🔔3] │  .dk-page-header                            │
+│ Acme App           [🔔3] │  .dk-page-header                            │
 │ [⌕ Search…         /]   │  Title                                        │
 │ ─────────────────────── │  .dk-tabs  (optional)                         │
 │ WORKSPACE               │  (no stat strip: principle 4)                 │
@@ -476,7 +475,7 @@ navigation.**
 
 ```
 ┌─────────────────────────────────────┐
-│ [☰]  DataOps              [🔔3] (G) │ .dk-topbar 48px
+│ [☰]  Acme App              [🔔3] (G) │ .dk-topbar 48px
 ├─────────────────────────────────────┤
 │ .dk-main (padding 16px)             │
 ```
@@ -578,15 +577,15 @@ navigation.**
 ### 12.1 Markup skeleton
 
 ```html
-<div class="dk-shell" data-app="dataops" data-sidebar="expanded">
+<div class="dk-shell" data-app="acme" data-sidebar="expanded">
   <a class="dk-skip-link" href="#main-content">Skip to content</a>
   <header class="dk-topbar">            <!-- mobile only -->
     <button class="dk-icon-button" data-dk-drawer-toggle aria-controls="dk-sidebar" aria-expanded="false" aria-label="Open navigation">…</button>
-    <a class="dk-topbar__title" href="/">DataOps</a>
+    <a class="dk-topbar__title" href="/">Acme App</a>
   </header>
   <aside class="dk-sidebar" id="dk-sidebar" aria-label="Workspace">
     <div class="dk-sidebar__head">
-      <a class="dk-brand" href="/"><span class="dk-brand__tile" aria-hidden="true">D</span><span class="dk-brand__name">DataOps</span></a>
+      <a class="dk-brand" href="/"><span class="dk-brand__tile" aria-hidden="true">D</span><span class="dk-brand__name">Acme App</span></a>
       <button class="dk-icon-button dk-notif-trigger" data-dk-popover-trigger="dk-notif-panel" aria-expanded="false" aria-controls="dk-notif-panel" aria-label="Notifications">…<span class="dk-count" aria-hidden="true" hidden></span></button>
     </div>
     <div class="dk-sidebar__search">…</div>
@@ -656,7 +655,9 @@ dakitShell.announce(message);                           // #dk-live; the caller 
 "Notifications, 3 unread". Notification data, fetching and read state stay
 in the app. The kit owns the chrome only.
 
-## 13. Per-app migration (summary)
+## 13. Per-app migration (summary, historical example)
+
+Recorded from the first adopters; use it as an example of how to plan a migration, not as a requirement.
 
 | App | Shell | Moves |
 |---|---|---|

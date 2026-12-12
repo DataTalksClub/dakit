@@ -1,6 +1,9 @@
 # Adoption maps
 
-How each existing project maps onto dakit. Two adoption strategies are used:
+This page is a migration record for the first projects that adopted dakit
+(dataops, dapier, relay, dataqna). The two strategies and the tables are
+examples to copy for your own project; they are not prescriptive. How each
+existing project maps onto dakit. Two adoption strategies are used:
 
 - **Alias** (dataops, relay): the project's tokens already mean the same
   roles — point the old variables at the dakit tokens and migrate components
@@ -9,8 +12,8 @@ How each existing project maps onto dakit. Two adoption strategies are used:
   few places (accent hue, surface tint, radius). The tables below name every
   change so nothing shifts silently.
 
-dataops' look is the canonical reference (decided 2026-10-02): dakit's
-tokens are that look, pinned byte-for-byte by dataops' drift-guard test.
+dakit's default tokens are the reference look. Pin them with a drift-guard
+test in your project so local copies cannot diverge silently.
 Apps may add product roles that compose dakit roles (hero bands, QR
 plates) and may keep a density exception for their medium (dataqna's 16px
 phone body, dapier designer's dense canvas), but must not layer private
@@ -186,8 +189,8 @@ node path/to/vendor/dakit/check-scale.mjs --write-baseline path/to/scale-baselin
 ```
 
 Baseline keys are file paths relative to the baseline file. File discovery and
-vendoring match the other checkers. It is opt-in per site: only DataOps runs it
-today.
+vendoring match the other checkers. It is opt-in per site: enable it only where a
+team wants the guard.
 
 ## Exempting a path (--ignore)
 
@@ -290,7 +293,7 @@ node scripts/shots.mjs --out /tmp/dakit-review
 
 The default output is `~/tmp/agent-reports/dakit-showcase/`, with four full-page
 PNGs named by theme, viewport, and width. It uses an existing Playwright install
-(local resolution first, then `~/git/dataops/node_modules/playwright`); set
+(local resolution first, then any Playwright install on `NODE_PATH`); set
 `PLAYWRIGHT_MODULE` to a module path for another install. Chromium must already
 be available to that install. Dakit adds no browser dependency. These captures
 are review artifacts, not automated comparisons against committed baselines.
