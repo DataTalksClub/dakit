@@ -284,14 +284,14 @@ requires running the tool from the dakit checkout.
 ## Showcase screenshots
 
 After building, capture the live showcase in light and dark at desktop 1440px
-and mobile 390px. The script waits for fonts and fails on page or resource errors:
+and mobile 375px. The script waits for fonts and fails on page or resource errors:
 
 ```bash
 node scripts/shots.mjs
 node scripts/shots.mjs --out /tmp/dakit-review
 ```
 
-The default output is `~/tmp/agent-reports/dakit-showcase/`, with four full-page
+The default output is `./shots/` in the current directory, with four full-page
 PNGs named by theme, viewport, and width. It uses an existing Playwright install
 (local resolution first, then any Playwright install on `NODE_PATH`); set
 `PLAYWRIGHT_MODULE` to a module path for another install. Chromium must already

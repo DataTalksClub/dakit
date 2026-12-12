@@ -144,7 +144,7 @@ geometry, same page-header scale, same row-list rhythm, same button hierarchy,
 same status language, same icon strokes, same focus treatment, and identical
 `--dk-*` palette in both themes — with no app-local hex, radii, shadows, or
 control sizes outside a sanctioned exception, and with no colored edge
-accents (left/top stripes, rails, marker columns). Verify with side-by-side screenshots (390×844 and
+accents (left/top stripes, rails, marker columns). Verify with side-by-side screenshots (375×844 and
 1440×900, light + dark) reviewed by a judge. Re-review the showcase
 when a surface's status language changes so the showcase does not teach a
 retired pattern.

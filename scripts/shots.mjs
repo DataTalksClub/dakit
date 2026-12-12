@@ -52,7 +52,7 @@ async function main() {
     });
     browser = await chromium.launch({ headless: true });
     for (const theme of ['light', 'dark']) {
-      for (const [device, width, height] of [['desktop', 1440, 900], ['mobile', 390, 844]]) {
+      for (const [device, width, height] of [['desktop', 1440, 900], ['mobile', 375, 844]]) {
         const context = await browser.newContext({ viewport: { width, height }, colorScheme: theme, deviceScaleFactor: 1, reducedMotion: 'reduce' });
         try {
           const page = await context.newPage();

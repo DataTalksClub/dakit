@@ -27,23 +27,33 @@ primitives, self-hosted fonts, and built-in agent skills — licensed under MIT.
 
 ### 1. Install or vendor
 
-Install from a local path or git URL, or copy `dist/` and `fonts/` into your
-project (for example with `node scripts/sync.mjs --dest path/to/app/static/dakit`).
+Install from a local path or git URL (then files live under the package's
+`dist/`), or vendor the built files into your project:
+
+```bash
+node build.mjs
+node scripts/sync.mjs --dest path/to/app/static/dakit
+```
+
+Vendoring writes `dakit.css`, `tokens.css`, `theme-dtc.css`, the JS modules and
+`fonts/` directly into the destination (no `dist/` subfolder), plus a
+`dakit.lock.json`. Paths below use `path/to/dakit/` for that directory; when
+using the package directly, add `dist/` after it.
 
 ### 2. Include the stylesheet
 
 ```html
-<link rel="stylesheet" href="path/to/dakit/dist/dakit.css">
+<link rel="stylesheet" href="path/to/dakit/dakit.css">
 ```
 
 If you only want the CSS custom properties without base resets or `.dk-*`
-component classes, import `dist/tokens.css` instead.
+component classes, import `tokens.css` instead.
 
 Optional brand themes (such as the included DataTalks.Club theme) layer after
 `dakit.css`:
 
 ```html
-<link rel="stylesheet" href="path/to/dakit/dist/theme-dtc.css">
+<link rel="stylesheet" href="path/to/dakit/theme-dtc.css">
 <!-- set data-brand="dtc" on <html> -->
 ```
 

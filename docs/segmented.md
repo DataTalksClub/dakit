@@ -186,5 +186,5 @@ the standard is wrong: change it here, for every app.
 - The track has an accessible name; counts are inside the segment.
 - Exactly one segment of a `tablist`/`radiogroup` is tabbable, and arrow keys
   move the choice.
-- The track scrolls, not wraps, at 390px, and the selected segment is in
+- The track scrolls, not wraps, at 375px, and the selected segment is in
   view.
