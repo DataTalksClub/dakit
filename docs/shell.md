@@ -68,7 +68,7 @@ Grounded in an audit of several real apps that each built their own shell.
   an accent fill.
 - **Data reads as data.** Counts, times, versions and regions are set in
   `--dk-font-mono` with `tabular-nums`. Controls and nav use `--dk-text-body`
-  (13px).
+  (14px).
 
 Banned (and kept out by review):
 
@@ -213,7 +213,7 @@ text field.
 
 - `.dk-nav-group` is a `display: grid; gap: var(--dk-space-1)` container
   labelled by its `.dk-nav-group__label` (via `aria-labelledby`). The label
-  is `--dk-text-xs`, regular, uppercase, `letter-spacing: 0.06em`,
+  is `--dk-text-sm`, regular, uppercase, `letter-spacing: 0.06em`,
   `--dk-text-muted` (faint text fails AA on the sidebar's `--dk-bg-muted`, so
   faint is for surfaces only), with `padding: 0 var(--dk-space-2); height: 24px;`
   aligned to the end. Use groups only with 6 or more items. Below that,
@@ -315,7 +315,7 @@ switch and links, which `role="menu"` can't express. It's a
   4. **Utilities:** `Keyboard shortcuts` with a trailing `.dk-kbd ?`;
      `Help` (a link, when the app has docs); `CLI sessions` (a link, for
      apps with device login; see `device-login.md`).
-  5. **Meta** (`.dk-menu__meta`): one mono `--dk-text-xs` faint row with the
+  5. **Meta** (`.dk-menu__meta`): one mono `--dk-text-sm` faint row with the
      version on the left and environment or region on the right, e.g.
      `v0.2.0 · eu-west-1`. This replaces a footer status line.
   6. **Sign out:** a `.dk-menu__item--danger` row after a separator,
@@ -394,7 +394,7 @@ using the `.dk-menu` surface with `padding: 0` and a flex column.
     row, so the row is one click target without nesting a button inside an
     `<a>`. Its focus ring is drawn on the row (`:has(:focus-visible)`).
   - Column 3 (`__side`) holds the relative time (`__time`, mono
-    `--dk-text-xs` faint, `<time datetime>` with the absolute time in
+    `--dk-text-sm` faint, `<time datetime>` with the absolute time in
     `title`). On unread rows a 24×24 **Mark read** icon button
     (`__read`, `aria-label="Mark read: <title>"`) shares the same grid cell:
     on row hover or focus-within the button replaces the time, so read and
@@ -425,8 +425,8 @@ using the `.dk-menu` surface with `padding: 0` and a flex column.
   fits, and wrap only when it does not. Apps do not override this layout. Space and the next block separate it from the
   content.
   - `__title` is `h1`: `--dk-text-xl` (22px), regular, `--dk-leading-tight`,
-    `letter-spacing: -0.01em`. `--dk-text-page` (32px) is only for
-    single-purpose views. This replaces `family.md`'s 32px default for
+    `letter-spacing: -0.01em`. Do not use a larger page-title size; the
+    scale has no 32px token. This replaces `family.md`'s 32px default for
     operator apps.
   - `__crumb` (optional, above the title) is `--dk-text-sm` muted, made of
     links. It's for detail pages: "Tasks / T-1042".
