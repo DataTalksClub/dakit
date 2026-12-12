@@ -28,7 +28,7 @@ primitives, self-hosted fonts, and built-in agent skills — licensed under MIT.
 ### 1. Install or vendor
 
 Install from a local path or git URL, or copy `dist/` and `fonts/` into your
-project (for example with `node scripts/sync.mjs --to path/to/app/static/dakit`).
+project (for example with `node scripts/sync.mjs --dest path/to/app/static/dakit`).
 
 ### 2. Include the stylesheet
 
@@ -116,7 +116,7 @@ showcase*.html             living style guides for components, shell, split & de
 
 ```bash
 npm run build   # builds dist/ and verifies aliases, theme coverage, WCAG contrast & CSS rules
-npm test        # runs static rule tests + unit & Playwright behaviour tests
+npm test        # runs static rule tests and unit tests, plus Playwright behaviour tests when Playwright is installed (otherwise those are skipped with a notice; set `PLAYWRIGHT_MODULE` or `npm i -D playwright`)
 ```
 
 ## Check rendered forms

@@ -1,6 +1,6 @@
 // Browser behaviour of the list–detail split (css .dk-split + dist/split.js) on showcase-split.html, headless.
 // Playwright isn't a dakit dependency: it's found the same way scripts/shots.mjs
-// finds it (PLAYWRIGHT_MODULE, then `playwright`, then ~/git/dataops). Without
+// finds it (PLAYWRIGHT_MODULE, then `playwright`). Without
 // it, these tests skip instead of failing.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -18,7 +18,7 @@ async function loadPlaywright() {
   const require = createRequire(import.meta.url);
   const candidates = process.env.PLAYWRIGHT_MODULE
     ? [process.env.PLAYWRIGHT_MODULE]
-    : ['playwright', join(homedir(), 'git/dataops/node_modules/playwright/index.mjs')];
+    : ['playwright'];
   for (const candidate of candidates) {
     try { return await import(pathToFileURL(require.resolve(candidate)).href); } catch { /* next */ }
   }
