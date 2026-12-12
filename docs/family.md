@@ -75,7 +75,7 @@ danger|sm|lg`, `.dk-card`, `.dk-table`, `.dk-badge--*`, `.dk-dot--*`,
 the recipes above; they must not re-specify colors, radii, or control sizes
 that a `--dk-*` role already covers.
 
-- **Buttons**: one primary per view, CMP blue, white text. Secondary = muted
+- **Buttons**: one primary per view, the accent colour, white text. Secondary = muted
   surface + neutral border + primary text. Content-width default; never
   full-width on desktop. Heights come from the `--dk-size-control-*` scale —
   `--dk-size-control-md` (34px) default on desktop, `--dk-size-touch` (44px)
@@ -139,12 +139,12 @@ migrate to the 24-grid set — do not mix the two sets in one app.)
 
 ## Acceptance for "same family"
 
-An app passes when a side-by-side with the showcase and reference stills shows: same shell
+An app passes when a side-by-side with the showcase and showcase shows: same shell
 geometry, same page-header scale, same row-list rhythm, same button hierarchy,
 same status language, same icon strokes, same focus treatment, and identical
 `--dk-*` palette in both themes — with no app-local hex, radii, shadows, or
 control sizes outside a sanctioned exception, and with no colored edge
 accents (left/top stripes, rails, marker columns). Verify with side-by-side screenshots (390×844 and
-1440×900, light + dark) reviewed by a judge. Recapture `docs/family-reference/`
-when a surface's status language changes so the stills do not teach a
+1440×900, light + dark) reviewed by a judge. Re-review the showcase
+when a surface's status language changes so the showcase does not teach a
 retired pattern.

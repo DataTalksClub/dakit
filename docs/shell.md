@@ -14,30 +14,30 @@ never on top of it.
 
 ## 1. What is wrong today
 
-Grounded in `~/tmp/agent-reports/dakit-audit.md` §5 and `docs/family-reference/`.
+Grounded in an audit of several real apps that each built their own shell.
 
-1. **The sidebar footer is a junk drawer.** dataops stacks a filter
+1. **The sidebar footer is a junk drawer.** One app stacks a filter
    `<details>`, Help, Notifications and Account as full-width nav-styled rows
    (`frontend/index.html:96-138`), about 120px of chrome that looks like
-   destinations. dapier puts a region line and a full-width Refresh button
+   destinations. another puts a region line and a full-width Refresh button
    in the same spot. Session chrome, page actions and alerts all look like
    navigation.
 2. **Popovers bury the navigation.** Account and Notifications open 360–380px
    sheets at `left: 12px; bottom: 84px`. They cover about 70% of the sidebar
    and spill more than 100px into `<main>`. They also carry a modal-style grey
    header with an `×`, so a menu reads like a dialog.
-3. **The account menu is a second app.** dataops hides real destinations
-   (Admin, Users) and a live export widget inside it. relay goes the other
+3. **The account menu is a second app.** one app hides real destinations
+   (Admin, Users) and a live export widget inside it. another goes the other
    way: it has no account UI at all, so you can't sign out.
-4. **Each app collapses differently.** dataops collapses to a 40px blank
-   strip that hides notifications and account. dapier can't collapse.
-   dataqna uses a 268px sidebar for two links. relay rotates the word
+4. **Each app collapses differently.** one collapses to a 40px blank
+   strip that hides notifications and account. another can't collapse.
+   a third uses a 268px sidebar for two links. a fourth rotates the word
    "Menu" vertically.
 5. **The header has template tells.** A 32px solid-accent letter block sits
    beside a two-line title ("Acme / Daily operations workspace"), and
    the search box has its own caption. That's three lines of chrome before
    the first link.
-6. **It misreports and drifts off the grid.** dataops shows a red `0`
+6. **It misreports and drifts off the grid.** one shows a red `0`
    badge, which reads as an alarm when there's nothing to see. Every sidebar
    uses off-grid values (`5/6/9/10/14/18px`), even though the family recipe
    itself does too (`family.md` sidebar recipe).
@@ -153,12 +153,12 @@ Z-order: popovers 40, scrim 45, drawer 50, mobile sheets 60.
 
 ### 4.2 Topbar shell (`.dk-shell--topbar`, 2–3 destinations)
 
-For tools with two or three destinations: dataqna admin (Live Q&A, Sessions)
-and dapier designer. A 240px column for two links is waste.
+For tools with two or three destinations: an admin console (Live Q&A, Sessions)
+or a designer tool. A 240px column for two links is waste.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
-│ DataQnA   Live Q&A  Sessions                              [🔔] (A)    │ 48px
+│ Acme App  Live Q&A  Sessions                              [🔔] (A)    │ 48px
 ├──────────────────────────────────────────────────────────────────────┤
 │ .dk-main                                                             │
 ```
@@ -189,13 +189,13 @@ It has no bottom border. The search field or the nav carries on beneath it.
 - `.dk-brand`: an `<a href="/">` with `flex: 1; min-width: 0;` holding
   `.dk-brand__name` (`--dk-text-body`, regular, `--dk-text-heading`,
   ellipsis). For a short scope you can add `.dk-brand__scope` (`--dk-text-sm`,
-  muted), such as relay's active client.
-- **Switcher form** (relay clients, a future workspace switch): `.dk-brand`
+  muted), such as the active client.
+- **Switcher form** (clients, workspaces): `.dk-brand`
   becomes a `<button aria-haspopup="menu">` with a 16px chevron, hover
   `--dk-bg-hover`, and radius `--dk-radius-md`. It opens a `.dk-menu`
   (`--dk-size-menu`) that's top-aligned beside the sidebar and holds
-  `menuitemradio` rows. This replaces relay's "Active client" eyebrow block
-  and its "Switch client" link.
+  `menuitemradio` rows. This replaces an "Active client" eyebrow block
+  and a separate "Switch client" link.
 - `.dk-notif-trigger`: a `.dk-icon-button` (32×32, bell 20px) at the right
   end of the row. See §7.
 
@@ -305,7 +305,7 @@ switch and links, which `role="menu"` can't express. It's a
   1. **Identity** (`.dk-menu__identity`, not focusable): name
      (`--dk-text-md` regular) and email (`--dk-text-sm` muted, ellipsis).
      There's no "Signed in as" eyebrow.
-  2. **Scope** (dataops "Viewing work for"): a `.dk-menu__label` followed by
+  2. **Scope** ("Viewing work for"): a `.dk-menu__label` followed by
      `role="radiogroup"` with `.dk-menu__item[role="radio"][aria-checked]`
      rows (20px avatar, name, a check on the selected row, accent-soft
      fill).
@@ -317,7 +317,7 @@ switch and links, which `role="menu"` can't express. It's a
      apps with device login; see `device-login.md`).
   5. **Meta** (`.dk-menu__meta`): one mono `--dk-text-xs` faint row with the
      version on the left and environment or region on the right, e.g.
-     `v0.2.0 · eu-west-1`. This replaces dapier's footer status line.
+     `v0.2.0 · eu-west-1`. This replaces a footer status line.
   6. **Sign out:** a `.dk-menu__item--danger` row after a separator,
      `--dk-danger-text`, hover `--dk-danger-bg`. It's a `<form method="post">`
      button where the app posts logout.
@@ -333,7 +333,7 @@ switch and links, which `role="menu"` can't express. It's a
 The bell is for **items that need this person to act or know now**:
 assignments, replies awaited, failures on things they own. Ambient activity
 belongs on the relevant page, not the bell. An app with nothing actionable
-**omits the bell entirely**. dataqna and relay have no bell today. That's
+**omits the bell entirely**. Some apps have no bell today. That's
 correct, not a gap.
 
 ### 7.2 Trigger and count (`.dk-notif-trigger`, `.dk-count`)
@@ -463,7 +463,7 @@ borders or fill only.
 | `.dk-avatar` | 28px (`--xs` 20, `--sm` 24, `--lg` 36), `--dk-radius-full`, `--dk-accent-soft` fill, `--dk-accent-default` text, `--dk-text-sm` regular sans initials (one or two), no border. A photo is an `<img>` laid over the initials (`js/avatar.js`: `createAvatar` / `updateAvatar`), fetched with no referrer and removed if it fails, so the initials show while it loads and whenever there is none. It's decorative (`aria-hidden`) when a name sits next to it. |
 | `.dk-count` | §7.2. |
 | `.dk-kbd` | Mono `--dk-text-sm`, `min-width: 20px; height: 20px; padding: 0 var(--dk-space-1)`, `--dk-bg-surface`, 1px `--dk-border-default`, `--dk-radius-sm`, `--dk-text-muted`. Hidden under `(pointer: coarse)`: a shortcut hint means nothing without a keyboard. |
-| inline `code` | Mono chip (`--dk-bg-inset`). `:not(pre) > code` is `white-space: nowrap`, so an inline command such as `dataops login` never splits across lines. Long-form prose readers that may hold long code spans opt back into wrapping in their own reader styles. |
+| inline `code` | Mono chip (`--dk-bg-inset`). `:not(pre) > code` is `white-space: nowrap`, so an inline command such as `acme login` never splits across lines. Long-form prose readers that may hold long code spans opt back into wrapping in their own reader styles. |
 | `.dk-code-block` + `.dk-copy-button` | Block: `display: flex; align-items: flex-start; gap: var(--dk-space-3); padding: var(--dk-space-2) var(--dk-space-3); background: var(--dk-bg-inset); border: 1px solid var(--dk-border-default); border-radius: var(--dk-radius-md)`. `<pre><code>` mono `--dk-text-sm`, `flex: 1; min-width: 0; overflow-x: auto; white-space: pre`. Never truncate or ellipsize code or secrets. Use exactly `<div class="dk-code-block"><pre><code>…</code></pre><button …>Copy</button></div>`, so the code takes the free width and Copy sits at the far edge. On touch, `pre` gets `padding-block: var(--dk-space-3)`, so the first line centres on the 44px button. Copy button: `.dk-button--sm` secondary with `data-dk-copy`, labelled "Copy". On success its label reads "Copied" for 1.5s (the button width doesn't change: CSS reserves the width of "Copied" before the first click with an invisible zero-height line) and `#dk-live` announces "Copied". On failure it reads "Press Ctrl+C" and selects the text. |
 | `.dk-tooltip` | §5.5: rail labels only. |
 | `.dk-split` | List–detail view: list pane + detail pane that fill the content area and scroll independently, URL-driven selection, one pane at a time on phones. Contract in `docs/list-detail.md`; behaviour in `dist/split.js`. |
@@ -657,15 +657,15 @@ in the app. The kit owns the chrome only.
 
 ## 13. Per-app migration (summary, historical example)
 
-Recorded from the first adopters; use it as an example of how to plan a migration, not as a requirement.
+Recorded from early adopters (anonymised); use it as an example of how to plan a migration, not as a requirement.
 
 | App | Shell | Moves |
 |---|---|---|
-| dataops | sidebar | Admin and Users go into the nav (Admin group). The export widget goes to Knowledge. The filters `<details>` go to that page's `.dk-toolbar`. Help goes to the account menu. The bell moves to the brand row. |
-| dapier | sidebar (+ topbar for designer) | Refresh and "Updated" go to the page header. The region goes to the account menu meta. Collapse is added. Lucide is replaced by the inline 24-grid set. |
-| dataqna admin | **topbar** | Two links go in the bar. The avatar-only account trigger goes on the right. No bell. |
-| relay | sidebar | The 52px top bar is removed. The client context becomes the brand switcher. Clients, API docs and Admin go into the nav. An account menu with **sign out** is added. The theme button goes into the account menu. The mobile drawer replaces the stacked grid. |
-| agent-hub | sidebar | Adopts it as-is. |
+| App A | sidebar | Admin and Users go into the nav (Admin group). The export widget goes to Knowledge. The filters `<details>` go to that page's `.dk-toolbar`. Help goes to the account menu. The bell moves to the brand row. |
+| App B | sidebar (+ topbar for designer) | Refresh and "Updated" go to the page header. The region goes to the account menu meta. Collapse is added. Lucide is replaced by the inline 24-grid set. |
+| App C (admin tool) | **topbar** | Two links go in the bar. The avatar-only account trigger goes on the right. No bell. |
+| App D | sidebar | The 52px top bar is removed. The client context becomes the brand switcher. Clients, API docs and Admin go into the nav. An account menu with **sign out** is added. The theme button goes into the account menu. The mobile drawer replaces the stacked grid. |
+| App E | sidebar | Adopts it as-is. |
 
 `family.md` is updated in phase B to point here and to drop its sidebar
 recipe.

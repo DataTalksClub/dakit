@@ -5,8 +5,8 @@ a CLI prints a code, the person approves it in the browser, and the CLI
 receives a token. dakit owns the page anatomy, the copy, the
 `dk-auth-*` / `dk-code-input` styles and `js/device-code.js`. The wire
 contract (endpoints, error vocabulary, budgets, hashing) is owned by the
-auth repo. It's summarised here only where the UI depends on it. Source:
-`~/tmp/agent-reports/dakit-device-login-inventory.md` §8, research §9.
+auth repo. It's summarised here only where the UI depends on it.
+Grounded in an inventory of existing device-login pages and the RFC.
 
 The two-step page (enter code, then approve) described here is the
 recommended pattern. A single-step, approve-only form is the anti-pattern
@@ -163,7 +163,7 @@ Expires in    7:41
 - The title receives focus. The lede states **who, where and how long** in
   plain words: the signed-in identity, the app, and the token lifetime
   supplied by the app ("for 90 days, until you sign it out"). When the app
-  has scopes (agent-hub), add "with access to: `scope`, `scope`" and render
+  has scopes (for example `read:reports`), add "with access to: `scope`, `scope`" and render
   the scope list in the extension slot `.dk-auth-card__extra`, where an
   app may make it editable.
 - Facts use `.dk-dl`, with values in `.dk-mono`:

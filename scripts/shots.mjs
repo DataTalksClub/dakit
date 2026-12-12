@@ -13,7 +13,7 @@ async function playwright() {
   const require = createRequire(import.meta.url);
   const candidates = process.env.PLAYWRIGHT_MODULE
     ? [process.env.PLAYWRIGHT_MODULE]
-    : ['playwright', join(homedir(), 'git/dataops/node_modules/playwright/index.mjs')];
+    : ['playwright'];
   for (const candidate of candidates) {
     try {
       const path = require.resolve(candidate);
@@ -28,7 +28,7 @@ const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascrip
 async function main() {
   const args = process.argv.slice(2);
   if (args[0] === '--help') { console.log(usage); return; }
-  let output = join(homedir(), 'tmp/agent-reports/dakit-showcase');
+  let output = join(process.cwd(), 'shots');
   if (args.length === 1 && !args[0].startsWith('--')) output = resolve(args[0]);
   else if (args.length === 2 && args[0] === '--out') output = resolve(args[1]);
   else if (args.length) throw new Error(usage);
