@@ -12,13 +12,14 @@
 //      section headings in HTML/JSX/TSX markup; put genuinely useful context
 //      in <details class="dk-details"> instead.
 //
-// Same file discovery as check-borders.mjs (vendored dakit assets are skipped):
-//   node scripts/check-slop.mjs <paths...>
+// Same file discovery as check-borders.mjs (vendored dakit assets are skipped),
+// plus the same repeatable --ignore exemption:
+//   node scripts/check-slop.mjs [--ignore <path>]... <paths...>
 
 import { readFileSync } from "node:fs";
 import { extname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { collectFiles } from "./check-borders.mjs";
+import { discoverFiles, parseIgnoreArgs, printIgnored, unmatchedIgnoreViolations } from "./check-borders.mjs";
 
 export const REMOVED_TOKENS = {
   "--dk-text-xs": "--dk-text-sm",
@@ -266,11 +267,10 @@ function checkHtmlFile(file, source, violations) {
   scanSlopHeadings(file, source, markup, violations);
 }
 
-export function checkSlop(paths = []) {
-  const files = [];
-  for (const p of paths) collectFiles(p, files);
+export function checkSlop(paths = [], { ignore = [] } = {}) {
+  const { files, unmatched } = discoverFiles(paths, ignore);
 
-  const violations = [];
+  const violations = [...unmatchedIgnoreViolations(unmatched)];
   for (const file of files) {
     let source;
     try {
@@ -294,13 +294,20 @@ export function checkSlop(paths = []) {
 }
 
 function runCli() {
-  const args = process.argv.slice(2);
+  let parsed;
+  try {
+    parsed = parseIgnoreArgs(process.argv.slice(2));
+  } catch {
+    parsed = { ignore: [], rest: [] };
+  }
+  const { ignore, rest: args } = parsed;
   if (args.length === 0) {
-    console.error("Usage: node check-slop.mjs <paths...>");
+    console.error("Usage: node check-slop.mjs [--ignore <path>]... <paths...>");
     process.exit(1);
   }
 
-  const violations = checkSlop(args);
+  printIgnored(ignore);
+  const violations = checkSlop(args, { ignore });
   if (violations.length > 0) {
     for (const v of violations) console.error(`${v.file}:${v.line}: ${v.reason}`);
     console.error(`\nFAIL: found ${violations.length} anti-slop violation(s).`);

@@ -192,9 +192,36 @@ Baseline keys are file paths relative to the baseline file. File discovery and
 vendoring match the other checkers. It is opt-in per site: enable it only where a
 team wants the guard.
 
+## Slop enforcement (scripts/check-slop.mjs)
+
+Apps keep UI copy on the restraint rules. The slop checker fails on:
+
+- an em dash (`—`, `&mdash;`, `&#8212;`, `&#x2014;`) in a UI string: HTML
+  text and UI attributes, JS/TS string literals and JSX text, and CSS
+  `content` strings. Code comments (`//`, `/* */`, `<!-- -->`) are ignored.
+  Rewrite with a colon, comma, parenthesis, or a separate sentence;
+- any reference to a removed dakit token (`--dk-text-xs`, `--dk-text-md`,
+  `--dk-text-page`, `--dk-weight-medium`, `--dk-weight-semibold`, and the
+  removed colored border tokens), with the replacement named in the message;
+- a redundant `Semantics`, `Methodology`, or `Calculation definitions`
+  heading in HTML/JSX/TSX markup: omit UI/calculation repetition, or move
+  genuinely useful context into `<details class="dk-details">`.
+
+```bash
+node path/to/vendor/dakit/check-slop.mjs path/to/app/src path/to/app/templates
+node path/to/vendor/dakit/check-slop.mjs --ignore src/visuals path/to/app/src
+```
+
+File discovery and vendoring match the other checkers. The dakit build runs
+it over `css/`, `js/`, and the showcase pages. Heads-up for the 0.2.0
+upgrade: every consumer vendored before this checker existed ships an old
+`sync.mjs` that does not deliver it. Re-run sync once from the dakit
+checkout to pick up the new `sync.mjs` and `check-slop.mjs`, then add the
+command above to app CI next to the border check.
+
 ## Exempting a path (--ignore)
 
-All three checkers take a repeatable `--ignore <path>` for code that must not
+All four checkers take a repeatable `--ignore <path>` for code that must not
 follow the app's design rules, such as a renderer that reproduces externally
 published images pixel for pixel in brand colours. The path is a file or a
 directory, resolved against the working directory like the scanned paths; a
@@ -205,6 +232,7 @@ exemption is spelled out where the checker is invoked.
 node path/to/vendor/dakit/check-borders.mjs --ignore src/visuals .
 node path/to/vendor/dakit/check-colors.mjs --ignore src/visuals .
 node path/to/vendor/dakit/check-scale.mjs --ignore src/visuals --baseline scale-baseline.json .
+node path/to/vendor/dakit/check-slop.mjs --ignore src/visuals .
 ```
 
 Exemptions are never silent: each run prints `ignored: <path>` for every one.
@@ -249,7 +277,7 @@ node "$HOME/git/dakit/scripts/sync.mjs" --dest path/to/vendor/dakit
 
 The destination contains the dist files directly (`dakit.css`, `tokens.css`,
 `tokens.js`, etc.), a `fonts/` directory with the license, `check-borders.mjs`,
-`check-colors.mjs`, `check-scale.mjs`,
+`check-colors.mjs`, `check-scale.mjs`, `check-slop.mjs`,
 `sync.mjs`, and `dakit.lock.json`. CSS font URLs are rewritten from
 `../fonts/` to `./fonts/` for this flat layout. Update app imports to match.
 The bundle already includes tokens; apps loading it do not need `tokens.css`
@@ -273,6 +301,7 @@ Run the vendored tool in app CI without a sibling dakit checkout:
 node path/to/vendor/dakit/sync.mjs --check --dest path/to/vendor/dakit
 node path/to/vendor/dakit/check-borders.mjs path/to/app/styles
 node path/to/vendor/dakit/check-colors.mjs path/to/app/styles
+node path/to/vendor/dakit/check-slop.mjs path/to/app/src path/to/app/templates
 ```
 
 `--check` exits nonzero for changed or missing locked files. It verifies the

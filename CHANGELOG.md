@@ -24,7 +24,8 @@ others) should apply the following token and CSS migrations when upgrading:
   - `.dk-chip`, `.dk-tag-input__chip`, and `.dk-tag-input__remove` now use `--dk-radius-sm` (4px) instead of `--dk-radius-full`.
   - `.dk-dl--divided` **removed** → use plain `.dk-dl` (spacing separates key/value pairs without row rules).
   - Remove decorative `border-bottom` rules under section headings and unnecessary `.dk-hint` micro text under self-explanatory form fields.
-- **CI check for consuming apps:** run `node <dakit>/scripts/check-slop.mjs <src-paths...>`
+- **CI check for consuming apps:** re-sync to pick up the vendored
+  `check-slop.mjs`, then run `node <vendor>/dakit/check-slop.mjs <src-paths...>`
   to find every remaining removed token and every em dash in UI copy.
 
 ### Added
@@ -42,7 +43,10 @@ others) should apply the following token and CSS migrations when upgrading:
 - `scripts/check-slop.mjs` (`npm run check-slop`, enforced in `build.mjs`):
   zero-dependency Node CLI runnable by consuming apps (`node scripts/check-slop.mjs <paths...>`)
   that flags em dashes (`—`, `&mdash;`, `&#8212;`, `&#x2014;`) in UI strings
-  and any reference to removed dakit tokens.
+  and any reference to removed dakit tokens. It takes the same repeatable
+  `--ignore <path>` exemption as the other checkers, and `scripts/sync.mjs`
+  now vendors it to consuming apps alongside the border, color, and scale
+  checkers.
 - Concise copy defaults (`docs/principles.md` 8 rule 7 and 9,
   `docs/guidelines.md` "Concise copy", `skills/dakit-usage/SKILL.md`,
   `skills/design-review/SKILL.md`, `showcase.html` "Concise copy"): metric cards
