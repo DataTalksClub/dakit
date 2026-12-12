@@ -34,8 +34,8 @@ account-chrome rules that used to live here. In short:
 
 ## Page anatomy (hierarchy)
 
-1. Page header (`.dk-page-header`): one `h1` at 22px regular in operator
-   apps (32px only in single-purpose views) + an optional one-line muted
+1. Page header (`.dk-page-header`): one `h1` at `--dk-text-xl` (22px) regular
+   (the scale has no larger page-title size) + an optional one-line muted
    description. No create, refresh or export in its corner: those sit on the
    collection they act on (guidelines "Action placement").
 2. One dominant question per page. No summary stat strips or count tiles on

@@ -426,8 +426,7 @@ using the `.dk-menu` surface with `padding: 0` and a flex column.
   content.
   - `__title` is `h1`: `--dk-text-xl` (22px), regular, `--dk-leading-tight`,
     `letter-spacing: -0.01em`. Do not use a larger page-title size; the
-    scale has no 32px token. This replaces `family.md`'s 32px default for
-    operator apps.
+    scale has no 32px token.
   - `__crumb` (optional, above the title) is `--dk-text-sm` muted, made of
     links. It's for detail pages: "Tasks / T-1042".
   - `__subtitle` is optional, one line, `--dk-text-body` muted. Use it only
