@@ -25,6 +25,7 @@
   .topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: var(--dk-space-3); padding: var(--dk-space-3) 0; background: var(--dk-bg-page); border-bottom: 1px solid var(--dk-border-default); }
   .topbar .wordmark { margin-right: auto; font-weight: var(--dk-weight-bold); letter-spacing: -0.01em; }
   section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--dk-space-4); }
+  .dk-card:has(> .dk-table) { overflow-x: auto; }
   .row { display: flex; flex-wrap: wrap; gap: var(--dk-space-3); align-items: center; }
   .grid-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: var(--dk-space-2); }
   .swatch { border: 1px solid var(--dk-border-default); border-radius: var(--dk-radius-md); overflow: hidden; font-size: var(--dk-text-sm); }
