@@ -202,7 +202,8 @@ host.innerHTML = dakitRecord.markup({
 
 31. One column in the same order: back, title, state, actions, next step,
     facts, sections. Actions wrap under the title; the More menu stays in
-    the row. Controls are 44px. A dialog is a full-screen sheet.
+    the row and opens inside the record (`record.js` hangs it from the row's
+    start when the row is short). Controls are 44px. A dialog is a full-screen sheet.
 
 ## 4. Do and don't
 

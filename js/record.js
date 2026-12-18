@@ -48,6 +48,17 @@
     trigger.setAttribute("aria-expanded", "false");
     if (focus) trigger.focus();
   }
+  // The menu hangs from the action row's end. When that row is short and
+  // sits at the record's start (wrapped under the title on a phone), the
+  // menu would run off the record's start edge: hang it from the row's
+  // start instead.
+  function placeMenu(trigger, menu) {
+    menu.removeAttribute("data-align");
+    if (typeof menu.getBoundingClientRect !== "function") return;
+    var record = typeof trigger.closest === "function" ? trigger.closest(".dk-record") : null;
+    var edge = record ? record.getBoundingClientRect().left : 0;
+    if (menu.getBoundingClientRect().left < edge) menu.setAttribute("data-align", "start");
+  }
   function openTriggers(doc) {
     return Array.prototype.slice.call(doc.querySelectorAll('[data-dk-record-more][aria-expanded="true"]'));
   }
@@ -68,6 +79,7 @@
         var menu = trigger.parentNode.querySelector(".dk-menu");
         if (!menu) return;
         menu.hidden = false;
+        placeMenu(trigger, menu);
         trigger.setAttribute("aria-expanded", "true");
         var first = menu.querySelector(".dk-menu__item:not([disabled])");
         if (first) first.focus();

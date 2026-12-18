@@ -122,6 +122,27 @@ test('the More menu opens on its trigger, moves with arrows, closes on Escape, a
   await page.close();
 });
 
+test('a More menu on a short action row at the record\'s start stays inside the record', async (t) => {
+  const page = await open(t, { width: 390, height: 844 });
+  if (!page) return;
+  const box = await page.evaluate(() => {
+    const host = document.querySelector('#demo-record').parentNode;
+    const record = dakitRecord.record({
+      head: dakitRecord.head({ title: 'Short action row', more: [{ label: 'Skip this step for now' }, { label: 'Delete', danger: true }] }),
+    });
+    record.id = 'short-row';
+    host.append(record);
+    record.querySelector('[data-dk-record-more]').click();
+    const menu = record.querySelector('.dk-menu').getBoundingClientRect();
+    const frame = record.getBoundingClientRect();
+    return { align: record.querySelector('.dk-menu').getAttribute('data-align'), left: menu.left - frame.left, right: frame.right - menu.right };
+  });
+  assert.equal(box.align, 'start');
+  assert.ok(box.left >= 0, `menu starts inside the record (${box.left})`);
+  assert.ok(box.right >= 0, `menu ends inside the record (${box.right})`);
+  await page.close();
+});
+
 test('facts sit in a second column on a wide record and stack above the sections on a phone, with no sideways scroll', async (t) => {
   const page = await open(t, { width: 1920, height: 1000 });
   if (!page) return;

@@ -43,6 +43,9 @@ others) should apply the following token and CSS migrations when upgrading:
   prose within `--dk-size-measure` on wide windows, a badge is for state,
   named links, and where a destructive action goes in each container.
   Consumers: re-sync to receive `record.js`.
+- Record detail: the More menu of a short action row at the record's start
+  (wrapped under the title on a phone) opens from the row's start, so it no
+  longer runs off the record's edge.
 
 - `--ignore <path>` (repeatable) on `check-borders.mjs`, `check-colors.mjs` and
   `check-scale.mjs`: an explicit exemption for a file or directory, resolved
