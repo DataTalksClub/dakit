@@ -1,4 +1,4 @@
-/* dakit 0.2.0 5f34f8e */
+/* dakit 0.2.0 505eb2e */
 /* dakit segmented control (docs/segmented.md): keyboard for the two
    single-choice roles a .dk-tabs track can carry.
 
