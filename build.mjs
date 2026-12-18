@@ -44,6 +44,7 @@ const tagInputJs = readFileSync(join(root, "js/tag-input.js"), "utf8");
 const collectionJs = readFileSync(join(root, "js/collection.js"), "utf8");
 const deviceCodeJs = readFileSync(join(root, "js/device-code.js"), "utf8");
 const avatarJs = readFileSync(join(root, "js/avatar.js"), "utf8");
+const recordJs = readFileSync(join(root, "js/record.js"), "utf8");
 
 // --- flatten ----------------------------------------------------------------
 
@@ -275,7 +276,8 @@ emit("tag-input.js", tagInputJs);
 emit("collection.js", collectionJs);
 emit("device-code.js", deviceCodeJs);
 emit("avatar.js", avatarJs);
+emit("record.js", recordJs);
 
 console.log(
-  `\nbuilt dist/tokens.css, dist/dakit.css, dist/tokens.js, dist/{dialogs,shell,split,tabs,tag-input,collection,device-code,avatar}.js — ${Object.keys(prim).length} primitives, ${Object.keys(lightResolved).length} semantic roles, ${Object.keys(darkResolved).length} dark overrides`,
+  `\nbuilt dist/tokens.css, dist/dakit.css, dist/tokens.js, dist/{dialogs,shell,split,tabs,tag-input,collection,device-code,avatar,record}.js — ${Object.keys(prim).length} primitives, ${Object.keys(lightResolved).length} semantic roles, ${Object.keys(darkResolved).length} dark overrides`,
 );

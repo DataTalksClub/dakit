@@ -30,6 +30,20 @@ others) should apply the following token and CSS migrations when upgrading:
 
 ### Added
 
+- Record detail pattern (`docs/record-detail.md`, principle 10 "A record
+  reads in the order it is used", `docs/guidelines.md` "Record detail"): one
+  anatomy for any view of a single record on a page, in a dialog or in a
+  split pane. Components `.dk-record` (head, back, context, title, state,
+  actions, body, aside, sections), `.dk-next` (the next step, said once) and
+  `.dk-disclosure` / `.dk-disclosures` (named, closed secondary material).
+  `dist/record.js` (`dakitRecord`) builds each part as markup or DOM, keeps
+  the action rules (one primary, at most two secondary, destructive actions
+  in the More menu, danger last) and runs the More menu. The guidelines also
+  gain the rules the pattern depends on: one tab bar per screen, facts and
+  prose within `--dk-size-measure` on wide windows, a badge is for state,
+  named links, and where a destructive action goes in each container.
+  Consumers: re-sync to receive `record.js`.
+
 - `--ignore <path>` (repeatable) on `check-borders.mjs`, `check-colors.mjs` and
   `check-scale.mjs`: an explicit exemption for a file or directory, resolved
   against the working directory. Each run prints `ignored: <path>`, and an

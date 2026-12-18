@@ -63,6 +63,19 @@ node scripts/check-slop.mjs css js <app-paths>
 - [ ] **Clear hierarchy:** one `h1`, one primary action per view, no vanity KPI
   stat strips above actionable lists.
 
+### Record detail (`docs/record-detail.md`)
+- [ ] **Order:** back link, name, one state badge, the next step with its
+  control, facts, sections, closed disclosures. The first screen holds at
+  most one filled button.
+- [ ] **Once:** the next step, each fact, each count and each control appear
+  in one place on the populated record.
+- [ ] **Destructive actions** are in the More menu, in danger text, last, and
+  confirm.
+- [ ] **No raw URL, route path, id or field name** as a label.
+- [ ] **Container and width:** no parent heading or tab bar above the record,
+  one tab bar at most, no boxed inner scroller, nothing wider than the measure
+  plus the facts column at 1920px and beyond.
+
 ### Mobile-first (`375x844`)
 - [ ] **Zero horizontal overflow:** `document.documentElement.scrollWidth <= window.innerWidth`
   at `375px`. Long IDs, URLs, and tables wrap or scroll within their own container.

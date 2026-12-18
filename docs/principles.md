@@ -142,8 +142,9 @@ one accent (Principle 1), and motion only for state (`docs/guidelines.md`).
 
 A **slop leak** is internal commentary that reaches the default screen without
 helping the reader interpret a value, make a decision, or take an action.
-Calculation narration, raw source names, repeated date ranges, and boilerplate
-under a self-explanatory heading are common examples.
+Calculation narration, raw source names, raw URLs and route paths used as
+labels, `key: value` lines dumped from a record, repeated date ranges, and
+boilerplate under a self-explanatory heading are common examples.
 
 Give each visible element a job. Keep the label, value, unit, period, and any
 caveat that changes how the value should be used. Put useful supporting evidence
@@ -166,7 +167,28 @@ serves neither audience.
 See [Concise copy and slop leaks](guidelines.md#concise-copy-and-slop-leaks) for
 placement examples and the rendered review check.
 
-## 10. Tokens carry opinions, docs carry reasons
+## 10. A record reads in the order it is used
+
+A person opens one record to learn what it is, where it stands and what is
+expected of them next, and only then to dig into details and history. The
+screen keeps that order on a page, in a dialog and in a pane: the way back,
+the name, one state, the single next step with its control, the facts, then
+sections and history. Three consequences do most of the work:
+
+- **Once.** A fact, a count, the next step and a control each appear in one
+  place. A header that says "Next action" above an Overview that says it
+  again, or a "Mark sponsored" button beside a "Sponsored" checkbox, makes
+  the reader check whether the two differ.
+- **One weight is no hierarchy.** Five chips, a select and three buttons in
+  one strip give the reader nothing to start from. One state badge, one
+  filled button, and the rest quieter or behind a named disclosure.
+- **Destructive is out of reach of a slip.** Delete never shares a row with
+  Edit; it sits in the More menu and confirms.
+
+[Record detail](record-detail.md) is the binding pattern, with the container
+rule (page, dialog or pane), the width rule and the review checklist.
+
+## 11. Tokens carry opinions, docs carry reasons
 
 The JSON says what is allowed; these principles say why. When a request fights
 a token, resolve it here first — and if the principle loses, change the

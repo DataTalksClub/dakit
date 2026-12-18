@@ -111,6 +111,7 @@ js/
   collection.js            collection header & keyboard shortcut ('c') helpers
   device-code.js           device-login code normalize/format (ES module)
   avatar.js                initials + optional photo avatar (ES module)
+  record.js                record detail: head, next step, facts, disclosures, More menu
 skills/
   dakit-usage/SKILL.md     token rules, spacing scale, and component usage guidance
   mobile-first/SKILL.md    375px-first layout, 44px touch targets, responsive patterns

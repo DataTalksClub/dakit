@@ -19,6 +19,7 @@
 <script src="dist/tabs.js" defer></script>
 <script src="dist/tag-input.js"></script>
 <script src="dist/collection.js"></script>
+<script src="dist/record.js"></script>
 <style>
   /* Showcase chrome only; everything below demonstrates the system itself. */
   .page { max-width: var(--dk-size-content-max); margin: 0 auto; padding: var(--dk-space-7) var(--dk-space-6) var(--dk-space-8); display: grid; gap: var(--dk-space-7); }
@@ -263,6 +264,62 @@
         document.querySelector("[data-demo-collection-empty-action]").append(dakitCollection.createButton({
           label: "Add the first webhook", variant: "secondary", shortcut: false, onClick: say("Add the first webhook clicked"),
         }));
+      })();
+    </script>
+  </section>
+
+  <section id="record">
+    <h2>Record detail</h2>
+    <p class="caption">One record in one order: the way back, what it is, where it stands, the one next step, the facts (once), then sections and history. One filled primary; other actions are secondary, and anything destructive lives in the More menu. Facts move to a second column once the record itself is wide enough. Built by dist/record.js (dakitRecord.headMarkup / nextMarkup / factsMarkup / disclosureMarkup). See docs/record-detail.md.</p>
+    <div class="dk-card" id="demo-record"></div>
+    <p class="dk-muted" data-demo-record-status style="font-size: var(--dk-text-sm)"></p>
+    <script>
+      (function () {
+        var r = dakitRecord;
+        var host = document.getElementById("demo-record");
+        host.innerHTML = r.markup({
+          headHtml: r.headMarkup({
+            back: { label: "Pipeline", href: "#record" },
+            contextHtml: 'Deal · <a href="#record">Northwind Labs</a>',
+            title: "Newsletter slot and two social posts",
+            level: "h3",
+            status: { label: "Invoiced", tone: "info" },
+            facts: [{ text: "€2,400", data: true }, "One-off"],
+            primary: { label: "Edit deal", attributes: 'data-demo-record="edit"' },
+            secondary: [
+              { label: "Log activity", attributes: 'data-demo-record="log"' },
+              { label: "Add person", attributes: 'data-demo-record="person"' },
+              { label: "Export", attributes: 'data-demo-record="export"' },
+              { label: "Delete deal", danger: true, attributes: 'data-demo-record="delete"' },
+            ],
+          }),
+          nextHtml: r.nextMarkup({
+            text: "Send the invoice reminder",
+            meta: "Due 24 Dec · Grace",
+            action: { label: "Open task", attributes: 'data-demo-record="task"' },
+          }),
+          asideHtml: r.sectionMarkup({
+            title: "Details", level: "h4",
+            bodyHtml: r.factsMarkup([
+              ["Invoice", "INV-0042, sent, due 24 Dec"],
+              ["Contract", "Signed"],
+              ["Last touch", "16 Oct"],
+              ["Signed SoW", { html: '<a href="#record">Statement of Work</a>' }],
+              ["Payment timing", ""],
+            ]),
+          }),
+          mainHtml: r.sectionMarkup({
+            title: "Deliverables", level: "h4",
+            bodyHtml: '<table class="dk-table"><tbody><tr><td>Newsletter slot</td><td class="dk-mono">24 Aug</td></tr><tr><td>Social post</td><td class="dk-mono">27 Aug</td></tr></tbody></table>',
+          }) + '<div class="dk-disclosures">' +
+            r.disclosureMarkup({ title: "Activity", meta: "Last: reply received 16 Oct", bodyHtml: "<p>16 Oct: reply received. 2 Oct: proposal sent.</p>" }) +
+            r.disclosureMarkup({ title: "Company", meta: "Northwind Labs, sponsor", bodyHtml: "<p>Two earlier deals, both closed.</p>" }) +
+            "</div>",
+        });
+        host.addEventListener("click", function (event) {
+          var action = event.target.closest("[data-demo-record]");
+          if (action) document.querySelector("[data-demo-record-status]").textContent = action.getAttribute("data-demo-record") + " clicked";
+        });
       })();
     </script>
   </section>

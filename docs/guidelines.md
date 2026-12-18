@@ -44,7 +44,10 @@ card are separated by `space-4` (16px), cards themselves must be separated by at
 least `space-5` or `space-6` (20–24px) so the eye reads groups effortlessly.
 
 - Page content maxes out at `--dk-size-content-max` and centers; dense
-  operational screens may use the full width when the data needs it.
+  operational screens may use the full width when the data needs it. "The
+  data needs it" means a table or board with many columns. Prose, a facts
+  list (`.dk-dl`) and a one-record view never do: they stop at
+  `--dk-size-measure`, however wide the window is.
 - Shell widths: `--dk-size-sidebar` (240), `--dk-size-rail` (56),
   `--dk-size-topbar` (48); popovers `--dk-size-menu` (256) and
   `--dk-size-panel` (384); reading/queue surfaces `--dk-size-measure` (896);
@@ -94,6 +97,10 @@ fill, an optional `.dk-count` inside. Never a row of separate pill buttons
 or an underline. Use `role="radiogroup"` for a filter, `role="tablist"` for
 in-page views, a `<nav>` of links with `aria-current` for routes.
 
+One tab bar per screen. A view opened from a tabbed surface (a record, an
+editor) replaces that surface's heading and tabs and carries its own way
+back; it does not put a second tab bar under the first.
+
 ### Dialogs
 
 `<dialog class="dk-dialog">` with `.dk-dialog__head`, `.dk-dialog__body`,
@@ -101,7 +108,10 @@ in-page views, a `<nav>` of links with `aria-current` for routes.
 `--dk-dialog-width` rather than `width`, so the phone sheet still wins. The body scrolls; head and foot stay. The foot puts the
 primary at the end with Cancel before it; a destructive action goes first
 and is pushed to the start (`margin-right: auto`). At ≤820px a dialog is a
-full-screen sheet with the foot pinned to the bottom.
+full-screen sheet with the foot pinned to the bottom. That foot is for a
+form or a confirmation. A dialog that shows a record follows
+[Record detail](record-detail.md): its actions sit in the record head, and
+a destructive one sits in the More menu.
 
 Load `dist/dialogs.js` once per page and the backdrop dismisses the dialog:
 a click on the dialog element itself (only the backdrop can produce one,
@@ -249,6 +259,29 @@ list repeating table columns and internal calculation definitions, a `<details>`
 block on a self-explanatory metric, or a warning whose body lists diagnostic
 ranges with no fix.
 
+## Record detail
+
+A view of one record (a deal, a card, a task, a transaction) follows
+[Record detail](record-detail.md) and is built with `dist/record.js`. The
+short form:
+
+- **Order:** the way back, the name, one state badge with up to three plain
+  facts, the actions, the next step (`.dk-next`), the facts (`.dk-dl`), the
+  sections, then closed disclosures (`.dk-disclosure`) and history.
+- **Container:** a page for a destination, a dialog for a record opened
+  from a list and closed again, a split pane for moving through many. One
+  container per kind of record. The record owns its canvas: no parent
+  heading or tab bar above it, no boxed inner scroller.
+- **Actions:** one filled primary, at most two secondary, the rest in the
+  More menu. Destructive actions are menu items in danger text, last, and
+  they confirm.
+- **Once:** the next step, every fact, every count and every control
+  appears in one place.
+- **Named links:** never a URL or route path as a label.
+- **Width:** the reading column stops at `--dk-size-measure`; with
+  `.dk-record--aside` the facts take a `--dk-size-split-list` column when
+  the record is at least 1040px wide.
+
 ## Typography
 
 Dakit uses **at most 4 type sizes** and **2 font weights** (`--dk-weight-regular`
@@ -309,9 +342,15 @@ Dakit uses **at most 4 type sizes** and **2 font weights** (`--dk-weight-regular
 ## Buttons
 
 - One primary (`--primary`) action per view. Everything else is
-  `--secondary`; destructive actions are `--danger` and live away from the
-  primary. Sizes: `--sm` in toolbars and tables, default in forms,
+  `--secondary`. Sizes: `--sm` in toolbars and tables, default in forms,
   `--lg` for page-level actions.
+- A destructive action is never a neighbour of the primary. On a record it
+  is a `.dk-menu__item--danger` in the More menu ([Record detail](record-detail.md));
+  in a form dialog it is a `--danger` button pushed to the start of the
+  foot; on a row it is behind the row's menu or a confirmation. The button
+  that confirms a destructive step is `--danger`, never `--primary`.
+- Two controls that set the same thing are a bug. Keep the one in the
+  place the reader looks first and delete the other.
 - Disabled is one role-based treatment for every variant: `--dk-bg-muted`
   fill, `--dk-text-muted` text, 1px `--dk-border-default`, no hover, no
   opacity. Opacity over the accent read as an enabled variant in dark, and a
@@ -340,8 +379,8 @@ direct primary control that operates on the section. Links such as
 1. **The page header is for orientation, not actions.** `.dk-page-header`
    holds the title, the description and, at most, page-scoped view
    switches. Create, refresh and export never sit in its top-right corner.
-   A record's detail page may keep actions on that record (Mark done, Edit)
-   there.
+   A record's detail view keeps the actions on that record (Mark done,
+   Edit) in its head, in the slots [Record detail](record-detail.md) names.
 2. **A create action belongs to the collection it creates into.** Put it in
    that collection's header, right after the title (`Schedules [+ New
    schedule] ... 7 schedules`). For a board or table, put it in the toolbar
@@ -360,7 +399,7 @@ direct primary control that operates on the section. Links such as
 6. **Recovery actions live where the failure is shown.** An unavailable
    state carries its own "Try again"; it is not a page-level Refresh.
 7. **Destructive actions never share the create slot.** They go on rows, in
-   a selection bar or on the detail page, with confirmation.
+   a selection bar or in the detail view's More menu, with confirmation.
 8. **Keyboard: `c` presses the page's one create button.** That button
    carries `data-dk-create`, `aria-keyshortcuts="c"` and a title ending in
    "(C)". The shortcut is ignored while the user is typing, with a modifier
@@ -402,6 +441,10 @@ direct primary control that operates on the section. Links such as
   `--dk-radius-full` for circular geometry where roundness is the affordance:
   `.dk-avatar`, `.dk-dot`, `.dk-spinner`, `.dk-switch`, and overlaid icon
   unread counts (`.dk-icon-button > .dk-count`).
+- **A badge is for state.** One per row or record, in the tone the state
+  means. A date, a count, an owner or a template name is plain text; a
+  control (a select, a toggle) is a control. If a strip holds more than two
+  badges, some of them are facts and belong in a `.dk-dl`.
 - **Dividers only where justified.** Separate sections, headings, and facts
   lists (`.dk-dl`) with whitespace (`--dk-space-*`, `--dk-gap-*`), not rules.
   Never draw a bottom border under page or section headings. Use 1px neutral
@@ -417,6 +460,9 @@ direct primary control that operates on the section. Links such as
   Labels are sentence case.
 - Quantities, timings, IDs, and anything copy-pasteable render in
   `dk-mono`/`--dk-font-mono`.
+- Read-only values are a facts list (`.dk-dl`), label beside value, within
+  the measure. Drop a fact that has no value instead of showing an empty
+  cell, and link by name ("Signed Statement of Work"), not by URL.
 - Mono is for machine values only (ids, timestamps, durations, expressions,
   tokens). Labels, prose, counts, headings and dialog titles are sans. Only
   400/500 ship for IBM Plex Mono, and the font face maps `weight-bold` (700)

@@ -63,6 +63,11 @@ layer after `dist/dakit.css`.
 - **App shell & list–detail:** `.dk-shell` (`dist/shell.js`) for 4+ route apps
   or `.dk-shell--topbar` for 2–3 routes; `.dk-split` (`dist/split.js`) for
   master-detail views.
+- **One record (deal, card, task, transaction):** `.dk-record` built with
+  `dist/record.js` (`dakitRecord.headMarkup`, `nextMarkup`, `factsMarkup`,
+  `disclosureMarkup`), per `docs/record-detail.md`: one primary, destructive
+  actions in the More menu, the next step once, facts once, secondary
+  material in closed `.dk-disclosure` rows.
 - **Empty & error states:** always provide `.dk-empty` with explanation + next
   action, and inline `.dk-callout--danger` / field errors with a retry action.
 - **Prevent slop leaks:** default screens show what the reader needs to
