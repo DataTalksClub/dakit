@@ -1,4 +1,4 @@
-/* dakit 0.2.0 55fdc89 */
+/* dakit 0.2.0 ea9e222 */
 /* dakit record detail (docs/record-detail.md): one record on a page, in a
    dialog body or in a split detail pane, always in the same order: the way
    back, what it is, where it stands, the one next step, the facts, then
