@@ -45,6 +45,7 @@
   .type-specimen > div { display: flex; align-items: baseline; gap: var(--dk-space-4); padding: var(--dk-space-2) 0; }
   .type-specimen code { width: 130px; flex: none; background: none; padding: 0; color: var(--dk-text-muted); }
   .field-demo { display: grid; gap: var(--dk-space-1); max-width: 320px; }
+  .demo-paper { display: grid; place-items: center; color: var(--dk-text-muted); }
   legend, .caption { color: var(--dk-text-muted); font-size: var(--dk-text-sm); margin-bottom: var(--dk-space-2); }
 </style>
 </head>
@@ -319,6 +320,54 @@
         host.addEventListener("click", function (event) {
           var action = event.target.closest("[data-demo-record]");
           if (action) document.querySelector("[data-demo-record-status]").textContent = action.getAttribute("data-demo-record") + " clicked";
+        });
+      })();
+    </script>
+  </section>
+
+  <section id="record-review">
+    <h2>Record checked against a document</h2>
+    <p class="caption">Values read from a document are edited in a .dk-form-grid and checked beside the document: once the record is 1040px wide the document takes a sticky column, below that a button opens it. A missing value is flagged in its label, a value to check carries one line under it, and the Next band counts what is left and reaches the first one. See docs/record-detail.md, rules 32 to 39.</p>
+    <div id="demo-record-review"></div>
+    <script>
+      (function () {
+        var r = dakitRecord;
+        function field(label, control, flag, hint, wide) {
+          return '<label class="dk-field' + (wide ? " dk-field--wide" : "") + '"><span class="dk-label">' + label +
+            (flag ? ' <span class="dk-field__flag">' + flag + "</span>" : "") + "</span>" + control +
+            (hint ? '<span class="dk-hint dk-hint--warning">' + hint + "</span>" : "") + "</label>";
+        }
+        document.getElementById("demo-record-review").innerHTML = r.markup({
+          documentLabel: "Invoice PDF",
+          documentHtml: '<div class="demo-paper">Invoice PDF</div>',
+          headHtml: r.headMarkup({
+            back: { label: "Bookkeeping", href: "#record-review" },
+            context: "Invoice",
+            title: "Northwind Hosting",
+            level: "h3",
+            status: { label: "To review", tone: "info" },
+            facts: [{ text: "1,190.00 EUR", data: true }],
+            secondary: [{ label: "Open PDF" }],
+            more: [{ label: "Reject invoice…", danger: true }],
+          }),
+          nextHtml: r.nextMarkup({
+            text: "1 value still needed",
+            meta: "Verifying publishes the invoice.",
+            action: { label: "Go to Date paid", attributes: "data-demo-review-go" },
+          }),
+          mainHtml: r.sectionMarkup({
+            title: "Invoice", level: "h4",
+            bodyHtml: '<div class="dk-form-grid">' +
+              field("Provider", '<input class="dk-input" value="Northwind Hosting">', "", "", true) +
+              field("Invoice number", '<input class="dk-input dk-mono" value="INV-0412">') +
+              field("Date sent", '<input class="dk-input" type="date" value="2026-12-01">') +
+              field("Amount", '<input class="dk-input dk-mono" value="1190.00">', "", "Two readings of the PDF disagree on this value.") +
+              field("Date paid", '<input class="dk-input" type="date" data-demo-review-first>', "needed") +
+              "</div>",
+          }),
+        });
+        document.querySelector("[data-demo-review-go]").addEventListener("click", function () {
+          document.querySelector("[data-demo-review-first]").focus();
         });
       })();
     </script>

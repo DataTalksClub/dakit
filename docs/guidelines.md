@@ -458,6 +458,12 @@ direct primary control that operates on the section. Links such as
   under fields:** omit `.dk-hint` whenever the label is self-explanatory; add
   `.dk-hint` only for non-obvious format, syntax, or side-effect constraints.
   Labels are sentence case.
+- Several short values edited together go in a `.dk-form-grid` of
+  `.dk-field`s: two across, one column when narrow, `.dk-field--wide` for a
+  long value. Say what a field still needs once, at the field:
+  `.dk-field__flag` in the label for a missing value, `.dk-hint--warning`
+  under the control for a value to check. See
+  [Record detail](record-detail.md#a-record-that-is-edited).
 - Quantities, timings, IDs, and anything copy-pasteable render in
   `dk-mono`/`--dk-font-mono`.
 - Read-only values are a facts list (`.dk-dl`), label beside value, within

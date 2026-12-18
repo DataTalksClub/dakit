@@ -255,3 +255,37 @@ test('arrange() moves a destructive or third secondary action into the menu', as
   assert.deepEqual(slots, ['A', ['B', 'C'], ['D', 'E', 'Kill', 'Drop']]);
   await page.close();
 });
+
+test('a record checked against a document: the document beside it when wide, a two-column form, one column and no document on a phone', async (t) => {
+  const page = await open(t, { width: 1680, height: 900 });
+  if (!page) return;
+  const read = () => page.evaluate(() => {
+    const record = document.querySelector('#demo-record-review .dk-record');
+    const box = (sel) => record.querySelector(sel).getBoundingClientRect();
+    const fields = [...record.querySelectorAll('.dk-form-grid > .dk-field')].map((f) => f.getBoundingClientRect());
+    return {
+      doc: getComputedStyle(record.querySelector('.dk-record__document')).display,
+      docLeft: box('.dk-record__document').left, columnRight: box('.dk-record__column').right,
+      docHeight: box('.dk-record__document').height, viewport: innerHeight,
+      wideSpans: Math.round(fields[0].width) === Math.round(box('.dk-form-grid').width),
+      sameRow: fields[1].top === fields[2].top,
+      flags: record.querySelectorAll('.dk-field__flag').length, hints: record.querySelectorAll('.dk-hint--warning').length,
+      primary: record.querySelectorAll('.dk-button--primary').length,
+      overflow: document.documentElement.scrollWidth > innerWidth,
+    };
+  });
+  const wide = await read();
+  assert.notEqual(wide.doc, 'none', 'the document column shows on a wide record');
+  assert.ok(wide.docLeft >= wide.columnRight, 'the document sits beside the record');
+  assert.ok(wide.docHeight <= wide.viewport, 'the document is never taller than the viewport');
+  assert.ok(wide.wideSpans && wide.sameRow, 'a wide field takes the row, short fields sit two across');
+  assert.deepEqual([wide.flags, wide.hints, wide.primary], [1, 1, 0], 'one flag, one hint, no filled button while a value is missing');
+  await page.click('#demo-record-review [data-demo-review-go]');
+  assert.equal(await page.evaluate(() => document.activeElement.hasAttribute('data-demo-review-first')), true, 'the band reaches the first missing value');
+  await page.setViewportSize({ width: 390, height: 844 });
+  const phone = await read();
+  assert.equal(phone.doc, 'none', 'no document column on a phone');
+  assert.equal(phone.sameRow, false, 'one column on a phone');
+  assert.equal(phone.overflow, false);
+  await page.close();
+});

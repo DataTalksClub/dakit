@@ -23,6 +23,7 @@ step, or shows the same step in two places, has the order wrong.
 
 ```
 article.dk-record[.dk-record--aside]         reading column; --aside adds the facts column
+                                             (--document: rule 37, the record beside its document)
 ├ header.dk-record__head
 │ ├ a.dk-record__back                        the way back, named after where it goes ("Pipeline")
 │ └ div.dk-record__bar
@@ -186,6 +187,45 @@ host.innerHTML = dakitRecord.markup({
 27. **Nothing runs off the right edge**, at any width. Long titles, URLs
     and ids wrap (`overflow-wrap: anywhere`).
 
+### A record that is edited
+
+32. **Editable values are a `.dk-form-grid`** of `.dk-field`s: label above
+    the control, two across, one column when a column would get narrower
+    than `--dk-form-grid-min`. A long value (a name, a description) takes
+    the row with `.dk-field--wide`. Controls keep their default size; the
+    form does not stretch past the reading column.
+33. **A value shown as an input is not also a head fact.** While the record
+    is edited the head keeps what identifies it (name, state, the amount);
+    what the form holds is said by the form. Once the record is read-only
+    the same values become a `.dk-dl`, never disabled inputs.
+34. **What a field still needs is said once, at the field**, in words: a
+    `.dk-field__flag` in the label ("needed") for a value that blocks the
+    next step, a `.dk-hint--warning` under the control for a value to
+    check, with the reason ("Two readings of the PDF disagree"). No summary
+    box above the form repeats it, and no code from the server
+    (`missing:vatRate`) reaches the screen.
+35. **The Next band counts what is left and leads to it**: "3 values still
+    needed" with a secondary button that focuses the first one. It does not
+    list them, and it does not show a disabled primary. The filled button
+    (`Verify and publish`) takes that place when nothing is left.
+36. **Rarely edited groups are disclosures**, and a closed row that holds
+    a value the record still needs opens.
+
+### A record checked against a document
+
+37. **Values read from a document are checked beside it.** Pass
+    `documentHtml` (a frame showing the PDF or scan) to `dakitRecord.markup`:
+    the record becomes `.dk-record--document` and the document takes a
+    column beside the whole record once the record is at least 1040px
+    wide, sticky and one viewport tall, so the values scroll and the page
+    they are compared with stays. This is the one framed scroller a record
+    page may hold (rule 3): it is the document's own viewer.
+38. **Below that width the document is not shown**; the head keeps one
+    secondary button that opens it (`Open PDF`). Load the document only
+    when its column is displayed.
+39. **The document column is not a second record**: no heading, actions or
+    facts in it. If it cannot be shown it says so and offers Retry there.
+
 ### States
 
 28. **Loading is destination-shaped and happens once.** Show the record's
@@ -268,4 +308,7 @@ Open the populated record at 390, 1440 and 1920 and check:
 - The contents (tasks, lines) are reachable without scrolling past
   metadata; reference material is closed and named.
 - No sideways scroll, no inner scroll box, nothing wider than the measure
-  plus the facts column.
+  plus the facts column (a document column is the one exception, rule 37).
+- An edited record: each gap is marked once at its field, in words; the
+  Next band gives the count and reaches the first one; one filled button
+  appears when nothing is left.
