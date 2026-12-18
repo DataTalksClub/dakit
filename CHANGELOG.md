@@ -46,6 +46,10 @@ others) should apply the following token and CSS migrations when upgrading:
 - Record detail: the More menu of a short action row at the record's start
   (wrapped under the title on a phone) opens from the row's start, so it no
   longer runs off the record's edge.
+- Record detail: the way back built with the DOM twin (`dakitRecord.head`)
+  shows its chevron (it was unsized inside its wrapper), and a state badge
+  with no status tone on the state line keeps a neutral `--dk-bg-muted` fill
+  instead of reading as indented text.
 
 - `--ignore <path>` (repeatable) on `check-borders.mjs`, `check-colors.mjs` and
   `check-scale.mjs`: an explicit exemption for a file or directory, resolved

@@ -104,7 +104,7 @@ host.innerHTML = dakitRecord.markup({
    state means (principle 2). A second badge only for an exception the
    reader must act on (Overdue, Blocked, Do not contact). Everything else
    on the state line is plain text: at most three facts, machine values in
-   mono. A row of five chips is a fact list wearing costumes; move it to
+   mono. A state with no status tone (Booked, Skipped) keeps a neutral fill. A row of five chips is a fact list wearing costumes; move it to
    the facts.
 
 ### Actions

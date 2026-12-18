@@ -189,6 +189,12 @@ test('the DOM twins build the same anatomy without parsing markup', async (t) =>
     const r = dakitRecord;
     const clicked = [];
     const select = document.createElement('select');
+    const paged = r.head({ back: { label: 'Podcast', href: '#record' }, title: 'Synthetic episode', status: { label: 'Booked' } });
+    const page = r.record({ head: paged });
+    document.body.append(page);
+    const chevron = page.querySelector('.dk-record__back svg').getBoundingClientRect();
+    const neutral = getComputedStyle(page.querySelector('.dk-record__state .dk-badge')).backgroundColor;
+    page.remove();
     const head = r.head({
       context: ['Podcast card'], status: { label: 'Parked', tone: 'info' }, facts: ['24 Mar'], controls: [select],
       secondary: [{ label: 'Resume', onClick: () => clicked.push('resume') }],
@@ -206,6 +212,7 @@ test('the DOM twins build the same anatomy without parsing markup', async (t) =>
     node.querySelector('.dk-menu__item--danger').click();
     const out = {
       clicked, menuOpen, menuClosed: node.querySelector('.dk-menu').hidden,
+      chevron: [chevron.width, chevron.height], neutral,
       noTitle: node.querySelector('.dk-record__title') === null,
       firstAction: node.querySelector('.dk-record__actions').firstElementChild.tagName,
       aside: node.classList.contains('dk-record--aside'),
@@ -219,6 +226,8 @@ test('the DOM twins build the same anatomy without parsing markup', async (t) =>
     return out;
   });
   assert.deepEqual(g.clicked, ['resume', 'task', 'delete']);
+  assert.deepEqual(g.chevron, [16, 16], 'the way back shows its chevron');
+  assert.notEqual(g.neutral, 'rgba(0, 0, 0, 0)', 'a state with no tone keeps a neutral fill');
   assert.equal(g.menuOpen, true);
   assert.equal(g.menuClosed, true, 'choosing an item closes the menu');
   assert.equal(g.noTitle, true, 'a dialog record leaves the title to the dialog head');
