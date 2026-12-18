@@ -241,6 +241,24 @@ test('the DOM twins build the same anatomy without parsing markup', async (t) =>
   await page.close();
 });
 
+test('the DOM twin builds a record beside its document, and a Document passed as `document` is not mistaken for one', async (t) => {
+  const page = await open(t);
+  if (!page) return;
+  const built = await page.evaluate(() => {
+    const paper = document.createElement('iframe');
+    const beside = dakitRecord.record({ document, head: dakitRecord.head({ title: 'A' }), documentContent: paper, documentLabel: 'Invoice PDF' });
+    const plain = dakitRecord.record({ document, head: dakitRecord.head({ title: 'B' }) });
+    return {
+      beside: [beside.className, beside.firstElementChild.className, beside.querySelector('.dk-record__document').getAttribute('aria-label'),
+        beside.querySelector('.dk-record__column > .dk-record__head') !== null, beside.querySelector('.dk-record__document > iframe') !== null],
+      plain: [plain.className, plain.firstElementChild.className],
+    };
+  });
+  assert.deepEqual(built.beside, ['dk-record dk-record--document', 'dk-record__review', 'Invoice PDF', true, true]);
+  assert.deepEqual(built.plain, ['dk-record', 'dk-record__head']);
+  await page.close();
+});
+
 test('arrange() moves a destructive or third secondary action into the menu', async (t) => {
   const page = await open(t);
   if (!page) return;

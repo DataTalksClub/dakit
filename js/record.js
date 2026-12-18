@@ -456,7 +456,9 @@
     var o = options || {};
     var doc = docOf(o);
     var aside = list(o.aside);
-    var papers = list(o.document);
+    // `document` is the Document to build in; the document shown beside the
+    // record is `documentContent` (a node or nodes).
+    var papers = list(o.documentContent);
     var node = el(doc, "article", "dk-record" + (aside.length ? " dk-record--aside" : "") + (papers.length ? " dk-record--document" : "") + (o.className ? " " + o.className : ""));
     setAttrs(node, o.attrs);
     var column = node;
