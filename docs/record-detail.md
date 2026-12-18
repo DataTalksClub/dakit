@@ -219,7 +219,10 @@ host.innerHTML = dakitRecord.markup({
     column beside the whole record once the record is at least 1040px
     wide, sticky and one viewport tall, so the values scroll and the page
     they are compared with stays. This is the one framed scroller a record
-    page may hold (rule 3): it is the document's own viewer.
+    page may hold (rule 3): it is the document's own viewer. Where the
+    page's scroller has padding of its own, set
+    `--dk-record-document-inset` and `--dk-record-document-offset` on the
+    record so the column fits the first screen.
 38. **Below that width the document is not shown**; the head keeps one
     secondary button that opens it (`Open PDF`). Load the document only
     when its column is displayed.

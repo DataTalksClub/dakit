@@ -1216,7 +1216,9 @@
 /* A record checked against a document (an invoice against its PDF): the
    document takes a column beside the whole record once the record is wide
    enough, stays in view while the values scroll, and is not shown below
-   that width, where a button opens it instead. */
+   that width, where a button opens it instead. A scroller with its own
+   padding sets --dk-record-document-inset (the gap kept above and below
+   while stuck) and --dk-record-document-offset (what else to leave free). */
 .dk-record--document { max-width: calc(var(--dk-size-measure) * 2); }
 .dk-record__review { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--dk-gap-section); min-width: 0; }
 .dk-record__column { display: grid; align-content: start; gap: var(--dk-gap-section); min-width: 0; max-width: var(--dk-size-measure); }
@@ -1224,11 +1226,10 @@
 @container dk-record (min-width: 1040px) {
   .dk-record--document .dk-record__review { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); }
   .dk-record--document .dk-record__document {
-    --dk-record-document-inset: var(--dk-space-4);
     position: sticky;
-    top: var(--dk-record-document-inset);
+    top: var(--dk-record-document-inset, var(--dk-space-4));
     display: grid;
-    height: calc(100dvh - var(--dk-record-document-inset) * 2 - var(--dk-record-document-offset, 0px));
+    height: calc(100dvh - var(--dk-record-document-inset, var(--dk-space-4)) * 2 - var(--dk-record-document-offset, 0px));
     min-width: 0;
     overflow: hidden;
     border: 1px solid var(--dk-border-default);
