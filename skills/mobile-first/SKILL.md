@@ -29,13 +29,25 @@ then enhanced for larger viewports (`> 820px`).
 
 At `<= 820px` or on coarse pointers (`(pointer: coarse)`):
 
-- Every interactive control (`.dk-button`, `.dk-input`, `.dk-select`,
-  `.dk-textarea`, `.dk-tabs` segments, icon buttons, nav links) must be at
-  least `44px` (`--dk-size-touch`) tall.
+- Every interactive control offers a target of at least `44px`
+  (`--dk-size-touch`). The rule is about the **target, not the shape**.
+- A control that is a box (`.dk-button`, `.dk-input`, `.dk-select`,
+  `.dk-textarea`, `.dk-tabs` segments, icon buttons, nav rows) is `44px` tall;
+  the kit does that.
+- A control that is not a box keeps its size and gets a hit area: `.dk-hit`
+  on a link in a row, a small icon button or a bare checkbox, or
+  `.dk-hit-links` on a region for every classless link in it. **Never** give a
+  link `min-height: 44px` or block padding, and never apply a 44px floor to
+  the title button of a list row: that turns links into tall bordered boxes
+  and makes rows uneven. The row carries the 44px through its padding.
+- Typed text is `--dk-text-lg` (16px) in fields on touch, so focusing one
+  does not zoom the page on iOS. The kit does that for `.dk-input`,
+  `.dk-select`, `.dk-textarea` and the shell search.
 - Checkboxes and radios keep their compact visual box, wrapped inside
   `label.dk-check` so the full label provides a `44px` tap target.
-- Keep at least `--dk-space-2` (8px) or `--dk-gap-control` (12px) between
-  adjacent tap targets to prevent mis-taps.
+- A hit area never covers another target's shape. Rows of targets are 44px
+  apart; two targets stacked in one row shift their areas apart with
+  `--dk-hit-x` / `--dk-hit-y`.
 
 ## 3. Navigation, dialogs & splits on phone
 

@@ -72,7 +72,9 @@ select:not([multiple]) {
 }
 
 a { color: var(--dk-text-link); }
+@media (hover: hover) {
 a:hover { color: var(--dk-text-link-hover); }
+}
 
 h1, h2, h3, h4, p { margin: 0; }
 h1 { font-size: var(--dk-text-xl); font-weight: var(--dk-weight-regular); line-height: var(--dk-leading-tight); color: var(--dk-text-heading); }
@@ -84,8 +86,13 @@ strong { font-weight: var(--dk-weight-bold); }
 
 /* Quantities, timings, IDs, code: mono so data reads as data, not prose. */
 code, kbd, samp { font-family: var(--dk-font-mono); font-size: 0.92em; background: var(--dk-bg-inset); padding: 1px 5px; border-radius: var(--dk-radius-sm); }
-/* An inline command or ID is one chip; it never splits across lines. */
+/* An inline command or ID is one chip; it never splits across lines. On a
+   phone a chip longer than the line would widen the page, so there it may
+   break, and each piece keeps the chip's padding and fill. */
 :not(pre) > code { white-space: nowrap; }
+@media (max-width: 820px) {
+  :not(pre) > code { white-space: normal; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+}
 
 ::selection { background: var(--dk-selection); }
 

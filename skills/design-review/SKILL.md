@@ -79,8 +79,12 @@ node scripts/check-slop.mjs css js <app-paths>
 ### Mobile-first (`375x844`)
 - [ ] **Zero horizontal overflow:** `document.documentElement.scrollWidth <= window.innerWidth`
   at `375px`. Long IDs, URLs, and tables wrap or scroll within their own container.
-- [ ] **44px touch targets:** every button, input, select, tab, nav item, and
-  checkbox (`label.dk-check`) is at least `44px` (`--dk-size-touch`) tall.
+- [ ] **44px touch targets:** every control offers a 44px (`--dk-size-touch`)
+  target. Boxes (button, input, select, tab, nav item) are 44px tall; links
+  in rows, small icons and bare checkboxes keep their shape and carry a hit
+  area (`.dk-hit`, `.dk-hit-links`, `label.dk-check`). Reject a link grown
+  into a 44px box, a row twice as tall as its neighbours, and a one-line
+  title floating in an empty band. Fields are typed at 16px.
 - [ ] **Readable text:** no text smaller than `12px` (`--dk-text-sm`); body copy
   is `14px` (`--dk-text-body`).
 

@@ -16,9 +16,16 @@ enhancements above `820px`:
 - **Zero horizontal overflow.** No element may widen the document beyond `100vw`
   at 375px. Long URLs, IDs, and code chips wrap or scroll inside their own
   container (`overflow-x: auto` on code blocks and wide tables; never on `body`).
-- **44px touch targets.** Every interactive control (buttons, inputs, selects,
-  tabs, nav links, checkboxes via `label.dk-check`) must be at least
-  `--dk-size-touch` (44px) tall on coarse pointers and viewports `≤ 820px`.
+  An inline `code` chip stays whole on a wide screen; at `≤ 820px` it may
+  break, so a long command in a sentence cannot widen the page. When the page
+  scrolls inside the shell's `main`, measure `main.scrollWidth` too: the
+  document can be exactly as wide as the screen while `main` scrolls sideways.
+- **44px touch targets.** Every interactive control must offer a target of
+  at least `--dk-size-touch` (44px) on coarse pointers and viewports
+  `≤ 820px`. The rule is about the target, not the shape: a control that is
+  a box (button, input, select, tab, nav row) is 44px tall; a control that
+  is not (a link in a row, a small icon, a checkbox) keeps its size and gets
+  a hit area around it. See "Touch".
 - **Safe action wrapping.** Toolbars and button clusters wrap cleanly; primary
   actions stay easy to reach without floating action buttons.
 
@@ -129,8 +136,66 @@ cancel, and the error toast with Retry. See `docs/dialog-loading.md`.
 ### Touch
 
 At ≤820px or on a coarse pointer, `.dk-button`, `.dk-input`, `.dk-select`
-and `.dk-textarea` grow to `--dk-size-touch` (44). Checkboxes keep their
-16px look; wrap them in `label.dk-check` so the label is the 44px target.
+and `.dk-textarea` grow to `--dk-size-touch` (44), and what is typed in them
+is `--dk-text-lg` (16px), because iOS zooms the page when a focused field is
+set smaller. Checkboxes keep their 16px look; wrap them in `label.dk-check`
+so the label is the 44px target.
+
+**The target is 44px. The shape is whatever the design made it.** "44px
+touch targets" applied as "make every interactive element 44px tall" is how
+a phone screen breaks: a `Deal` link in a table row becomes a tall bordered
+box, the row it sits in grows to twice the height of its neighbours, and a
+one-line title floats in a band of empty space. Decide per control:
+
+| The control is | On touch |
+| --- | --- |
+| a box already: button, input, select, tab, nav row, disclosure row | 44px tall (the kit does it) |
+| the row itself (a list row that opens its record) | the row is at least 44px through its padding; the text in it keeps its line |
+| a link or a mark inside a row or a sentence, a small icon button, a bare checkbox | its own size, plus the hit area: `.dk-hit` on the control, or `.dk-hit-links` on the region for every classless link in it (a link with a class is a designed control and takes `.dk-hit` itself when it is small) |
+
+The hit area is a centred, invisible `::after` of at least 44×44px. It adds
+no height to the line and no border to the link. Two rules keep it honest:
+
+- **It never covers another target's shape.** Two targets stacked in one
+  row (a card name above a task title) cannot both be 44px tall. Give the
+  row its 44px, let the wide one be a line, and shift the small one's area
+  off its neighbour with `--dk-hit-x` / `--dk-hit-y`.
+- **Rows of targets are 44px apart.** A list of links gets its 44px from the
+  row's padding, so neighbouring areas meet instead of overlapping.
+
+Do:
+
+```html
+<tr>
+  <td>Northwind Labs <a class="dk-hit" href="/deals/7">Deal</a></td>
+  <td class="dk-mono">€2,400</td>
+</tr>
+<main class="dk-hit-links">…every classless link in main gets the area…</main>
+```
+
+```css
+/* The row is the unit. */
+.task-row { padding-block: var(--dk-space-3); }      /* 20px line + 24 = 44 */
+.task-row__title { min-height: 0; }                   /* the button stays a line */
+```
+
+Don't:
+
+```css
+/* Turns every row link into a 44px block and every row into a tall one. */
+main a { min-height: var(--dk-size-touch); }
+main a { padding-block: var(--dk-space-4); }
+main button { min-height: var(--dk-size-touch); }     /* also hits the title button of a row */
+```
+
+**Hover is for pointers that hover.** After a tap a touch screen keeps
+`:hover` on the element until the next tap elsewhere, so a tapped row or
+button would stay filled. Every hover style in the kit sits inside
+`@media (hover: hover)`; write app hover rules the same way.
+
+A blanket floor for real boxes is fine, as long as a surface can opt a
+designed row control out of it with an ordinary selector: write it with
+`:where()` so it carries no specificity of its own.
 
 ### Counts and metrics
 

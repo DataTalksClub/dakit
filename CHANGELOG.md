@@ -6,6 +6,26 @@ in a minor version with migration notes.
 
 ## [0.2.0] - Unreleased
 
+### Added
+
+- **Hit area** (`.dk-hit`, `.dk-hit-links`, `--dk-hit-x`, `--dk-hit-y`): on
+  touch, a link in a row, a small icon button or a bare checkbox keeps its
+  shape and gets a centred, invisible 44×44px target. `docs/guidelines.md`
+  ("Touch") now states the rule as "the target is 44px, the shape is not",
+  with a do and a don't; a 44px `min-height` on links is what turned row
+  links into tall boxes in consuming apps.
+
+### Changed
+
+- Fields (`.dk-input`, `.dk-select`, `.dk-textarea`, the shell search) are
+  typed at `--dk-text-lg` (16px) on touch, so focusing one does not zoom the
+  page on iOS. A toolbar that fitted three 14px selects in one phone row
+  needs a second row.
+- Hover styles apply only inside `@media (hover: hover)`: a tapped row or
+  button no longer keeps its hover fill on a touch screen.
+- An inline `code` chip may break at `≤ 820px`, so a long command in a
+  sentence cannot widen the page; it stays whole above that.
+
 ### Changed (Breaking — migration notes for consuming apps)
 
 Consuming apps (`dapier`, `dataops`, `dataqna`, `relay`, `hub`, `mod`, and

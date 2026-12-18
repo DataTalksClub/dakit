@@ -25,25 +25,38 @@
 .dk-button--lg { height: var(--dk-size-control-lg); padding: 0 var(--dk-space-5); font-size: var(--dk-text-body); }
 
 .dk-button--primary { background: var(--dk-accent-default); color: var(--dk-text-on-accent); }
+@media (hover: hover) {
 .dk-button--primary:hover { background: var(--dk-accent-hover); }
+}
 
 /* Secondary = muted surface + neutral border + primary text (the family
    recipe); quiet controls gain --dk-border-control-hover on hover. */
 .dk-button--secondary { border-color: var(--dk-border-default); background: var(--dk-bg-muted); color: var(--dk-text-primary); }
+@media (hover: hover) {
 .dk-button--secondary:hover { border-color: var(--dk-border-control-hover); background: var(--dk-bg-hover); }
+}
 
 .dk-button--danger { border-color: var(--dk-border-default); background: transparent; color: var(--dk-danger-text); }
+@media (hover: hover) {
 .dk-button--danger:hover { background: var(--dk-danger-bg); }
+}
 
 /* Disabled is one role-based treatment for every variant, so a gated primary
    can't read as an enabled one in either theme: muted fill, muted text
    (contrast-checked as text.muted on bg.muted), neutral border, no hover. */
-.dk-button:disabled,
+.dk-button:disabled {
+  border-color: var(--dk-border-default);
+  background: var(--dk-bg-muted);
+  color: var(--dk-text-muted);
+  cursor: not-allowed;
+}
+@media (hover: hover) {
 .dk-button:disabled:hover {
   border-color: var(--dk-border-default);
   background: var(--dk-bg-muted);
   color: var(--dk-text-muted);
   cursor: not-allowed;
+}
 }
 
 /* --- fields ----------------------------------------------------------------- */
@@ -70,7 +83,9 @@
    inheriting it from the element rule's higher specificity. */
 .dk-select { padding-right: calc(2 * var(--dk-space-3) + 10px); }
 .dk-input::placeholder, .dk-textarea::placeholder { color: var(--dk-text-faint); }
+@media (hover: hover) {
 .dk-input:hover, .dk-select:hover, .dk-textarea:hover { border-color: var(--dk-border-strong); }
+}
 .dk-input:focus-visible, .dk-select:focus-visible, .dk-textarea:focus-visible { outline: 3px solid var(--dk-focus-ring); outline-offset: 2px; }
 
 /* --- cards & surfaces ------------------------------------------------------- */
@@ -146,7 +161,9 @@
   letter-spacing: normal;
   vertical-align: top;
 }
+@media (hover: hover) {
 .dk-table tbody tr:hover :is(th, td) { background: var(--dk-bg-hover); }
+}
 /* Totals read like body cells: primary ink, inherited size, regular weight. */
 .dk-table tfoot :is(th, td) {
   color: var(--dk-text-primary);
@@ -409,6 +426,8 @@
 @media (max-width: 820px), (pointer: coarse) {
   .dk-button, .dk-input, .dk-select { min-height: var(--dk-size-touch); }
   .dk-textarea { min-height: max(76px, var(--dk-size-touch)); }
+  /* Typed text is 16px on a phone: below that, iOS zooms the page on focus. */
+  .dk-input, .dk-select, .dk-textarea { font-size: var(--dk-text-lg); }
   .dk-check { min-width: var(--dk-size-touch); min-height: var(--dk-size-touch); justify-content: center; }
   /* A check with a text label keeps its box at the start of the line. */
   :is(.dk-callout, .dk-auth-card, .dk-menu) .dk-check { justify-content: flex-start; }
@@ -416,6 +435,29 @@
      hit area from 16px inline padding, which doesn't move the line. */
   :is(.dk-auth-page__identity, .dk-auth-card__foot) a { padding-block: var(--dk-space-4); }
   .dk-auth-page__brand { min-height: var(--dk-size-touch); }
+}
+
+/* --- hit area ----------------------------------------------------------------------
+   The target is 44px; the shape does not have to be. A link in a row, a small
+   icon button or a mark at the end of a line keeps its size, and a centred,
+   invisible pseudo-element carries the touch target around it. The box never
+   grows: no min-height on a link, no padding that turns it into a block.
+   .dk-hit marks one control; .dk-hit-links marks a region whose plain
+   (classless) links all get the area. A link with a class is a designed
+   control: its surface decides, and adds .dk-hit where it is small. Two targets
+   stacked in one row cannot both be 44px tall: shift one area off the other
+   with --dk-hit-x / --dk-hit-y so neither covers its neighbour's shape. */
+@media (max-width: 820px), (pointer: coarse) {
+  .dk-hit, .dk-hit-links a:not([class]) { position: relative; }
+  .dk-hit::after, .dk-hit-links a:not([class])::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, var(--dk-size-touch));
+    height: max(100%, var(--dk-size-touch));
+    transform: translate(calc(-50% + var(--dk-hit-x, 0px)), calc(-50% + var(--dk-hit-y, 0px)));
+  }
 }
 
 /* --- form grid ----------------------------------------------------------------- */
@@ -487,8 +529,11 @@
   background: transparent;
   color: var(--dk-text-muted);
 }
-.dk-icon-button:hover,
+
 .dk-icon-button[data-dk-popover-trigger][aria-expanded="true"] { background: var(--dk-bg-hover); color: var(--dk-text-primary); }
+@media (hover: hover) {
+.dk-icon-button:hover { background: var(--dk-bg-hover); color: var(--dk-text-primary); }
+}
 .dk-icon-button--sm { width: 24px; height: 24px; border-radius: var(--dk-radius-sm); }
 .dk-icon-button > svg { width: 20px; height: 20px; }
 .dk-icon-button--sm > svg { width: 16px; height: 16px; }
@@ -596,7 +641,9 @@
 .dk-page-header__main { flex: 1 1 auto; min-width: 0; display: grid; gap: var(--dk-space-1); }
 .dk-page-header__crumb { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dk-space-1); color: var(--dk-text-muted); font-size: var(--dk-text-sm); }
 .dk-page-header__crumb a { color: inherit; text-decoration: none; }
+@media (hover: hover) {
 .dk-page-header__crumb a:hover { color: var(--dk-text-link-hover); text-decoration: underline; }
+}
 .dk-page-header__title { font-size: var(--dk-text-xl); font-weight: var(--dk-weight-regular); line-height: var(--dk-leading-tight); letter-spacing: -0.01em; color: var(--dk-text-heading); overflow-wrap: anywhere; }
 .dk-page-header__title--page { font-size: var(--dk-text-xl); }
 .dk-page-header__subtitle { color: var(--dk-text-muted); font-size: var(--dk-text-body); }
@@ -659,7 +706,9 @@
   text-decoration: none;
   cursor: pointer;
 }
+@media (hover: hover) {
 .dk-tab:hover { background: var(--dk-tabs-hover); color: var(--dk-tabs-hover-text); text-decoration: none; }
+}
 .dk-tab:focus-visible { outline: 2px solid var(--dk-tabs-focus); outline-offset: -2px; }
 .dk-tab:is([aria-current="page"], [aria-selected="true"], [aria-checked="true"], [aria-pressed="true"]) {
   border-color: var(--dk-border-default);
@@ -771,7 +820,9 @@
   text-align: left;
   text-decoration: none;
 }
+@media (hover: hover) {
 .dk-menu__item:hover { background: var(--dk-bg-hover); color: var(--dk-text-primary); }
+}
 .dk-menu__item:focus-visible { outline-offset: -2px; }
 .dk-menu__item > svg { width: 16px; height: 16px; flex: none; color: var(--dk-text-muted); }
 .dk-menu__item > .dk-switch, .dk-menu__item > .dk-kbd, .dk-menu__item > .dk-menu__check { margin-left: auto; }
@@ -781,7 +832,9 @@
 [aria-checked="true"] > .dk-menu__check { visibility: visible; color: currentColor; }
 .dk-menu__item--danger,
 .dk-menu__item--danger > svg { color: var(--dk-danger-text); }
+@media (hover: hover) {
 .dk-menu__item--danger:hover { background: var(--dk-danger-bg); color: var(--dk-danger-text); }
+}
 .dk-menu__label { display: flex; align-items: flex-end; height: 24px; padding: 0 var(--dk-space-2) var(--dk-space-1); color: var(--dk-text-faint); font-size: var(--dk-text-sm); font-weight: var(--dk-weight-regular); letter-spacing: 0.06em; text-transform: uppercase; }
 .dk-menu__sep { height: 0; margin: var(--dk-space-1) 0; border: 0; border-top: 1px solid var(--dk-border-default); }
 .dk-menu__identity { display: grid; gap: 0; padding: var(--dk-space-2); min-width: 0; }
@@ -825,10 +878,14 @@
   background: var(--dk-bg-page);
   cursor: text;
 }
+@media (hover: hover) {
 .dk-tag-input__field:hover { border-color: var(--dk-border-strong); }
+}
 .dk-tag-input__field:has(> .dk-tag-input__input:focus-visible) { outline: 3px solid var(--dk-focus-ring); outline-offset: 2px; }
 .dk-tag-input.is-disabled .dk-tag-input__field { background: var(--dk-bg-muted); cursor: not-allowed; }
+@media (hover: hover) {
 .dk-tag-input.is-disabled .dk-tag-input__field:hover { border-color: var(--dk-border-default); }
+}
 .dk-tag-input__chips { display: contents; margin: 0; padding: 0; list-style: none; }
 .dk-tag-input__chip {
   display: inline-flex;
@@ -862,7 +919,9 @@
   cursor: pointer;
 }
 .dk-tag-input__remove > svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+@media (hover: hover) {
 .dk-tag-input__remove:hover { background: var(--dk-bg-hover); color: var(--dk-text-primary); }
+}
 .dk-tag-input__remove:focus-visible { outline: 3px solid var(--dk-focus-ring); outline-offset: 0; }
 .dk-tag-input__remove:disabled { cursor: not-allowed; color: var(--dk-text-muted); background: transparent; }
 .dk-tag-input__input {
@@ -1083,7 +1142,9 @@
   text-decoration: none;
   cursor: pointer;
 }
+@media (hover: hover) {
 .dk-split__item:hover { background: var(--dk-bg-hover); }
+}
 .dk-split__item:focus-visible { outline: 3px solid var(--dk-focus-ring); outline-offset: -3px; }
 .dk-split__item[aria-current="true"],
 .dk-split__item[aria-current="page"],
@@ -1114,7 +1175,9 @@
   cursor: pointer;
 }
 /* No padding, so the label lines up with the pane title under it. */
+@media (hover: hover) {
 .dk-split__back:hover { text-decoration: underline; }
+}
 .dk-split__back > svg { width: 16px; height: 16px; flex: none; }
 
 /* Optional resize grip on the list's edge (role=separator, dist/split.js). */
@@ -1133,8 +1196,11 @@
   touch-action: none;
 }
 .dk-split__handle::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: transparent; }
-.dk-split__handle:hover::after,
+
 .dk-split__handle[data-dragging]::after { background: var(--dk-border-strong); }
+@media (hover: hover) {
+.dk-split__handle:hover::after { background: var(--dk-border-strong); }
+}
 .dk-split__handle:focus-visible { outline: 3px solid var(--dk-focus-ring); outline-offset: -3px; }
 
 /* One pane at a time: the list, or the selected item with Back. The app sets
@@ -1184,7 +1250,9 @@
   text-decoration: none;
   cursor: pointer;
 }
+@media (hover: hover) {
 .dk-record__back:hover { color: var(--dk-text-link-hover); text-decoration: underline; }
+}
 .dk-record__back svg { width: 16px; height: 16px; flex: none; }
 .dk-record__back-icon { display: inline-flex; flex: none; } /* the DOM twin wraps its chevron */
 .dk-record__bar { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--dk-space-3) var(--dk-gap-block); min-width: 0; }
@@ -1278,7 +1346,9 @@
   list-style: none;
 }
 .dk-disclosure > summary::-webkit-details-marker { display: none; }
+@media (hover: hover) {
 .dk-disclosure > summary:hover .dk-disclosure__title { text-decoration: underline; }
+}
 .dk-disclosure__icon { display: inline-flex; flex: none; }
 .dk-disclosure__chevron { width: 16px; height: 16px; flex: none; color: var(--dk-text-muted); }
 .dk-disclosure[open] > summary .dk-disclosure__chevron { transform: rotate(90deg); }

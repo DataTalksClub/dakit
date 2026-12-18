@@ -76,9 +76,14 @@
   text-align: left;
   text-decoration: none;
 }
+@media (hover: hover) {
 a.dk-brand:hover { color: var(--dk-text-heading); }
-button.dk-brand:hover,
+}
+
 button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
+@media (hover: hover) {
+button.dk-brand:hover { background: var(--dk-bg-hover); }
+}
 .dk-brand__name {
   min-width: 0;
   overflow: hidden;
@@ -124,7 +129,9 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
   color: var(--dk-text-muted);
   cursor: text;
 }
+@media (hover: hover) {
 .dk-search:hover { border-color: var(--dk-border-control-hover); }
+}
 .dk-search:has(input:focus-visible) { outline: 3px solid var(--dk-focus-ring); outline-offset: 2px; }
 .dk-search > svg { width: 16px; height: 16px; flex: none; }
 .dk-search input {
@@ -192,10 +199,14 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
   text-decoration: none;
   white-space: nowrap;
 }
+@media (hover: hover) {
 .dk-nav-item:hover { background: var(--dk-bg-hover); color: var(--dk-text-heading); }
+}
 .dk-nav-item:focus-visible { outline-offset: -2px; }
 .dk-nav-item__icon { width: 20px; height: 20px; flex: none; color: var(--dk-text-muted); }
+@media (hover: hover) {
 .dk-nav-item:hover .dk-nav-item__icon { color: var(--dk-text-primary); }
+}
 .dk-nav-item__label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .dk-nav-item[aria-current="page"] { background: var(--dk-accent-soft); color: var(--dk-accent-default); font-weight: var(--dk-weight-regular); }
 .dk-nav-item[aria-current="page"] .dk-nav-item__icon { color: var(--dk-accent-default); }
@@ -227,8 +238,11 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
   font-weight: var(--dk-weight-regular);
   text-align: left;
 }
-.dk-account-trigger:hover,
+
 .dk-account-trigger[aria-expanded="true"] { background: var(--dk-bg-hover); }
+@media (hover: hover) {
+.dk-account-trigger:hover { background: var(--dk-bg-hover); }
+}
 .dk-account-trigger__name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dk-account-trigger__chev { width: 16px; height: 16px; flex: none; color: var(--dk-text-muted); }
 .dk-account-trigger--compact { flex: none; width: 32px; height: 32px; padding: 0; justify-content: center; border-radius: var(--dk-radius-full); }
@@ -367,7 +381,9 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
   font-size: var(--dk-text-sm);
   font-weight: var(--dk-weight-regular);
 }
+@media (hover: hover) {
 .dk-notif-panel__new:hover { background: var(--dk-bg-hover); }
+}
 .dk-notif-panel__foot {
   flex: none;
   display: flex;
@@ -378,7 +394,9 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
   font-size: var(--dk-text-body);
 }
 .dk-notif-panel__foot a { text-decoration: none; }
+@media (hover: hover) {
 .dk-notif-panel__foot a:hover { text-decoration: underline; }
+}
 .dk-notif-panel__status { padding: var(--dk-space-3) var(--dk-space-4); display: grid; gap: var(--dk-space-3); }
 
 .dk-notif-item {
@@ -392,12 +410,16 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
 }
 .dk-notif-panel__day + .dk-notif-item,
 .dk-notif-panel__body > .dk-notif-item:first-child { border-top: 0; }
+@media (hover: hover) {
 .dk-notif-item:hover { background: var(--dk-bg-hover); }
+}
 .dk-notif-item:has(.dk-notif-item__link:focus-visible) { outline: 3px solid var(--dk-focus-ring); outline-offset: -3px; }
 .dk-notif-item__marker { height: 1lh; display: flex; align-items: center; }
 .dk-notif-item__main { min-width: 0; display: grid; }
 .dk-notif-item__link { color: var(--dk-text-primary); font-weight: var(--dk-weight-regular); text-decoration: none; }
+@media (hover: hover) {
 .dk-notif-item__link:hover { color: inherit; }
+}
 .dk-notif-item__link:focus-visible { outline: none; }
 .dk-notif-item__link::after { content: ""; position: absolute; inset: 0; z-index: 0; }
 .dk-notif-item[data-unread="true"] .dk-notif-item__link { color: var(--dk-text-heading); font-weight: var(--dk-weight-regular); }
@@ -538,6 +560,8 @@ button.dk-brand[aria-expanded="true"] { background: var(--dk-bg-hover); }
 
 @media (max-width: 820px), (pointer: coarse) {
   .dk-brand, .dk-nav-item, .dk-search, .dk-account-trigger { height: var(--dk-size-touch); }
+  /* Typed text is 16px on a phone (see the touch block in components.css). */
+  .dk-search input { font-size: var(--dk-text-lg); }
 }
 @media (min-width: 821px) and (pointer: coarse) {
   .dk-shell[data-sidebar="collapsed"] .dk-nav-group { width: var(--dk-size-touch); }
