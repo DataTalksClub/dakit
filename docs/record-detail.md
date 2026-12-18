@@ -40,10 +40,16 @@ article.dk-record[.dk-record--aside]         reading column; --aside adds the fa
       └ details.dk-disclosure …              secondary material and history, closed
 ```
 
-`dist/record.js` builds every part (`dakitRecord.headMarkup`, `nextMarkup`,
-`factsMarkup`, `sectionMarkup`, `disclosureMarkup`, `markup`, and the DOM
-twins `head`, `next`, `disclosure`) and runs the More menu. Use the builder:
-it holds the action rules below, so a screen cannot drift from them.
+`dist/record.js` builds every part as markup (`dakitRecord.headMarkup`,
+`nextMarkup`, `factsMarkup`, `sectionMarkup`, `disclosureMarkup`, `markup`)
+or as DOM (`record`, `head`, `next`, `facts`, `section`, `disclosure`) and
+runs the More menu. Use the builder: it holds the action rules below, so a
+screen cannot drift from them.
+
+In the DOM the aside comes before the main column. That is the phone
+reading order (facts, then contents); the wide layout places the columns
+with the grid. In a dialog the dialog head carries the title, so the record
+head leaves `title` out and starts at the context line.
 
 ```js
 host.innerHTML = dakitRecord.markup({
@@ -116,8 +122,9 @@ host.innerHTML = dakitRecord.markup({
     set the same field, delete one. A rarely used toggle is a menu item
     that names what it will do ("Mark sponsored", then "Remove sponsored
     mark").
-12. **A select that changes state is an action**, so it belongs to the
-    action row or a menu, labelled by what it changes. It is not a chip.
+12. **A select that changes state is an action**, so it leads the action
+    row (`controls` / `controlsHtml`), labelled by what it changes. It is
+    not a chip among the facts.
 
 ### Next step
 
@@ -173,7 +180,9 @@ host.innerHTML = dakitRecord.markup({
     (`--dk-size-split-list`) once the record itself is at least 1040px
     wide; below that they stack above the sections. This is measured on
     the record (a container query), so it holds in a dialog and beside a
-    sidebar. A record in a dialog has no aside.
+    sidebar. A dialog uses the aside only when it is that wide (a card:
+    its tasks beside its details); `--dk-record-aside` sets another column
+    width from the size scale.
 27. **Nothing runs off the right edge**, at any width. Long titles, URLs
     and ids wrap (`overflow-wrap: anywhere`).
 

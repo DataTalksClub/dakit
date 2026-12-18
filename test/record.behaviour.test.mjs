@@ -161,6 +161,56 @@ test('a disclosure is closed by default, names what is inside, and opens in plac
   await page.close();
 });
 
+test('the DOM twins build the same anatomy without parsing markup', async (t) => {
+  const page = await open(t);
+  if (!page) return;
+  const g = await page.evaluate(() => {
+    const r = dakitRecord;
+    const clicked = [];
+    const select = document.createElement('select');
+    const head = r.head({
+      context: ['Podcast card'], status: { label: 'Parked', tone: 'info' }, facts: ['24 Mar'], controls: [select],
+      secondary: [{ label: 'Resume', onClick: () => clicked.push('resume') }],
+      more: [{ label: 'Delete card', danger: true, onClick: () => clicked.push('delete'), attrs: { 'data-x': '1' } }],
+    });
+    const next = r.next({ text: 'Record the interview', meta: 'Due 12 Dec', action: { label: 'Open task', variant: 'primary', onClick: () => clicked.push('task') } });
+    const more = r.disclosure({ title: 'Links', meta: '2 of 3 added', body: document.createElement('p') });
+    const facts = r.facts([['Guest', 'Mara'], ['Sent', '']]);
+    const node = r.record({ head, next, aside: [r.section({ title: 'Details', body: facts }), more], main: [document.createElement('ul')] });
+    document.body.append(node);
+    node.querySelector('.dk-record__actions > .dk-button--secondary:not([data-dk-record-more])').click();
+    node.querySelector('.dk-next .dk-button').click();
+    node.querySelector('[data-dk-record-more]').click();
+    const menuOpen = !node.querySelector('.dk-menu').hidden;
+    node.querySelector('.dk-menu__item--danger').click();
+    const out = {
+      clicked, menuOpen, menuClosed: node.querySelector('.dk-menu').hidden,
+      noTitle: node.querySelector('.dk-record__title') === null,
+      firstAction: node.querySelector('.dk-record__actions').firstElementChild.tagName,
+      aside: node.classList.contains('dk-record--aside'),
+      order: [...node.querySelector('.dk-record__body').children].map((c) => c.className),
+      terms: [...node.querySelectorAll('dt')].map((d) => d.textContent),
+      meta: node.querySelector('.dk-disclosure__meta').textContent,
+      dataX: node.querySelector('.dk-menu__item--danger').getAttribute('data-x'),
+      nextPrimary: node.querySelector('.dk-next .dk-button--primary') !== null,
+    };
+    node.remove();
+    return out;
+  });
+  assert.deepEqual(g.clicked, ['resume', 'task', 'delete']);
+  assert.equal(g.menuOpen, true);
+  assert.equal(g.menuClosed, true, 'choosing an item closes the menu');
+  assert.equal(g.noTitle, true, 'a dialog record leaves the title to the dialog head');
+  assert.equal(g.firstAction, 'SELECT', 'a state control leads the action row');
+  assert.equal(g.aside, true);
+  assert.deepEqual(g.order, ['dk-record__aside', 'dk-record__main'], 'facts come first in the DOM: the phone reading order');
+  assert.deepEqual(g.terms, ['Guest'], 'an empty fact is dropped');
+  assert.equal(g.meta, '2 of 3 added');
+  assert.equal(g.dataX, '1');
+  assert.equal(g.nextPrimary, true, 'with no head primary the next step carries it');
+  await page.close();
+});
+
 test('arrange() moves a destructive or third secondary action into the menu', async (t) => {
   const page = await open(t);
   if (!page) return;

@@ -9,7 +9,7 @@
      dakitRecord.sectionMarkup({ title, bodyHtml })          a titled section
      dakitRecord.disclosureMarkup({ title, meta, bodyHtml }) secondary material, closed
      dakitRecord.markup({ headHtml, nextHtml, asideHtml, mainHtml })
-     dakitRecord.head(options) / next(options) / disclosure(options)   DOM twins
+     dakitRecord.record / head / next / facts / section / disclosure   DOM twins
 
    The builder holds the action rules so a screen cannot drift from them:
    one filled primary, at most two secondary buttons, everything else (and
@@ -138,9 +138,9 @@
   function actionsMarkup(options) {
     var o = options || {};
     var slots = arrange(o);
-    if (!slots.primary && !slots.secondary.length && !slots.more.length) return "";
+    if (!slots.primary && !slots.secondary.length && !slots.more.length && !o.controlsHtml) return "";
     if (slots.more.length) installMenus(docOf(o));
-    return '<div class="dk-record__actions">' +
+    return '<div class="dk-record__actions">' + (o.controlsHtml || "") +
       (slots.primary ? buttonMarkup(slots.primary, "primary") : "") +
       slots.secondary.map(function (action) { return buttonMarkup(action, "secondary"); }).join("") +
       (slots.more.length
@@ -182,7 +182,7 @@
       backMarkup(o.back) +
       '<div class="dk-record__bar"><div class="dk-record__identity">' +
       (context ? '<p class="dk-record__context">' + context + "</p>" : "") +
-      "<" + level + ' class="dk-record__title"' + attrs(o.titleAttributes) + ">" + escape(o.title) + "</" + level + ">" +
+      (o.title != null && o.title !== "" ? "<" + level + ' class="dk-record__title"' + attrs(o.titleAttributes) + ">" + escape(o.title) + "</" + level + ">" : "") +
       stateMarkup(o) + "</div>" + actionsMarkup(o) + "</div></header>";
   }
 
@@ -241,51 +241,223 @@
       '<div class="dk-record__main">' + (o.mainHtml || "") + "</div></div></article>";
   }
 
-  // DOM twins: the same markup, parsed, with onClick handlers attached in
-  // document order (primary, secondary, then menu items).
-  function parse(doc, html) {
-    var holder = doc.createElement("template");
-    holder.innerHTML = html;
-    return holder.content.firstElementChild;
+  // DOM twins. Built with createElement (no markup parsing), so they work in
+  // any document, including a test double. Actions take `onClick`; `attrs`
+  // is a plain { name: value } map. Text is set as text.
+  function el(doc, tag, className, text) {
+    var node = doc.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
   }
+  function setAttrs(node, map) {
+    if (!map) return node;
+    Object.keys(map).forEach(function (name) {
+      if (map[name] != null && map[name] !== false) node.setAttribute(name, map[name] === true ? "" : String(map[name]));
+    });
+    return node;
+  }
+  function icon(doc, markup, className) {
+    var span = el(doc, "span", className);
+    span.setAttribute("aria-hidden", "true");
+    span.innerHTML = markup;
+    return span;
+  }
+  function button(doc, action, className) {
+    var node = el(doc, action.href ? "a" : "button", className + (action.className ? " " + action.className : ""), action.label);
+    if (action.href) node.setAttribute("href", action.href);
+    else { node.type = "button"; if (action.disabled) node.disabled = true; }
+    if (action.title) node.title = action.title;
+    setAttrs(node, action.attrs);
+    if (action.onClick) node.addEventListener("click", action.onClick);
+    return node;
+  }
+
+  // `controls` are nodes the app built (a state select with its label); they
+  // lead the action row.
+  function actions(options) {
+    var o = options || {};
+    var doc = docOf(o);
+    var slots = arrange(o);
+    var controls = list(o.controls);
+    if (!slots.primary && !slots.secondary.length && !slots.more.length && !controls.length) return null;
+    var row = el(doc, "div", "dk-record__actions");
+    controls.forEach(function (node) { row.append(node); });
+    if (slots.primary) row.append(button(doc, slots.primary, "dk-button dk-button--primary"));
+    slots.secondary.forEach(function (action) { row.append(button(doc, action, "dk-button dk-button--secondary")); });
+    if (slots.more.length) {
+      installMenus(doc);
+      var wrap = el(doc, "div", "dk-record__more");
+      var trigger = el(doc, "button", "dk-button dk-button--secondary dk-record__more-trigger");
+      trigger.type = "button";
+      setAttrs(trigger, { "data-dk-record-more": "", "aria-haspopup": "menu", "aria-expanded": "false", "aria-label": o.moreLabel || "More actions", title: o.moreLabel || "More actions" });
+      trigger.innerHTML = DOTS;
+      if (o.moreDisabled) trigger.disabled = true;
+      var menu = el(doc, "div", "dk-menu");
+      menu.setAttribute("role", "menu");
+      menu.hidden = true;
+      slots.more.forEach(function (action) {
+        var item = button(doc, action, "dk-menu__item" + (action.danger ? " dk-menu__item--danger" : ""));
+        item.setAttribute("role", "menuitem");
+        menu.append(item);
+      });
+      wrap.append(trigger, menu);
+      row.append(wrap);
+    }
+    return row;
+  }
+
+  // In a dialog the dialog head carries the title: leave `title` out and the
+  // record head starts at the context line.
   function head(options) {
     var o = options || {};
     var doc = docOf(o);
-    var el = parse(doc, headMarkup(o));
-    var slots = arrange(o);
-    var back = el.querySelector(".dk-record__back");
-    if (back && o.back && o.back.onClick) back.addEventListener("click", o.back.onClick);
-    var buttons = el.querySelectorAll(".dk-record__actions > .dk-button");
-    var ordered = (slots.primary ? [slots.primary] : []).concat(slots.secondary);
-    ordered.forEach(function (action, index) {
-      if (action.onClick && buttons[index]) buttons[index].addEventListener("click", action.onClick);
-    });
-    var items = el.querySelectorAll(".dk-record__more .dk-menu__item");
-    slots.more.forEach(function (action, index) {
-      if (action.onClick && items[index]) items[index].addEventListener("click", action.onClick);
-    });
-    return el;
+    var node = el(doc, "header", "dk-record__head" + (o.className ? " " + o.className : ""));
+    if (o.back) {
+      var back = el(doc, o.back.href ? "a" : "button", "dk-record__back");
+      if (o.back.href) back.setAttribute("href", o.back.href); else back.type = "button";
+      back.append(icon(doc, BACK), el(doc, "span", "", o.back.label));
+      setAttrs(back, o.back.attrs);
+      if (o.back.onClick) back.addEventListener("click", o.back.onClick);
+      node.append(back);
+    }
+    var bar = el(doc, "div", "dk-record__bar");
+    var identity = el(doc, "div", "dk-record__identity");
+    var context = list(o.context);
+    if (context.length) {
+      var line = el(doc, "p", "dk-record__context");
+      context.forEach(function (part) { line.append(typeof part === "string" ? doc.createTextNode(part) : part); });
+      identity.append(line);
+    }
+    if (o.title != null && o.title !== "") {
+      var title = el(doc, /^h[1-6]$/.test(o.level || "") ? o.level : "h1", "dk-record__title", o.title);
+      setAttrs(title, o.titleAttrs);
+      identity.append(title);
+    }
+    var statuses = list(o.status).slice(0, 2);
+    var facts = list(o.facts).slice(0, 3);
+    if (statuses.length || facts.length) {
+      var state = el(doc, "p", "dk-record__state");
+      statuses.forEach(function (status) {
+        var st = typeof status === "string" ? { label: status } : status;
+        state.append(setAttrs(el(doc, "span", "dk-badge" + (TONES[st.tone] ? " dk-badge--" + st.tone : ""), st.label), st.attrs));
+      });
+      facts.forEach(function (fact) {
+        var f = typeof fact === "string" ? { text: fact } : fact;
+        var span = setAttrs(el(doc, "span", "dk-record__fact" + (f.data ? " dk-record__fact--data" : ""), f.text), f.attrs);
+        if (f.title) span.title = f.title;
+        state.append(span);
+      });
+      identity.append(state);
+    }
+    bar.append(identity);
+    var row = actions(o);
+    if (row) bar.append(row);
+    node.append(bar);
+    return node;
   }
+
   function next(options) {
     var o = options || {};
-    var el = parse(docOf(o), nextMarkup(o));
-    var button = el.querySelector(".dk-next__actions > .dk-button");
-    if (button && o.action && o.action.onClick) button.addEventListener("click", o.action.onClick);
-    return el;
+    var doc = docOf(o);
+    var node = el(doc, "div", "dk-next" + (o.idle ? " dk-next--idle" : ""));
+    setAttrs(node, { role: "group", "aria-label": o.label || "Next" });
+    setAttrs(node, o.attrs);
+    var body = el(doc, "div", "dk-next__body");
+    body.append(el(doc, "span", "dk-next__label", o.label || "Next"), el(doc, "p", "dk-next__text", o.text));
+    if (o.meta) body.append(el(doc, "p", "dk-next__meta", o.meta));
+    node.append(body);
+    if (o.action) {
+      var holder = el(doc, "div", "dk-next__actions");
+      holder.append(button(doc, o.action, "dk-button dk-button--" + (o.action.variant || "secondary")));
+      node.append(holder);
+    }
+    return node;
   }
-  // `body` is a node (or nodes) the app built; it lands in the disclosure body.
+
+  // rows: [term, value]; value is text or a node. Empty values are dropped.
+  function facts(rows, options) {
+    var o = options || {};
+    var doc = docOf(o);
+    var dl = el(doc, "dl", "dk-dl" + (o.className ? " " + o.className : ""));
+    list(rows).forEach(function (row) {
+      var value = row[1];
+      if (value == null || value === "") return;
+      var dd = el(doc, "dd");
+      if (typeof value === "string" || typeof value === "number") dd.textContent = String(value);
+      else dd.append(value);
+      dl.append(el(doc, "dt", "", row[0]), dd);
+    });
+    return dl;
+  }
+
+  // `body` is a node (or nodes) the app built.
+  function section(options) {
+    var o = options || {};
+    var doc = docOf(o);
+    var node = el(doc, "section", "dk-record__section" + (o.className ? " " + o.className : ""));
+    node.setAttribute("aria-label", o.label || o.title);
+    setAttrs(node, o.attrs);
+    var title = el(doc, /^h[1-6]$/.test(o.level || "") ? o.level : "h2", "dk-record__section-title", o.title);
+    var trail = list(o.actions);
+    if (o.meta || trail.length) {
+      var headRow = el(doc, "div", "dk-record__section-head");
+      headRow.append(title);
+      if (o.meta) headRow.append(el(doc, "span", "dk-record__section-meta", o.meta));
+      trail.forEach(function (child) { headRow.append(child); });
+      node.append(headRow);
+    } else node.append(title);
+    list(o.body).forEach(function (child) { node.append(child); });
+    return node;
+  }
+
   function disclosure(options) {
     var o = options || {};
-    var el = parse(docOf(o), disclosureMarkup(o));
-    var body = el.querySelector(".dk-disclosure__body");
-    list(o.body).forEach(function (node) { body.append(node); });
-    if (o.onToggle) el.addEventListener("toggle", function () { o.onToggle(el.open); });
-    return el;
+    var doc = docOf(o);
+    var node = el(doc, "details", "dk-disclosure" + (o.className ? " " + o.className : ""));
+    if (o.open) node.open = true;
+    setAttrs(node, o.attrs);
+    var summary = el(doc, "summary");
+    var chevron = icon(doc, CHEVRON, "dk-disclosure__icon");
+    summary.append(chevron, el(doc, "span", "dk-disclosure__title", o.title));
+    if (o.meta) summary.append(el(doc, "span", "dk-disclosure__meta", o.meta));
+    var body = el(doc, "div", "dk-disclosure__body");
+    list(o.body).forEach(function (child) { body.append(child); });
+    node.append(summary, body);
+    if (o.onToggle) node.addEventListener("toggle", function () { o.onToggle(Boolean(node.open)); });
+    return node;
+  }
+
+  // The whole record: head, next step, then aside (facts) and main (sections).
+  // DOM order is head, next, aside, main: that is the phone reading order.
+  function record(options) {
+    var o = options || {};
+    var doc = docOf(o);
+    var aside = list(o.aside);
+    var node = el(doc, "article", "dk-record" + (aside.length ? " dk-record--aside" : "") + (o.className ? " " + o.className : ""));
+    setAttrs(node, o.attrs);
+    if (o.head) node.append(o.head);
+    if (o.next) node.append(o.next);
+    var body = el(doc, "div", "dk-record__body");
+    if (aside.length) {
+      var side = el(doc, "aside", "dk-record__aside");
+      aside.forEach(function (child) { side.append(child); });
+      body.append(side);
+    }
+    var main = el(doc, "div", "dk-record__main");
+    list(o.main).forEach(function (child) { main.append(child); });
+    body.append(main);
+    node.append(body);
+    return node;
   }
 
   globalThis.dakitRecord = {
     markup: markup,
+    record: record,
     head: head,
+    actions: actions,
+    facts: facts,
+    section: section,
     headMarkup: headMarkup,
     actionsMarkup: actionsMarkup,
     next: next,
